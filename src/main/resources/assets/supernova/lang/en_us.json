@@ -1,3 +1,25 @@
 {
-  "item.supernova.marker": "Marker"
+	"item.supernova.marker": "Marker",
+	"item.supernova.orange": "Orange",
+	"item.supernova.reapers_longsword": "Reaper's Longsword",
+	"item.supernova.titanium": "Titanium",
+	"item.supernova.concentrated_titanium": "Concentrated Titanium",
+	"item.supernova.titanium_core": "Titanium Core",
+
+	"purity.supernova": "Purity",
+	"purity.supernova.unknown": "Unknown",
+	"purity.supernova.destroyed": "Destroyed",
+	"purity.supernova.very_impure": "Very Impure",
+	"purity.supernova.impure": "Impure",
+	"purity.supernova.flawed": "Flawed",
+	"purity.supernova.lustrous": "Lustrous",
+	"purity.supernova.flawless": "Flawless",
+	"purity.supernova.pure": "Pure",
+
+	"item.supernova.warden_staff": "Warden Staff",
+	"subtitles.supernova.player.sonic_boom": "Player casts a sonically-charged shriek",
+
+	"block.supernova.titanium_block": "Block of Titanium",
+
+	"tab.supernova.basics": "Supernova: Basics"
 }

@@ -1,0 +1,18 @@
+{
+	"loader": "neoforge:separate_transforms",
+	"gui_light": "front",
+	"base": {
+		"parent": "supernova:item/reapers_longsword_display"
+	},
+	"perspectives": {
+		"gui": {
+			"parent": "supernova:item/reapers_longsword_gui"
+		},
+		"ground": {
+			"parent": "supernova:item/reapers_longsword_gui"
+		},
+		"fixed": {
+			"parent": "supernova:item/reapers_longsword_gui"
+		}
+	}
+}

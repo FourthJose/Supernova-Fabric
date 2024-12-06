@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "misc",
+	"group": "supernova:titanium",
+	"ingredients": [
+		"supernova:titanium_block"
+	],
+	"result": {
+		"id": "supernova:titanium",
+		"count": 9
+	}
+}

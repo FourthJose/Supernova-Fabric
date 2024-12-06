@@ -1,0 +1,12 @@
+{
+	"player.sonic_boom": {
+		"category": "player",
+		"subtitle": "subtitles.supernova.player.sonic_boom",
+		"sounds": [
+			"minecraft:mob/warden/sonic_boom1",
+			"minecraft:mob/warden/sonic_boom2",
+			"minecraft:mob/warden/sonic_boom3",
+			"minecraft:mob/warden/sonic_boom4"
+		]
+	}
+}

@@ -1,0 +1,12 @@
+{
+	"required": true,
+	"package": "net.fourthjose.supernova.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"mixins": [
+		"EnchantmentMixin"
+	],
+	"injectors": {
+		"defaultRequire": 1
+	},
+	"refmap": "supernova.mixins.refmap.json"
+}

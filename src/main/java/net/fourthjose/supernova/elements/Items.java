@@ -1,0 +1,60 @@
+package net.fourthjose.supernova.elements;
+
+import java.util.function.Function;
+
+import net.fourthjose.supernova.Supernova;
+import net.fourthjose.supernova.elements.extended.Rarities;
+import net.fourthjose.supernova.elements.extended.item.CoreItem;
+import net.fourthjose.supernova.elements.extended.item.LongswordItem;
+import net.fourthjose.supernova.elements.extended.item.WardenStaff;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ToolMaterial;
+import net.neoforged.bus.api.IEventBus;
+import net.neoforged.neoforge.registries.DeferredItem;
+import net.neoforged.neoforge.registries.DeferredRegister;
+
+public class Items {
+	public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Supernova.ID);
+
+	public static <T extends Item> DeferredItem<T> Item(String name, Item.Properties properties,
+			Function<Item.Properties, T> constructor) {
+		return ITEMS.register(name, () -> constructor.apply(properties
+				.setId(ResourceKey.create(Registries.ITEM, ResourceLocation.parse(Supernova.ID + ":" + name)))));
+	}
+
+	public static final DeferredItem<Item> MARKER = Item("marker", new Item.Properties(), Item::new);
+
+	public static final DeferredItem<Item> TITANIUM = Item("titanium", new Item.Properties(), Item::new);
+
+	public static final DeferredItem<Item> CONCENTRATED_TITANIUM = Item("concentrated_titanium",
+			new Item.Properties(), Item::new);
+
+	public static final DeferredItem<CoreItem> TITANIUM_CORE = Item("titanium_core", new Item.Properties().stacksTo(64), (props) -> {
+		return new CoreItem(props);
+	});
+
+	public static final DeferredItem<LongswordItem> REAPERS_LONGSWORD = Item(
+			"reapers_longsword", new Item.Properties(), (props) -> {
+				return new LongswordItem(ToolMaterial.NETHERITE, 15.5F, -3.2F, 1.0F, props);
+			});
+
+	public static final DeferredItem<WardenStaff> WARDEN_STAFF = Item("warden_staff",
+			new Item.Properties().rarity(Rarities.LEGENDARY.getValue()), (props) -> {
+				return new WardenStaff(ToolMaterial.NETHERITE, 30.0F, -3.5F, -1.0F, 300, props);
+			});
+
+	public static final DeferredItem<Item> ORANGE = Item("orange",
+			new Item.Properties().food(new FoodProperties.Builder()
+					.nutrition(5)
+					.saturationModifier(2.2f)
+					.build()),
+			Item::new);
+
+	public static void Register(IEventBus eventBus) {
+		ITEMS.register(eventBus);
+	}
+}

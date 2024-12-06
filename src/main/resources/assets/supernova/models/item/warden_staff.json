@@ -1,0 +1,21 @@
+{
+	"loader": "neoforge:separate_transforms",
+	"textures": {
+		"particle": "supernova:item/warden_staff_2d"
+	},
+	"gui_light": "front",
+	"base": {
+		"parent": "supernova:item/warden_staff_3d"
+	},
+	"perspectives": {
+		"gui": {
+			"parent": "supernova:item/warden_staff_2d"
+		},
+		"ground": {
+			"parent": "supernova:item/warden_staff_2d"
+		},
+		"fixed": {
+			"parent": "supernova:item/warden_staff_2d"
+		}
+	}
+}

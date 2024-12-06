@@ -1,0 +1,13 @@
+{
+    "entries": [
+        {
+            "enum": "net/minecraft/world/item/Rarity",
+            "name": "SUPERNOVA_LEGENDARY",
+            "constructor": "(ILjava/lang/String;Ljava/util/function/UnaryOperator;)V",
+            "parameters": {
+                "class": "net/fourthjose/supernova/elements/extended/Rarities",
+                "field": "LEGENDARY"
+            }
+        }
+    ]
+}
