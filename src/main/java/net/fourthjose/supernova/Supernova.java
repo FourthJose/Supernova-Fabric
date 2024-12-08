@@ -7,6 +7,7 @@ import com.mojang.logging.LogUtils;
 import net.fourthjose.supernova.data.DataComponents;
 import net.fourthjose.supernova.elements.Blocks;
 import net.fourthjose.supernova.elements.Items;
+import net.fourthjose.supernova.elements.extended.item.ExtendedItemProperties;
 import net.fourthjose.supernova.gui.CreativeTabs;
 import net.fourthjose.supernova.sounds.SoundEvents;
 import net.minecraft.client.Minecraft;
@@ -76,7 +77,7 @@ public class Supernova {
 	public static class ClientModEvents {
 		@SubscribeEvent
 		public static void onClientSetup(FMLClientSetupEvent event) {
-			// Some client setup code
+			ExtendedItemProperties.Implement();
 			LOGGER.info("HELLO FROM CLIENT SETUP");
 			LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
 		}

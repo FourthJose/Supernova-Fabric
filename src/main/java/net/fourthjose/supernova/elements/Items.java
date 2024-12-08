@@ -5,7 +5,7 @@ import java.util.function.Function;
 import net.fourthjose.supernova.Supernova;
 import net.fourthjose.supernova.elements.extended.Rarities;
 import net.fourthjose.supernova.elements.extended.item.CoreItem;
-import net.fourthjose.supernova.elements.extended.item.LongswordItem;
+import net.fourthjose.supernova.elements.extended.item.RangedSwordItem;
 import net.fourthjose.supernova.elements.extended.item.WardenStaff;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -37,9 +37,9 @@ public class Items {
 		return new CoreItem(props);
 	});
 
-	public static final DeferredItem<LongswordItem> REAPERS_LONGSWORD = Item(
+	public static final DeferredItem<RangedSwordItem> REAPERS_LONGSWORD = Item(
 			"reapers_longsword", new Item.Properties(), (props) -> {
-				return new LongswordItem(ToolMaterial.NETHERITE, 15.5F, -3.2F, 1.0F, props);
+				return new RangedSwordItem(ToolMaterial.NETHERITE, 15.5F, -3.2F, 1.0F, props);
 			});
 
 	public static final DeferredItem<WardenStaff> WARDEN_STAFF = Item("warden_staff",

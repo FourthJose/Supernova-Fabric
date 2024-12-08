@@ -23,6 +23,8 @@ public class CreativeTabs {
 					.displayItems((parameters, output) -> {
 						output.accept(Items.MARKER.get());
 						output.accept(Items.ORANGE.get());
+						output.accept(Blocks.TITANIUM_ORE.get());
+						output.accept(Blocks.DEEPSLATE_TITANIUM_ORE.get());
 						output.accept(Items.TITANIUM.get());
 						output.accept(Items.CONCENTRATED_TITANIUM.get());
 						output.accept(Items.TITANIUM_CORE.get());

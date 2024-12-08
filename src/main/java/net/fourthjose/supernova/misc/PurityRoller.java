@@ -2,11 +2,15 @@ package net.fourthjose.supernova.misc;
 
 import java.util.function.UnaryOperator;
 
+import org.apache.commons.lang3.tuple.Triple;
+
 import net.fourthjose.supernova.Supernova;
+import net.fourthjose.supernova.elements.extended.Rarities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
+import net.minecraft.world.item.Rarity;
 
 public class PurityRoller {
 	private final double maxPurity;
@@ -31,8 +35,8 @@ public class PurityRoller {
 	}
 
 	public final UnaryOperator<Style> Color(float purity) {
-		int in10roll = ((purity / this.max) == 1) ? -1 : (int) Math.ceil((purity / this.max) * 10);
-		return switch (in10roll) {
+		int rollSection = ((purity / this.max) == 1) ? -1 : (int) Math.ceil((purity / this.max) * 10);
+		return switch (rollSection) {
 			case 0 -> (style -> style.withColor(ChatFormatting.DARK_RED));
 			case 1 -> (style -> style.withColor(ChatFormatting.RED));
 			case 2 -> (style -> style.withColor(0xFF802B));
@@ -49,17 +53,17 @@ public class PurityRoller {
 		};
 	}
 
-	public final MutableComponent Purity(float purity) {
-		int in10roll = ((purity / this.max) == 1) ? -1 : (int) Math.ceil((purity / this.max) * 5);
-		return switch (in10roll) {
-			case 0 -> (Component.translatable("purity." + Supernova.ID + ".destroyed"));
-			case 1 -> (Component.translatable("purity." + Supernova.ID + ".very_impure"));
-			case 2 -> (Component.translatable("purity." + Supernova.ID + ".impure"));
-			case 3 -> (Component.translatable("purity." + Supernova.ID + ".flawed"));
-			case 4 -> (Component.translatable("purity." + Supernova.ID + ".lustrous"));
-			case 5 -> (Component.translatable("purity." + Supernova.ID + ".flawless"));
-			case -1 -> (Component.translatable("purity." + Supernova.ID + ".pure"));
-			default -> (Component.translatable("purity." + Supernova.ID + ".unknown"));
+	public final Triple<MutableComponent, Float, Rarity> Purity(float purity) {
+		int rollSection = ((purity / this.max) == 1) ? -1 : (int) Math.ceil((purity / this.max) * 5);
+		return switch (rollSection) {
+			case 0 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".destroyed"), 0.1F, Rarity.COMMON);
+			case 1 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".very_impure"), 0.2F, Rarity.COMMON);
+			case 2 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".impure"), 0.3F, Rarity.COMMON);
+			case 3 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".flawed"), 0.4F, Rarity.UNCOMMON);
+			case 4 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".lustrous"), 0.5F, Rarity.RARE);
+			case 5 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".flawless"), 0.6F, Rarity.EPIC);
+			case -1 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".pure"), 0.7F, Rarities.LEGENDARY.getValue());
+			default -> Triple.of(Component.translatable("purity." + Supernova.ID + ".unknown"), 0.0F, Rarity.COMMON);
 		};
 	}
 }

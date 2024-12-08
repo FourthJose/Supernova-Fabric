@@ -40,35 +40,13 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-public class WardenStaff extends SwordItem {
+public class WardenStaff extends RangedSwordItem {
 	private int cooldown;
 	private String description;
 
 	public WardenStaff(ToolMaterial material, float attackDamageBonus, float attackSpeedBonus, float attackRangeBonus,
 			int cooldown, Item.Properties properties) {
-		super(properties.durability(material.durability() + 500).repairable(material.repairItems())
-				.enchantable(material.enchantmentValue() + 3)
-				.component(DataComponents.TOOL,
-						new Tool(List.of(Rule.minesAndDrops(
-								HolderSet.direct(new Holder[] { Blocks.COBWEB.builtInRegistryHolder() }), 15.0F),
-								Rule.overrideSpeed(BuiltInRegistries
-										.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK)
-										.getOrThrow(BlockTags.SWORD_EFFICIENT), 1.5F)),
-								1.0F, 2))
-				.attributes(ItemAttributeModifiers.builder()
-						.add(Attributes.ATTACK_DAMAGE,
-								new AttributeModifier(Item.BASE_ATTACK_DAMAGE_ID,
-										(double) (attackDamageBonus + material.attackDamageBonus()),
-										AttributeModifier.Operation.ADD_VALUE),
-								EquipmentSlotGroup.MAINHAND)
-						.add(Attributes.ATTACK_SPEED, new AttributeModifier(Item.BASE_ATTACK_SPEED_ID,
-								(double) attackSpeedBonus, AttributeModifier.Operation.ADD_VALUE),
-								EquipmentSlotGroup.MAINHAND)
-						.add(Attributes.ENTITY_INTERACTION_RANGE,
-								new AttributeModifier(ResourceLocation.withDefaultNamespace("entity_interaction_range"),
-										attackRangeBonus, AttributeModifier.Operation.ADD_VALUE),
-								EquipmentSlotGroup.MAINHAND)
-						.build()));
+		super(material, attackDamageBonus, attackSpeedBonus, attackRangeBonus, properties);
 		this.cooldown = cooldown;
 	}
 

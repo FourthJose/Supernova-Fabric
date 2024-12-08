@@ -6,7 +6,9 @@ import net.fourthjose.supernova.Supernova;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
+import net.minecraft.util.valueproviders.UniformInt;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.DropExperienceBlock;
 import net.minecraft.world.level.block.SoundType;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
@@ -25,9 +27,23 @@ public class Blocks {
 		return returnBlock;
 	}
 
+	public static final DeferredBlock<Block> TITANIUM_ORE = BlockWithItem("titanium_ore",
+			BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DIAMOND_ORE)
+					.strength(5.0F, 5.0F),
+			(props) -> {
+				return new DropExperienceBlock(UniformInt.of(10, 30), props);
+			});
+
+	public static final DeferredBlock<Block> DEEPSLATE_TITANIUM_ORE = BlockWithItem("deepslate_titanium_ore",
+			BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DEEPSLATE_DIAMOND_ORE)
+					.strength(7.5F, 5.0F),
+			(props) -> {
+				return new DropExperienceBlock(UniformInt.of(10, 30), props);
+			});
+
 	public static final DeferredBlock<Block> TITANIUM_BLOCK = BlockWithItem("titanium_block",
 			BlockBehaviour.Properties.of()
-					.strength(40, 200)
+					.strength(20.0F, 200.0F)
 					.mapColor(MapColor.COLOR_LIGHT_GRAY)
 					.sound(SoundType.METAL)
 					.requiresCorrectToolForDrops(),
