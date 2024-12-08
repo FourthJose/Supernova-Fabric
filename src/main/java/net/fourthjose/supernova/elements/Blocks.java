@@ -19,7 +19,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class Blocks {
 	public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Supernova.ID);
 
-	public static <T extends Block> DeferredBlock<T> BlockWithItem(String name, BlockBehaviour.Properties properties,
+	public static <T extends Block> DeferredBlock<T> blockWithItem(String name, BlockBehaviour.Properties properties,
 			Function<BlockBehaviour.Properties, T> constructor) {
 		DeferredBlock<T> returnBlock = BLOCKS.register(name, () -> constructor.apply(properties
 				.setId(ResourceKey.create(Registries.BLOCK, ResourceLocation.parse(Supernova.ID + ":" + name)))));
@@ -27,21 +27,17 @@ public class Blocks {
 		return returnBlock;
 	}
 
-	public static final DeferredBlock<Block> TITANIUM_ORE = BlockWithItem("titanium_ore",
+	public static final DeferredBlock<Block> TITANIUM_ORE = blockWithItem("titanium_ore",
 			BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DIAMOND_ORE)
 					.strength(5.0F, 5.0F),
-			(props) -> {
-				return new DropExperienceBlock(UniformInt.of(10, 30), props);
-			});
+			Block::new);
 
-	public static final DeferredBlock<Block> DEEPSLATE_TITANIUM_ORE = BlockWithItem("deepslate_titanium_ore",
+	public static final DeferredBlock<Block> DEEPSLATE_TITANIUM_ORE = blockWithItem("deepslate_titanium_ore",
 			BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DEEPSLATE_DIAMOND_ORE)
 					.strength(7.5F, 5.0F),
-			(props) -> {
-				return new DropExperienceBlock(UniformInt.of(10, 30), props);
-			});
+			Block::new);
 
-	public static final DeferredBlock<Block> TITANIUM_BLOCK = BlockWithItem("titanium_block",
+	public static final DeferredBlock<Block> TITANIUM_BLOCK = blockWithItem("titanium_block",
 			BlockBehaviour.Properties.of()
 					.strength(20.0F, 200.0F)
 					.mapColor(MapColor.COLOR_LIGHT_GRAY)

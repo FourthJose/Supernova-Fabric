@@ -59,10 +59,10 @@ public class PurityRoller {
 			case 0 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".destroyed"), 0.1F, Rarity.COMMON);
 			case 1 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".very_impure"), 0.2F, Rarity.COMMON);
 			case 2 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".impure"), 0.3F, Rarity.COMMON);
-			case 3 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".flawed"), 0.4F, Rarity.UNCOMMON);
-			case 4 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".lustrous"), 0.5F, Rarity.RARE);
-			case 5 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".flawless"), 0.6F, Rarity.EPIC);
-			case -1 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".pure"), 0.7F, Rarities.LEGENDARY.getValue());
+			case 3 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".flawed"), 0.4F, Rarity.COMMON);
+			case 4 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".lustrous"), 0.5F, Rarity.COMMON);
+			case 5 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".flawless"), 0.6F, Rarity.RARE);
+			case -1 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".pure"), 0.7F, Rarity.EPIC);
 			default -> Triple.of(Component.translatable("purity." + Supernova.ID + ".unknown"), 0.0F, Rarity.COMMON);
 		};
 	}

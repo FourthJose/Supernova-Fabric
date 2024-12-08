@@ -20,34 +20,36 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class Items {
 	public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Supernova.ID);
 
-	public static <T extends Item> DeferredItem<T> Item(String name, Item.Properties properties,
+	public static <T extends Item> DeferredItem<T> item(String name, Item.Properties properties,
 			Function<Item.Properties, T> constructor) {
 		return ITEMS.register(name, () -> constructor.apply(properties
 				.setId(ResourceKey.create(Registries.ITEM, ResourceLocation.parse(Supernova.ID + ":" + name)))));
 	}
 
-	public static final DeferredItem<Item> MARKER = Item("marker", new Item.Properties(), Item::new);
+	public static final DeferredItem<Item> MARKER = item("marker", new Item.Properties(), Item::new);
 
-	public static final DeferredItem<Item> TITANIUM = Item("titanium", new Item.Properties(), Item::new);
+	public static final DeferredItem<Item> RAW_TITANIUM = item("raw_titanium", new Item.Properties(), Item::new);
 
-	public static final DeferredItem<Item> CONCENTRATED_TITANIUM = Item("concentrated_titanium",
+	public static final DeferredItem<Item> TITANIUM = item("titanium", new Item.Properties(), Item::new);
+
+	public static final DeferredItem<Item> CONCENTRATED_TITANIUM = item("concentrated_titanium",
 			new Item.Properties(), Item::new);
 
-	public static final DeferredItem<CoreItem> TITANIUM_CORE = Item("titanium_core", new Item.Properties().stacksTo(64), (props) -> {
+	public static final DeferredItem<CoreItem> TITANIUM_CORE = item("titanium_core", new Item.Properties().stacksTo(64), (props) -> {
 		return new CoreItem(props);
 	});
 
-	public static final DeferredItem<RangedSwordItem> REAPERS_LONGSWORD = Item(
+	public static final DeferredItem<RangedSwordItem> REAPERS_LONGSWORD = item(
 			"reapers_longsword", new Item.Properties(), (props) -> {
 				return new RangedSwordItem(ToolMaterial.NETHERITE, 15.5F, -3.2F, 1.0F, props);
 			});
 
-	public static final DeferredItem<WardenStaff> WARDEN_STAFF = Item("warden_staff",
+	public static final DeferredItem<WardenStaff> WARDEN_STAFF = item("warden_staff",
 			new Item.Properties().rarity(Rarities.LEGENDARY.getValue()), (props) -> {
 				return new WardenStaff(ToolMaterial.NETHERITE, 30.0F, -3.5F, -1.0F, 300, props);
 			});
 
-	public static final DeferredItem<Item> ORANGE = Item("orange",
+	public static final DeferredItem<Item> ORANGE = item("orange",
 			new Item.Properties().food(new FoodProperties.Builder()
 					.nutrition(5)
 					.saturationModifier(2.2f)

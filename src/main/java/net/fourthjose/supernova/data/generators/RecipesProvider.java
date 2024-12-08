@@ -1,0 +1,100 @@
+package net.fourthjose.supernova.data.generators;
+
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+
+import net.fourthjose.supernova.elements.Blocks;
+import net.fourthjose.supernova.elements.Items;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.registries.Registries;
+import net.minecraft.data.PackOutput;
+import net.minecraft.data.recipes.*;
+import net.minecraft.world.item.crafting.BlastingRecipe;
+import net.minecraft.world.item.crafting.RecipeSerializer;
+import net.minecraft.world.item.crafting.SmeltingRecipe;
+import net.minecraft.world.level.ItemLike;
+import net.neoforged.neoforge.common.conditions.IConditionBuilder;
+
+public class RecipesProvider extends RecipeProvider implements IConditionBuilder {
+	protected RecipesProvider(HolderLookup.Provider provider, RecipeOutput output) {
+		super(provider, output);
+	}
+
+	protected void oreSmelting(List<ItemLike> ingredients, RecipeCategory category,
+			ItemLike result,
+			float experience, int cookingTime, String group) {
+		oreCooking(RecipeSerializer.SMELTING_RECIPE, SmeltingRecipe::new, ingredients, category,
+				result,
+				experience, cookingTime, group, "_from_smelting");
+	}
+
+	protected void oreBlasting(List<ItemLike> ingredients, RecipeCategory category,
+			ItemLike result,
+			float experience, int cookingTime, String group) {
+		oreCooking(RecipeSerializer.BLASTING_RECIPE, BlastingRecipe::new, ingredients, category,
+				result,
+				experience, cookingTime, group, "_from_blasting");
+	}
+
+	private static final List<ItemLike> TITANIUM_PRODUCT = List.of(Items.RAW_TITANIUM, Blocks.TITANIUM_ORE,
+			Blocks.DEEPSLATE_TITANIUM_ORE);
+
+	@Override
+	protected void buildRecipes() {
+		ShapedRecipeBuilder
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.BUILDING_BLOCKS,
+						Blocks.TITANIUM_BLOCK.get())
+				.pattern("###")
+				.pattern("###")
+				.pattern("###")
+				.define('#', Items.TITANIUM.get())
+				.unlockedBy("get_titanium", has(Items.TITANIUM))
+				.save(this.output);
+
+		ShapelessRecipeBuilder
+				.shapeless(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.MISC, Items.TITANIUM.get(), 9)
+				.requires(Blocks.TITANIUM_BLOCK)
+				.unlockedBy("get_titanium_block", has(Blocks.TITANIUM_BLOCK))
+				.group("titanium")
+				.save(this.output);
+
+		ShapedRecipeBuilder
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.MISC,
+						Items.CONCENTRATED_TITANIUM.get())
+				.pattern("###")
+				.pattern("###")
+				.pattern("###")
+				.define('#', Blocks.TITANIUM_BLOCK.get())
+				.unlockedBy("get_titanium_block", has(Blocks.TITANIUM_BLOCK))
+				.save(this.output);
+
+		ShapedRecipeBuilder
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.MISC,
+						Items.TITANIUM_CORE.get())
+				.pattern(" # ")
+				.pattern("###")
+				.pattern(" # ")
+				.define('#', Items.CONCENTRATED_TITANIUM.get())
+				.unlockedBy("get_concentrated_titanium", has(Items.CONCENTRATED_TITANIUM))
+				.save(this.output);
+
+		oreSmelting(TITANIUM_PRODUCT, RecipeCategory.MISC, Items.TITANIUM, 1.3F, 200, "titanium");
+		oreBlasting(TITANIUM_PRODUCT, RecipeCategory.MISC, Items.TITANIUM, 1.3F, 100, "titanium");
+	}
+
+	public static class Runner extends RecipeProvider.Runner {
+		public Runner(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
+			super(output, provider);
+		}
+
+		@Override
+		protected RecipeProvider createRecipeProvider(HolderLookup.Provider provider, RecipeOutput output) {
+			return new RecipesProvider(provider, output);
+		}
+
+		@Override
+		public String getName() {
+			return "Supernova Recipes";
+		}
+	}
+}

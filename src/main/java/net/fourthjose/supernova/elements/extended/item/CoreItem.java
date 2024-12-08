@@ -30,7 +30,7 @@ public class CoreItem extends Item {
 		return ROLLER;
 	}
 
-	private final void RollPurity(ItemStack stack) {
+	private final void rollPurity(ItemStack stack) {
 		int purity = ROLLER.intRoll();
 		SingleInt convertedPurity = new SingleInt(purity);
 		stack.set(DataComponents.CORE_PURITY.get(), convertedPurity);
@@ -40,9 +40,15 @@ public class CoreItem extends Item {
 		stack.set(net.minecraft.core.component.DataComponents.RARITY, ROLLER.Purity(purity).getRight());
 	}
 
+	@Override
 	public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
 		if (stack.get(DataComponents.CORE_PURITY.get()) == null) {
-			RollPurity(stack);
+			rollPurity(stack);
+		} else {
+			float purity = stack.get(DataComponents.CORE_PURITY.get()).get();
+			if (stack.get(net.minecraft.core.component.DataComponents.RARITY) != ROLLER.Purity(purity).getRight()) {
+				stack.set(net.minecraft.core.component.DataComponents.RARITY, ROLLER.Purity(purity).getRight());
+			}
 		}
 	}
 
@@ -51,7 +57,7 @@ public class CoreItem extends Item {
 		if (player.containerMenu instanceof CraftingMenu craftingMenu) {
 			Slot outputSlot = craftingMenu.getSlot(0);
 			if (outputSlot.getItem().get(DataComponents.CORE_PURITY.get()) == null) {
-					RollPurity(stack);
+					rollPurity(stack);
 			}
 		}
 	}

@@ -19,12 +19,26 @@ import net.neoforged.neoforge.data.event.GatherDataEvent;
 public class MainDatagen {
 	@SubscribeEvent
 	public static void gather(GatherDataEvent dataEvent) {
-		ExistingFileHelper existingFileHelper = dataEvent.getExistingFileHelper();
+		ExistingFileHelper fileHelper = dataEvent.getExistingFileHelper();
 		CompletableFuture<HolderLookup.Provider> provider = dataEvent.getLookupProvider();
 		DataGenerator generator = dataEvent.getGenerator();
 		PackOutput output = generator.getPackOutput();
 
 		generator.addProvider(dataEvent.includeServer(), new LootTableProvider(output, Collections.emptySet(),
-				List.of(new LootTableProvider.SubProviderEntry(BlockLootTablesProvider::new, LootContextParamSets.BLOCK)), provider));
+				List.of(new LootTableProvider.SubProviderEntry(BlockLootTablesProvider::new,
+						LootContextParamSets.BLOCK)),
+				provider));
+
+		generator.addProvider(dataEvent.includeClient(), new ModelProvider(output, fileHelper));
+		generator.addProvider(dataEvent.includeClient(), new BlockstatesProvider(output, fileHelper));
+
+		BlockTagProvider blockTagProvider = new BlockTagProvider(output, provider, fileHelper);
+		generator.addProvider(dataEvent.includeClient(), blockTagProvider);
+		generator.addProvider(dataEvent.includeClient(),
+				new ItemTagProvider(output, provider, blockTagProvider.contentsGetter(), fileHelper));
+
+		generator.addProvider(
+				dataEvent.includeServer(),
+				new RecipesProvider.Runner(output, provider));
 	}
 }

@@ -42,8 +42,8 @@ public class BlockLootTablesProvider extends BlockLootSubProvider {
 	@Override
 	protected void generate() {
 		dropSelf(Blocks.TITANIUM_BLOCK.get());
-		add(Blocks.TITANIUM_ORE.get(), block -> createOreHardBonus(Blocks.TITANIUM_ORE.get(), Items.TITANIUM.get()));
-		add(Blocks.DEEPSLATE_TITANIUM_ORE.get(), block -> createOreHardBonus(Blocks.DEEPSLATE_TITANIUM_ORE.get(), Items.TITANIUM.get()));
+		add(Blocks.TITANIUM_ORE.get(), block -> createOreHardBonus(Blocks.TITANIUM_ORE.get(), Items.RAW_TITANIUM.get()));
+		add(Blocks.DEEPSLATE_TITANIUM_ORE.get(), block -> createOreHardBonus(Blocks.DEEPSLATE_TITANIUM_ORE.get(), Items.RAW_TITANIUM.get()));
 	}
 
 	@Override

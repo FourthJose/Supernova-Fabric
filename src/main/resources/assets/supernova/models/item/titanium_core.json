@@ -8,43 +8,43 @@
 			"predicate": {
 				"supernova:purity": 0.1
 			},
-			"model": "supernova:item/core/destroyed_titanium_core"
+			"model": "supernova:item/cores/titanium/destroyed_titanium_core"
 		},
 		{
 			"predicate": {
 				"supernova:purity": 0.2
 			},
-			"model": "supernova:item/core/very_impure_titanium_core"
+			"model": "supernova:item/cores/titanium/very_impure_titanium_core"
 		},
 		{
 			"predicate": {
 				"supernova:purity": 0.3
 			},
-			"model": "supernova:item/core/impure_titanium_core"
+			"model": "supernova:item/cores/titanium/impure_titanium_core"
 		},
 		{
 			"predicate": {
 				"supernova:purity": 0.4
 			},
-			"model": "supernova:item/core/flawed_titanium_core"
+			"model": "supernova:item/cores/titanium/flawed_titanium_core"
 		},
 		{
 			"predicate": {
 				"supernova:purity": 0.5
 			},
-			"model": "supernova:item/core/lustrous_titanium_core"
+			"model": "supernova:item/cores/titanium/lustrous_titanium_core"
 		},
 		{
 			"predicate": {
 				"supernova:purity": 0.6
 			},
-			"model": "supernova:item/core/flawless_titanium_core"
+			"model": "supernova:item/cores/titanium/flawless_titanium_core"
 		},
 		{
 			"predicate": {
 				"supernova:purity": 0.7
 			},
-			"model": "supernova:item/core/pure_titanium_core"
+			"model": "supernova:item/cores/titanium/pure_titanium_core"
 		}
 	]
 }
