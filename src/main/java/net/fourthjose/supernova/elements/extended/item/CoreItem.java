@@ -8,6 +8,7 @@ import net.fourthjose.supernova.data.DataComponents;
 import net.fourthjose.supernova.data.records.SingleInt;
 import net.fourthjose.supernova.misc.PurityRoller;
 import net.minecraft.ChatFormatting;
+import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.entity.Entity;
@@ -49,6 +50,11 @@ public class CoreItem extends Item {
 			if (stack.get(net.minecraft.core.component.DataComponents.RARITY) != ROLLER.Purity(purity).getRight()) {
 				stack.set(net.minecraft.core.component.DataComponents.RARITY, ROLLER.Purity(purity).getRight());
 			}
+			if (stack.get(net.minecraft.core.component.DataComponents.ITEM_NAME) != ROLLER.Purity(purity).getLeft()
+					.append(" ").append(this.getName())) {
+				stack.set(net.minecraft.core.component.DataComponents.ITEM_NAME,
+						ROLLER.Purity(purity).getLeft().append(" ").append(this.getName()));
+			}
 		}
 	}
 
@@ -57,9 +63,14 @@ public class CoreItem extends Item {
 		if (player.containerMenu instanceof CraftingMenu craftingMenu) {
 			Slot outputSlot = craftingMenu.getSlot(0);
 			if (outputSlot.getItem().get(DataComponents.CORE_PURITY.get()) == null) {
-					rollPurity(stack);
+				rollPurity(stack);
 			}
 		}
+	}
+
+	@Override
+	public void onCraftedPostProcess(ItemStack stack, Level level) {
+		rollPurity(stack);
 	}
 
 	@Override
@@ -68,9 +79,13 @@ public class CoreItem extends Item {
 		if (stack.get(DataComponents.CORE_PURITY.get()) != null) {
 			int corePurity = stack.get(DataComponents.CORE_PURITY.get()).get();
 			String stringData = String.valueOf(corePurity);
-			tooltipComponents
-					.add(Component.translatable("purity." + Supernova.ID).append(": ").withStyle(ChatFormatting.GRAY)
-							.append(Component.literal(stringData).withStyle(ROLLER.Color(corePurity))));
+			tooltipComponents.addAll(List.of(
+					Component.translatable("purity." + Supernova.ID).append(": ").withStyle(ChatFormatting.GRAY)
+							.append(Component.literal(stringData).withStyle(ROLLER.Color(corePurity))),
+					CommonComponents.EMPTY,
+					Component.translatable("core." + Supernova.ID + ".when_apply").append(": ")
+							.withStyle(ChatFormatting.GRAY)
+							.append(Component.literal(stringData).withStyle(ROLLER.Color(corePurity)))));
 		}
 	}
 }

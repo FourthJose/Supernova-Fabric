@@ -20,7 +20,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class Items {
 	public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(Supernova.ID);
 
-	public static <T extends Item> DeferredItem<T> item(String name, Item.Properties properties,
+	private static <T extends Item> DeferredItem<T> item(String name, Item.Properties properties,
 			Function<Item.Properties, T> constructor) {
 		return ITEMS.register(name, () -> constructor.apply(properties
 				.setId(ResourceKey.create(Registries.ITEM, ResourceLocation.parse(Supernova.ID + ":" + name)))));

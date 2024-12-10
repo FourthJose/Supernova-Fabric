@@ -3,7 +3,8 @@
 	"package": "net.fourthjose.supernova.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
-		"EnchantmentMixin"
+		"EnchantmentMixin",
+		"ItemStackMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

@@ -32,18 +32,11 @@ public class BlockLootTablesProvider extends BlockLootSubProvider {
 						.apply(ApplyBonusCount.addOreBonusCount(registrylookup.getOrThrow(Enchantments.FORTUNE)))));
 	}
 
-	protected LootTable.Builder createOreHardBonus(Block block, Item item) {
-		HolderLookup.RegistryLookup<Enchantment> registrylookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
-		return this.createSilkTouchDispatchTable(block, this.applyExplosionDecay(block, LootItem.lootTableItem(item)
-				.apply(ApplyBonusCount
-						.addBonusBinomialDistributionCount(registrylookup.getOrThrow(Enchantments.FORTUNE), 0.1F, 0))));
-	}
-
 	@Override
 	protected void generate() {
 		dropSelf(Blocks.TITANIUM_BLOCK.get());
-		add(Blocks.TITANIUM_ORE.get(), block -> createOreHardBonus(Blocks.TITANIUM_ORE.get(), Items.RAW_TITANIUM.get()));
-		add(Blocks.DEEPSLATE_TITANIUM_ORE.get(), block -> createOreHardBonus(Blocks.DEEPSLATE_TITANIUM_ORE.get(), Items.RAW_TITANIUM.get()));
+		add(Blocks.TITANIUM_ORE.get(), block -> createOreDrop(Blocks.TITANIUM_ORE.get(), Items.RAW_TITANIUM.get()));
+		add(Blocks.DEEPSLATE_TITANIUM_ORE.get(), block -> createOreDrop(Blocks.DEEPSLATE_TITANIUM_ORE.get(), Items.RAW_TITANIUM.get()));
 	}
 
 	@Override

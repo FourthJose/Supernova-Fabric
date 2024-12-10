@@ -19,7 +19,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 public class Blocks {
 	public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Supernova.ID);
 
-	public static <T extends Block> DeferredBlock<T> blockWithItem(String name, BlockBehaviour.Properties properties,
+	private static <T extends Block> DeferredBlock<T> blockWithItem(String name, BlockBehaviour.Properties properties,
 			Function<BlockBehaviour.Properties, T> constructor) {
 		DeferredBlock<T> returnBlock = BLOCKS.register(name, () -> constructor.apply(properties
 				.setId(ResourceKey.create(Registries.BLOCK, ResourceLocation.parse(Supernova.ID + ":" + name)))));

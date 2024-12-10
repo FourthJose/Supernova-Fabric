@@ -5,7 +5,6 @@ import java.util.function.UnaryOperator;
 import org.apache.commons.lang3.tuple.Triple;
 
 import net.fourthjose.supernova.Supernova;
-import net.fourthjose.supernova.elements.extended.Rarities;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;

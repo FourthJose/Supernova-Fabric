@@ -1,0 +1,6 @@
+{
+  "parent": "supernova:item/longsword",
+  "textures": {
+    "display": "supernova:item/reapers_longsword_display"
+  }
+}
