@@ -20,6 +20,7 @@ public class Tags {
 
 	public static class Items {
 		public static final TagKey<Item> TITANIUM_TOOL_MATERIALS = Tag("titanium_tool_materials");
+		public static final TagKey<Item> REPAIRS_TITANIC_ARMOR = Tag("titanic_repairs");
 
 		private static TagKey<Item> Tag(String name) {
 			return ItemTags.create(ResourceLocation.fromNamespaceAndPath(Supernova.ID, name));

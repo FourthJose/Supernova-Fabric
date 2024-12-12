@@ -3,6 +3,7 @@ package net.fourthjose.supernova.elements;
 import java.util.function.Function;
 
 import net.fourthjose.supernova.Supernova;
+import net.fourthjose.supernova.data.ArmorMaterials;
 import net.fourthjose.supernova.data.ToolMaterials;
 import net.fourthjose.supernova.elements.extended.Rarities;
 import net.fourthjose.supernova.elements.extended.item.CoreItem;
@@ -12,9 +13,11 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.food.FoodProperties;
+import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.ToolMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
@@ -52,6 +55,30 @@ public class Items {
 	public static final DeferredItem<RangedSwordItem> TITANIUM_KATANA = item("titanium_katana", new Item.Properties(),
 			(props) -> {
 				return new RangedSwordItem(ToolMaterials.TITANIUM, 8.0F, -2.0F, 0.5F, props);
+			});
+
+	public static final DeferredItem<ArmorItem> TITANIUM_HELMET = item("titanium_helmet", new Item.Properties(),
+			(props) -> {
+				return new ArmorItem(ArmorMaterials.TITANIUM.get(), ArmorType.HELMET,
+						props);
+			});
+
+	public static final DeferredItem<ArmorItem> TITANIUM_CHESTPLATE = item("titanium_chestplate", new Item.Properties(),
+			(props) -> {
+				return new ArmorItem(ArmorMaterials.TITANIUM.get(), ArmorType.CHESTPLATE,
+						props);
+			});
+
+	public static final DeferredItem<ArmorItem> TITANIUM_LEGGINGS = item("titanium_leggings", new Item.Properties(),
+			(props) -> {
+				return new ArmorItem(ArmorMaterials.TITANIUM.get(), ArmorType.LEGGINGS,
+						props);
+			});
+
+	public static final DeferredItem<ArmorItem> TITANIUM_BOOTS = item("titanium_boots", new Item.Properties(),
+			(props) -> {
+				return new ArmorItem(ArmorMaterials.TITANIUM.get(), ArmorType.BOOTS,
+						props);
 			});
 
 	public static final DeferredItem<RangedSwordItem> REAPERS_LONGSWORD = item(

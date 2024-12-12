@@ -88,7 +88,7 @@ public class RecipesProvider extends RecipeProvider implements IConditionBuilder
 				.save(this.output);
 
 		ShapedRecipeBuilder
-				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.MISC,
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.COMBAT,
 						Items.TITANIUM_SWORD.get())
 				.pattern("#")
 				.pattern("#")
@@ -99,14 +99,14 @@ public class RecipesProvider extends RecipeProvider implements IConditionBuilder
 				.save(this.output);
 
 		ShapedRecipeBuilder
-				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.MISC,
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.COMBAT,
 						Items.TITANIUM_KATANA.get())
 				.pattern("#C ")
-				.pattern("C#I")
-				.pattern(" IS")
+				.pattern("C#N")
+				.pattern(" NS")
 				.define('#', Items.TITANIUM_PLATE.get())
 				.define('C', Items.CONCENTRATED_TITANIUM.get())
-				.define('I', net.minecraft.world.item.Items.IRON_BLOCK)
+				.define('N', net.minecraft.world.item.Items.NETHERITE_INGOT)
 				.define('S', Items.TITANIUM_SWORD.get())
 				.unlockedBy("get_titanium_plate", has(Items.TITANIUM_PLATE))
 				.unlockedBy("get_concentrated_titanium", has(Items.CONCENTRATED_TITANIUM))
@@ -115,14 +115,14 @@ public class RecipesProvider extends RecipeProvider implements IConditionBuilder
 				.save(this.output, Supernova.ID + ":titanium_katana_2");
 
 		ShapedRecipeBuilder
-				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.MISC,
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.COMBAT,
 						Items.TITANIUM_KATANA.get())
 				.pattern(" C#")
-				.pattern("I#C")
-				.pattern("SI ")
+				.pattern("N#C")
+				.pattern("SN ")
 				.define('#', Items.TITANIUM_PLATE.get())
 				.define('C', Items.CONCENTRATED_TITANIUM.get())
-				.define('I', net.minecraft.world.item.Items.IRON_BLOCK)
+				.define('N', net.minecraft.world.item.Items.NETHERITE_INGOT)
 				.define('S', Items.TITANIUM_SWORD.get())
 				.unlockedBy("get_titanium_plate", has(Items.TITANIUM_PLATE))
 				.unlockedBy("get_concentrated_titanium", has(Items.CONCENTRATED_TITANIUM))

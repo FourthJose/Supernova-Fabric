@@ -1,17 +1,17 @@
 {
   "type": "minecraft:crafting_shaped",
-  "category": "misc",
+  "category": "equipment",
   "group": "titanium_katana",
   "key": {
     "#": "supernova:titanium_plate",
     "C": "supernova:concentrated_titanium",
-    "I": "minecraft:iron_block",
+    "N": "minecraft:netherite_ingot",
     "S": "supernova:titanium_sword"
   },
   "pattern": [
     "#C ",
-    "C#I",
-    " IS"
+    "C#N",
+    " NS"
   ],
   "result": {
     "count": 1,
