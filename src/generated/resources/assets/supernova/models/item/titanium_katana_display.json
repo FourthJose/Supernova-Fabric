@@ -1,0 +1,6 @@
+{
+  "parent": "supernova:item/ranged_sword",
+  "textures": {
+    "display": "supernova:item/titanium_katana_display"
+  }
+}

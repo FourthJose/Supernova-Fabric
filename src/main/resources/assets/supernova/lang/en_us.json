@@ -8,6 +8,10 @@
 	"item.supernova.titanium": "Titanium",
 	"item.supernova.concentrated_titanium": "Concentrated Titanium",
 	"item.supernova.titanium_core": "Titanium Core",
+	"item.supernova.titanium_plate": "Titanium Plate",
+
+	"item.supernova.titanium_sword": "Titanium Sword",
+	"item.supernova.titanium_katana": "Titanium Katana",
 
 	"purity.supernova": "Purity",
 	"purity.supernova.unknown": "Unknown",
@@ -18,6 +22,8 @@
 	"purity.supernova.lustrous": "Lustrous",
 	"purity.supernova.flawless": "Flawless",
 	"purity.supernova.pure": "Pure",
+
+	"core.supernova.when_applied.on_armor": "When Applied on Armor",
 
 	"item.supernova.warden_staff": "Warden Staff",
 	"subtitles.supernova.player.sonic_boom": "Player casts a sonically-charged shriek",

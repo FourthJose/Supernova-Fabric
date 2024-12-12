@@ -14,12 +14,13 @@ import net.minecraft.world.item.component.Tool.Rule;
 import net.minecraft.world.level.block.Blocks;
 
 public class RangedSwordItem extends RangedMeleeItem {
+	@SuppressWarnings("unchecked")
 	public RangedSwordItem(ToolMaterial material, float attackDamageBonus, float attackSpeedBonus,
 			float attackRangeBonus,
 			Item.Properties properties) {
 		super(material, attackDamageBonus, attackSpeedBonus, attackRangeBonus, properties.component(DataComponents.TOOL,
 				new Tool(List.of(Rule.minesAndDrops(
-						HolderSet.direct(new Holder[] { Blocks.COBWEB.builtInRegistryHolder() }), 15.0F),
+						HolderSet.direct(new Holder[] { BuiltInRegistries.BLOCK.wrapAsHolder(Blocks.COBWEB) }), 15.0F),
 						Rule.overrideSpeed(BuiltInRegistries
 								.acquireBootstrapRegistrationLookup(BuiltInRegistries.BLOCK)
 								.getOrThrow(BlockTags.SWORD_EFFICIENT), 1.5F)),

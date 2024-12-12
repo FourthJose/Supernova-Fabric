@@ -29,6 +29,17 @@ public class ModelProvider extends ItemModelProvider {
 						ResourceLocation.fromNamespaceAndPath(item.getNamespace(), "item/" + item.getPath() + "_display"));
 	}
 
+	private void katanaItem(Item item) {
+		basicItem(item);
+		this.katanaItem((ResourceLocation) Objects.requireNonNull(BuiltInRegistries.ITEM.getKey(item)));
+	}
+	
+	private ItemModelBuilder katanaItem(ResourceLocation item) {
+		return (ItemModelBuilder) ((ItemModelBuilder) ((ItemModelBuilder) this.getBuilder(item.toString() + "_display"))
+				.parent(new ModelFile.UncheckedModelFile(modLoc("item/ranged_sword")))).texture("display",
+						ResourceLocation.fromNamespaceAndPath(item.getNamespace(), "item/" + item.getPath() + "_display"));
+	}
+
 	@Override
 	protected void registerModels() {
 		basicItem(Items.ORANGE.get());
@@ -38,5 +49,8 @@ public class ModelProvider extends ItemModelProvider {
 		basicItem(Items.TITANIUM.get());
 		basicItem(Items.RAW_TITANIUM.get());
 		basicItem(Items.CONCENTRATED_TITANIUM.get());
+		basicItem(Items.TITANIUM_PLATE.get());
+		handheldItem(Items.TITANIUM_SWORD.get());
+		katanaItem(Items.TITANIUM_KATANA.get());
 	}
 }

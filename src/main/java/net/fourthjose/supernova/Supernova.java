@@ -39,6 +39,8 @@ public class Supernova {
 		Items.Register(modEventBus);
 
 		Blocks.Register(modEventBus);
+
+		ExtendedItemProperties.Implement();
 		
 		DataComponents.Register(modEventBus);
 
@@ -77,7 +79,6 @@ public class Supernova {
 	public static class ClientModEvents {
 		@SubscribeEvent
 		public static void onClientSetup(FMLClientSetupEvent event) {
-			ExtendedItemProperties.Implement();
 			LOGGER.info("HELLO FROM CLIENT SETUP");
 			LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
 		}

@@ -3,6 +3,7 @@ package net.fourthjose.supernova.elements;
 import java.util.function.Function;
 
 import net.fourthjose.supernova.Supernova;
+import net.fourthjose.supernova.data.ToolMaterials;
 import net.fourthjose.supernova.elements.extended.Rarities;
 import net.fourthjose.supernova.elements.extended.item.CoreItem;
 import net.fourthjose.supernova.elements.extended.item.RangedSwordItem;
@@ -12,6 +13,7 @@ import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
@@ -35,9 +37,22 @@ public class Items {
 	public static final DeferredItem<Item> CONCENTRATED_TITANIUM = item("concentrated_titanium",
 			new Item.Properties(), Item::new);
 
-	public static final DeferredItem<CoreItem> TITANIUM_CORE = item("titanium_core", new Item.Properties().stacksTo(64), (props) -> {
-		return new CoreItem(props);
-	});
+	public static final DeferredItem<Item> TITANIUM_PLATE = item("titanium_plate", new Item.Properties(), Item::new);
+
+	public static final DeferredItem<CoreItem> TITANIUM_CORE = item("titanium_core", new Item.Properties().stacksTo(64),
+			(props) -> {
+				return new CoreItem(props, CoreItem.CORE_ARMOR_BOOST);
+			});
+
+	public static final DeferredItem<SwordItem> TITANIUM_SWORD = item("titanium_sword", new Item.Properties(),
+			(props) -> {
+				return new SwordItem(ToolMaterials.TITANIUM, -0.5F, -2.4F, props);
+			});
+
+	public static final DeferredItem<RangedSwordItem> TITANIUM_KATANA = item("titanium_katana", new Item.Properties(),
+			(props) -> {
+				return new RangedSwordItem(ToolMaterials.TITANIUM, 8.0F, -2.0F, 0.5F, props);
+			});
 
 	public static final DeferredItem<RangedSwordItem> REAPERS_LONGSWORD = item(
 			"reapers_longsword", new Item.Properties(), (props) -> {

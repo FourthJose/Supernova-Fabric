@@ -28,8 +28,11 @@ public class CreativeTabs {
 						output.accept(Items.RAW_TITANIUM.get());
 						output.accept(Items.TITANIUM.get());
 						output.accept(Items.CONCENTRATED_TITANIUM.get());
+						output.accept(Items.TITANIUM_PLATE.get());
 						output.accept(Items.TITANIUM_CORE.get());
 						output.accept(Blocks.TITANIUM_BLOCK.get());
+						output.accept(Items.TITANIUM_SWORD.get());
+						output.accept(Items.TITANIUM_KATANA.get());
 						output.accept(Items.REAPERS_LONGSWORD.get());
 						output.accept(Items.WARDEN_STAFF.get());
 					}).build());

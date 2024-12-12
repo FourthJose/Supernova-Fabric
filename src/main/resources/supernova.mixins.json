@@ -4,10 +4,11 @@
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"EnchantmentMixin",
-		"ItemStackMixin"
+		"ItemStackMixin",
+		"ItemStackAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1
 	},
-	"refmap": "supernova.mixins.refmap.json"
+	"refmap": "mixins.supernova.refmap.json"
 }

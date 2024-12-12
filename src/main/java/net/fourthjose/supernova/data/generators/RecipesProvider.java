@@ -3,6 +3,7 @@ package net.fourthjose.supernova.data.generators;
 import java.util.List;
 import java.util.concurrent.CompletableFuture;
 
+import net.fourthjose.supernova.Supernova;
 import net.fourthjose.supernova.elements.Blocks;
 import net.fourthjose.supernova.elements.Items;
 import net.minecraft.core.HolderLookup;
@@ -76,6 +77,57 @@ public class RecipesProvider extends RecipeProvider implements IConditionBuilder
 				.pattern(" # ")
 				.define('#', Items.CONCENTRATED_TITANIUM.get())
 				.unlockedBy("get_concentrated_titanium", has(Items.CONCENTRATED_TITANIUM))
+				.save(this.output);
+
+		ShapedRecipeBuilder
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.MISC,
+						Items.TITANIUM_PLATE.get())
+				.pattern("###")
+				.define('#', Items.CONCENTRATED_TITANIUM.get())
+				.unlockedBy("get_concentrated_titanium", has(Items.CONCENTRATED_TITANIUM))
+				.save(this.output);
+
+		ShapedRecipeBuilder
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.MISC,
+						Items.TITANIUM_SWORD.get())
+				.pattern("#")
+				.pattern("#")
+				.pattern("S")
+				.define('#', Items.TITANIUM.get())
+				.define('S', net.minecraft.world.item.Items.STICK)
+				.unlockedBy("get_titanium", has(Items.TITANIUM))
+				.save(this.output);
+
+		ShapedRecipeBuilder
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.MISC,
+						Items.TITANIUM_KATANA.get())
+				.pattern("#C ")
+				.pattern("C#I")
+				.pattern(" IS")
+				.define('#', Items.TITANIUM_PLATE.get())
+				.define('C', Items.CONCENTRATED_TITANIUM.get())
+				.define('I', net.minecraft.world.item.Items.IRON_BLOCK)
+				.define('S', Items.TITANIUM_SWORD.get())
+				.unlockedBy("get_titanium_plate", has(Items.TITANIUM_PLATE))
+				.unlockedBy("get_concentrated_titanium", has(Items.CONCENTRATED_TITANIUM))
+				.unlockedBy("get_titanium_sword", has(Items.TITANIUM_SWORD))
+				.group("titanium_katana")
+				.save(this.output, Supernova.ID + ":titanium_katana_2");
+
+		ShapedRecipeBuilder
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.MISC,
+						Items.TITANIUM_KATANA.get())
+				.pattern(" C#")
+				.pattern("I#C")
+				.pattern("SI ")
+				.define('#', Items.TITANIUM_PLATE.get())
+				.define('C', Items.CONCENTRATED_TITANIUM.get())
+				.define('I', net.minecraft.world.item.Items.IRON_BLOCK)
+				.define('S', Items.TITANIUM_SWORD.get())
+				.unlockedBy("get_titanium_plate", has(Items.TITANIUM_PLATE))
+				.unlockedBy("get_concentrated_titanium", has(Items.CONCENTRATED_TITANIUM))
+				.unlockedBy("get_titanium_sword", has(Items.TITANIUM_SWORD))
+				.group("titanium_katana")
 				.save(this.output);
 
 		oreSmelting(TITANIUM_PRODUCT, RecipeCategory.MISC, Items.TITANIUM, 1.3F, 200, "titanium");

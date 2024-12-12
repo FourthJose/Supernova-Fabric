@@ -5,11 +5,17 @@ import java.util.function.UnaryOperator;
 import org.apache.commons.lang3.tuple.Triple;
 
 import net.fourthjose.supernova.Supernova;
+import net.fourthjose.supernova.elements.extended.item.CoreItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
+import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.Rarity;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 
 public class PurityRoller {
 	private final double maxPurity;
@@ -64,5 +70,30 @@ public class PurityRoller {
 			case -1 -> Triple.of(Component.translatable("purity." + Supernova.ID + ".pure"), 0.7F, Rarity.EPIC);
 			default -> Triple.of(Component.translatable("purity." + Supernova.ID + ".unknown"), 0.0F, Rarity.COMMON);
 		};
+	}
+
+	public final ItemAttributeModifiers attributeBoost(Class<?> instance, ResourceLocation slot, float purity) {
+		int rollSection = ((purity / this.max) == 1) ? -1 : (int) Math.ceil((purity / this.max) * 10);
+		double multiplier = switch (rollSection) {
+			case 0 -> 1.0D;
+			case 1, 2, 3 -> 1.3D;
+			case 4, 5, 6 -> 1.5D;
+			case 7, 8 -> 1.8D;
+			case 9, 10 -> 2.2D;
+			case -1 -> 3.5D;
+			default -> 0.0D;
+		};
+		if (instance == CoreItem.class) {
+			return switch (slot.getPath()) {
+				case "core_armor_boost" -> ItemAttributeModifiers.builder()
+						.add(Attributes.ARMOR, new AttributeModifier(CoreItem.CORE_ARMOR_BOOST,
+								Math.round(purity / 10) / 10 + Math.pow(multiplier, 2),
+								AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.ARMOR)
+						.build();
+				default -> ItemAttributeModifiers.builder().build();
+			};
+		}
+
+		return ItemAttributeModifiers.builder().build();
 	}
 }

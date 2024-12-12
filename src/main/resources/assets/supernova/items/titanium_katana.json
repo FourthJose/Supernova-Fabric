@@ -1,0 +1,33 @@
+{
+	"model": {
+		"type": "minecraft:select",
+		"property": "minecraft:display_context",
+		"fallback": {
+			"type": "minecraft:model",
+			"model": "supernova:item/titanium_katana_display"
+		},
+		"cases": [
+			{
+				"when": "gui",
+				"model": {
+					"type": "minecraft:model",
+					"model": "supernova:item/titanium_katana"
+				}
+			},
+			{
+				"when": "ground",
+				"model": {
+					"type": "minecraft:model",
+					"model": "supernova:item/titanium_katana"
+				}
+			},
+			{
+				"when": "fixed",
+				"model": {
+					"type": "minecraft:model",
+					"model": "supernova:item/titanium_katana"
+				}
+			}
+		]
+	}
+}

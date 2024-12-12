@@ -1,4 +1,4 @@
-// 1.21.4	2024-12-09T20:23:37.8128082	Item Models: supernova
+// 1.21.4	2024-12-11T23:08:14.9719895	Item Models: supernova
 ebe4f81ed652e01f3c75b97bbfbda6b7937d2547 assets/supernova/models/item/concentrated_titanium.json
 76fbef4fbd95e77f28bea6d34f173158c855031d assets/supernova/models/item/marker.json
 d842454673c21564cc65a8b7a761cb4101186078 assets/supernova/models/item/orange.json
@@ -6,4 +6,8 @@ d842454673c21564cc65a8b7a761cb4101186078 assets/supernova/models/item/orange.jso
 5388dde03fe883bb900724468bcf93b1399cd50a assets/supernova/models/item/reapers_longsword.json
 9f66475643396a1f09aa61010ca76775514e00e8 assets/supernova/models/item/reapers_longsword_display.json
 18458ad4773564af583b5304f9af644a61a40f7b assets/supernova/models/item/titanium.json
+f2586c96cbd085cbefb4b0733e0e763a655441a1 assets/supernova/models/item/titanium_katana.json
+01a16abea2a45af114fde88bf7556285cc0656a1 assets/supernova/models/item/titanium_katana_display.json
+bd13a12b8d0e39c6d88fda155f76d1e81e2008db assets/supernova/models/item/titanium_plate.json
+5fcd395e0746732a8d77cc28e3bf276f02c2f728 assets/supernova/models/item/titanium_sword.json
 8870e4377ce3e03889ade0157ce26a5acbbc9832 assets/supernova/models/item/warden_staff.json

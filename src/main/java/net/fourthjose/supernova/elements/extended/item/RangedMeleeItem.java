@@ -1,6 +1,5 @@
 package net.fourthjose.supernova.elements.extended.item;
 
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
@@ -8,6 +7,7 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
+import net.neoforged.neoforge.common.util.AttributeUtil;
 
 public class RangedMeleeItem extends SwordItem {
 	public RangedMeleeItem(ToolMaterial material, float attackDamageBonus, float attackSpeedBonus, float attackRangeBonus,
@@ -24,7 +24,7 @@ public class RangedMeleeItem extends SwordItem {
 								(double) attackSpeedBonus, AttributeModifier.Operation.ADD_VALUE),
 								EquipmentSlotGroup.MAINHAND)
 						.add(Attributes.ENTITY_INTERACTION_RANGE,
-								new AttributeModifier(ResourceLocation.withDefaultNamespace("entity_interaction_range"),
+								new AttributeModifier(AttributeUtil.BASE_ENTITY_REACH_ID,
 										attackRangeBonus, AttributeModifier.Operation.ADD_VALUE),
 								EquipmentSlotGroup.MAINHAND)
 						.build()));

@@ -1,0 +1,54 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "get_concentrated_titanium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "supernova:concentrated_titanium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_titanium_plate": {
+      "conditions": {
+        "items": [
+          {
+            "items": "supernova:titanium_plate"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "get_titanium_sword": {
+      "conditions": {
+        "items": [
+          {
+            "items": "supernova:titanium_sword"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipe": "supernova:titanium_katana"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "get_titanium_plate",
+      "get_concentrated_titanium",
+      "get_titanium_sword"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "supernova:titanium_katana"
+    ]
+  }
+}

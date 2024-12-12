@@ -1,4 +1,4 @@
-// 1.21.4	2024-12-09T20:33:40.3492986	Supernova Recipes
+// 1.21.4	2024-12-11T23:06:27.7642483	Supernova Recipes
 bafb4db5d08a8d358649c1320b0abf349e6a867e data/minecraft/advancement/recipes/misc/titanium_from_blasting_deepslate_titanium_ore.json
 b8b8667ec52c2718d8fcb1efab9892546a4f7046 data/minecraft/advancement/recipes/misc/titanium_from_blasting_raw_titanium.json
 95b8833db3ab0f8859a5ed65a91ab1cc171b6803 data/minecraft/advancement/recipes/misc/titanium_from_blasting_titanium_ore.json
@@ -15,7 +15,15 @@ c42d7d6a887642ea3422ad8cf8ec5b2d0bc10a21 data/minecraft/recipe/titanium_from_sme
 900fb25a10f2b9177a70cb9532e9af032c88fb55 data/supernova/advancement/recipes/misc/concentrated_titanium.json
 5ee2ddd89c4e91036fa6ad992c73bc0bb141b7a4 data/supernova/advancement/recipes/misc/titanium.json
 df380a672f6a224642dafacab32c451ec2ee88c8 data/supernova/advancement/recipes/misc/titanium_core.json
+915eda610ebd4a6b11b24be918d4771f60614f1a data/supernova/advancement/recipes/misc/titanium_katana.json
+3c217f699bb0ea14f0b0ddf8ad55fdc36b99cc5a data/supernova/advancement/recipes/misc/titanium_katana_2.json
+b00b92ed80a306a947b612216eb98119722b69a6 data/supernova/advancement/recipes/misc/titanium_plate.json
+9bd64ebbacbf029fcad7b0eecf88894fe0439c44 data/supernova/advancement/recipes/misc/titanium_sword.json
 7bcd5c360f2817eb2fb2331cf19bbe8b79eaaf73 data/supernova/recipe/concentrated_titanium.json
 e27051b795f2b07aa81ab775595b1495a9573ec6 data/supernova/recipe/titanium.json
 1f81ad2fcad2e0396128218f378f0e41c5bcac3e data/supernova/recipe/titanium_block.json
 15db261862ce6f4177d31ba26dc9b60550083d45 data/supernova/recipe/titanium_core.json
+7080c3aedff0a001c6320bdf4a533156e1c0b482 data/supernova/recipe/titanium_katana.json
+33c2387b4aad141e0d7698ee412b8a12986a2c78 data/supernova/recipe/titanium_katana_2.json
+fbdbd6d6287d963cd5fd4478ecf99856cc4b4d88 data/supernova/recipe/titanium_plate.json
+3643128bf188bbff81ebbf44c4718cfd975818e6 data/supernova/recipe/titanium_sword.json
