@@ -4,11 +4,16 @@ import java.util.function.Function;
 
 import net.fourthjose.supernova.Supernova;
 import net.fourthjose.supernova.data.ArmorMaterials;
+import net.fourthjose.supernova.data.CoreMaterial;
 import net.fourthjose.supernova.data.ToolMaterials;
 import net.fourthjose.supernova.elements.extended.Rarities;
 import net.fourthjose.supernova.elements.extended.item.CoreItem;
 import net.fourthjose.supernova.elements.extended.item.RangedSwordItem;
 import net.fourthjose.supernova.elements.extended.item.WardenStaff;
+import net.fourthjose.supernova.elements.extended.item.equipment.CustomArmorItem;
+import net.fourthjose.supernova.elements.extended.item.equipment.PowerableArmorItem;
+import net.fourthjose.supernova.models.armor.titanic.TitanicChestplate;
+import net.fourthjose.supernova.models.armor.titanic.TitanicHelmet;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -44,7 +49,7 @@ public class Items {
 
 	public static final DeferredItem<CoreItem> TITANIUM_CORE = item("titanium_core", new Item.Properties().stacksTo(64),
 			(props) -> {
-				return new CoreItem(props, CoreItem.CORE_ARMOR_BOOST);
+				return new CoreItem(props, CoreItem.BOOST_ARMOR, CoreMaterial.TITANIUM);
 			});
 
 	public static final DeferredItem<SwordItem> TITANIUM_SWORD = item("titanium_sword", new Item.Properties(),
@@ -78,6 +83,31 @@ public class Items {
 	public static final DeferredItem<ArmorItem> TITANIUM_BOOTS = item("titanium_boots", new Item.Properties(),
 			(props) -> {
 				return new ArmorItem(ArmorMaterials.TITANIUM.get(), ArmorType.BOOTS,
+						props);
+			});
+
+	public static final DeferredItem<PowerableArmorItem> TITANIC_HELMET = item("titanic_helmet", new Item.Properties(),
+			(props) -> {
+				return new PowerableArmorItem(ArmorMaterials.TITANIC, ArmorType.HELMET,
+						props, TitanicHelmet.class, 1);
+			});
+
+	public static final DeferredItem<PowerableArmorItem> TITANIC_CHESTPLATE = item("titanic_chestplate",
+			new Item.Properties(),
+			(props) -> {
+				return new PowerableArmorItem(ArmorMaterials.TITANIC, ArmorType.CHESTPLATE,
+						props, TitanicChestplate.class, 1);
+			});
+
+	public static final DeferredItem<ArmorItem> TITANIC_LEGGINGS = item("titanic_leggings", new Item.Properties(),
+			(props) -> {
+				return new ArmorItem(ArmorMaterials.TITANIC.get(), ArmorType.LEGGINGS,
+						props);
+			});
+
+	public static final DeferredItem<ArmorItem> TITANIC_BOOTS = item("titanic_boots", new Item.Properties(),
+			(props) -> {
+				return new ArmorItem(ArmorMaterials.TITANIC.get(), ArmorType.BOOTS,
 						props);
 			});
 

@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemMode
 
 @OnlyIn(Dist.CLIENT)
 public class Getter {
+	@SuppressWarnings("unchecked")
 	public static ExtraCodecs.LateBoundIdMapper<ResourceLocation, MapCodec<? extends RangeSelectItemModelProperty>> IDMapperGetter() {
 		try {
 			Field field = RangeSelectItemModelProperties.class.getDeclaredField("ID_MAPPER");

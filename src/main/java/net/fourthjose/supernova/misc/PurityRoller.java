@@ -86,8 +86,8 @@ public class PurityRoller {
 		if (instance == CoreItem.class) {
 			return switch (slot.getPath()) {
 				case "core_armor_boost" -> ItemAttributeModifiers.builder()
-						.add(Attributes.ARMOR, new AttributeModifier(CoreItem.CORE_ARMOR_BOOST,
-								Math.round(purity / 10) / 10 + Math.pow(multiplier, 2),
+						.add(Attributes.ARMOR, new AttributeModifier(CoreItem.BOOST_ARMOR,
+								Math.round(Math.pow(multiplier * purity / 500, 2)) + 1,
 								AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.ARMOR)
 						.build();
 				default -> ItemAttributeModifiers.builder().build();

@@ -13,6 +13,11 @@
 	"item.supernova.titanium_sword": "Titanium Sword",
 	"item.supernova.titanium_katana": "Titanium Katana",
 
+	"item.supernova.titanium_helmet": "Titanium Helmet",
+	"item.supernova.titanium_chestplate": "Titanium Chestplate",
+	"item.supernova.titanium_leggings": "Titanium Leggings",
+	"item.supernova.titanium_boots": "Titanium Boots",
+
 	"purity.supernova": "Purity",
 	"purity.supernova.unknown": "Unknown",
 	"purity.supernova.destroyed": "Destroyed",
@@ -32,5 +37,6 @@
 	"block.supernova.titanium_ore": "Titanium Ore",
 	"block.supernova.deepslate_titanium_ore": "Deepslate Titanium Ore",
 
-	"tab.supernova.basics": "Supernova: Basics"
+	"tab.supernova.basics": "Supernova: Basics",
+	"tab.supernova.titanium": "Supernova: Titanium Items"
 }

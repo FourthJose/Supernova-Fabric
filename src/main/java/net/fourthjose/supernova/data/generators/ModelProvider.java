@@ -34,6 +34,7 @@ public class ModelProvider extends ItemModelProvider {
 		trimMaterials.put(TrimMaterials.DIAMOND, 0.8F);
 		trimMaterials.put(TrimMaterials.LAPIS, 0.9F);
 		trimMaterials.put(TrimMaterials.AMETHYST, 1.0F);
+		trimMaterials.put(TrimMaterials.RESIN, 1.1F);
 	}
 
 	public ModelProvider(PackOutput output, ExistingFileHelper fileHelper) {
@@ -67,8 +68,6 @@ public class ModelProvider extends ItemModelProvider {
 	private void trimmedArmorItem(DeferredItem<ArmorItem> itemDeferredItem) {
 		if (itemDeferredItem.get() instanceof ArmorItem armorItem) {
 			trimMaterials.forEach((trimMaterial, value) -> {
-				float trimValue = value;
-
 				String armorType = switch (armorItem.components().get(DataComponents.EQUIPPABLE).slot()) {
 					case HEAD -> "helmet";
 					case CHEST -> "chestplate";
@@ -82,7 +81,6 @@ public class ModelProvider extends ItemModelProvider {
 				String currentTrimName = armorItemPath + "_" + trimMaterial.location().getPath() + "_trim";
 				ResourceLocation armorItemResLoc = ResourceLocation.parse(armorItemPath);
 				ResourceLocation trimResLoc = ResourceLocation.parse(trimPath); // minecraft namespace
-				ResourceLocation trimNameResLoc = ResourceLocation.parse(currentTrimName);
 
 				// This is used for making the ExistingFileHelper acknowledge that this texture
 				// exist, so this will
@@ -96,15 +94,9 @@ public class ModelProvider extends ItemModelProvider {
 						.texture("layer1", trimResLoc);
 
 				// Non-trimmed armorItem file (normal variant)
-				this.withExistingParent(itemDeferredItem.getId().getPath(),
-						mcLoc("item/generated"))
-						.override()
-						.model(new ModelFile.UncheckedModelFile(
-								trimNameResLoc.getNamespace() + ":item/" + trimNameResLoc.getPath()))
-						.predicate(mcLoc("trim_type"), trimValue).end()
-						.texture("layer0",
-								ResourceLocation.fromNamespaceAndPath(Supernova.ID,
-										"item/" + itemDeferredItem.getId().getPath()));
+				this.withExistingParent(itemDeferredItem.getId().getPath(), mcLoc("item/generated")).texture("layer0",
+						ResourceLocation.fromNamespaceAndPath(Supernova.ID,
+								"item/" + itemDeferredItem.getId().getPath()));
 			});
 		}
 	}
@@ -125,5 +117,6 @@ public class ModelProvider extends ItemModelProvider {
 		trimmedArmorItem(Items.TITANIUM_CHESTPLATE);
 		trimmedArmorItem(Items.TITANIUM_LEGGINGS);
 		trimmedArmorItem(Items.TITANIUM_BOOTS);
+		basicItem(Items.TITANIC_HELMET.get());
 	}
 }

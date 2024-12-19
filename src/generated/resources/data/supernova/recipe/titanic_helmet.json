@@ -1,0 +1,16 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "supernova:titanium_plate",
+    "H": "supernova:titanium_helmet"
+  },
+  "pattern": [
+    "#H#",
+    "# #"
+  ],
+  "result": {
+    "count": 1,
+    "id": "supernova:titanic_helmet"
+  }
+}

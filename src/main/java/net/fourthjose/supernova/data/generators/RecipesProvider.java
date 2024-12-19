@@ -14,9 +14,8 @@ import net.minecraft.world.item.crafting.BlastingRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SmeltingRecipe;
 import net.minecraft.world.level.ItemLike;
-import net.neoforged.neoforge.common.conditions.IConditionBuilder;
 
-public class RecipesProvider extends RecipeProvider implements IConditionBuilder {
+public class RecipesProvider extends RecipeProvider {
 	protected RecipesProvider(HolderLookup.Provider provider, RecipeOutput output) {
 		super(provider, output);
 	}
@@ -96,6 +95,55 @@ public class RecipesProvider extends RecipeProvider implements IConditionBuilder
 				.define('#', Items.TITANIUM.get())
 				.define('S', net.minecraft.world.item.Items.STICK)
 				.unlockedBy("get_titanium", has(Items.TITANIUM))
+				.save(this.output);
+
+		ShapedRecipeBuilder
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.COMBAT,
+						Items.TITANIUM_HELMET.get())
+				.pattern("###")
+				.pattern("# #")
+				.define('#', Items.TITANIUM.get())
+				.unlockedBy("get_titanium", has(Items.TITANIUM))
+				.save(this.output);
+
+		ShapedRecipeBuilder
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.COMBAT,
+						Items.TITANIUM_CHESTPLATE.get())
+				.pattern("# #")
+				.pattern("###")
+				.pattern("###")
+				.define('#', Items.TITANIUM.get())
+				.unlockedBy("get_titanium", has(Items.TITANIUM))
+				.save(this.output);
+
+		ShapedRecipeBuilder
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.COMBAT,
+						Items.TITANIUM_LEGGINGS.get())
+				.pattern("###")
+				.pattern("# #")
+				.pattern("# #")
+				.define('#', Items.TITANIUM.get())
+				.unlockedBy("get_titanium", has(Items.TITANIUM))
+				.save(this.output);
+
+		ShapedRecipeBuilder
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.COMBAT,
+						Items.TITANIUM_BOOTS.get())
+				.pattern("# #")
+				.pattern("# #")
+				.define('#', Items.TITANIUM.get())
+				.unlockedBy("get_titanium", has(Items.TITANIUM))
+				.save(this.output);
+
+		ShapedRecipeBuilder
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.COMBAT,
+						Items.TITANIC_HELMET.get())
+				.pattern("#H#")
+				.pattern("# #")
+				.define('H', Items.TITANIUM_HELMET.get())
+				.define('#', Items.TITANIUM_PLATE.get())
+				.unlockedBy("get_titanium_plate", has(Items.TITANIUM_PLATE))
+				.unlockedBy("get_titanium_helmet", has(Items.TITANIUM_HELMET))
 				.save(this.output);
 
 		ShapedRecipeBuilder

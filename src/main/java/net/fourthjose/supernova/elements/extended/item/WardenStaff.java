@@ -2,7 +2,6 @@ package net.fourthjose.supernova.elements.extended.item;
 
 import java.util.List;
 
-
 import net.fourthjose.supernova.sounds.SoundEvents;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.server.level.ServerLevel;
@@ -23,7 +22,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 
-public class WardenStaff extends RangedSwordItem {
+public class WardenStaff extends RangedMeleeItem {
 	private int cooldown;
 
 	public WardenStaff(ToolMaterial material, float attackDamageBonus, float attackSpeedBonus, float attackRangeBonus,
@@ -40,7 +39,7 @@ public class WardenStaff extends RangedSwordItem {
 	@Override
 	public InteractionResult use(Level world, Player player, InteractionHand hand) {
 		ItemStack item = player.getItemInHand(hand);
-		if (hand != InteractionHand.MAIN_HAND || world.isClientSide())
+		if (world.isClientSide())
 			return InteractionResult.FAIL;
 
 		ServerLevel serverWorld = (ServerLevel) world;

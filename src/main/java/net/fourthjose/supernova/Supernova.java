@@ -9,6 +9,7 @@ import net.fourthjose.supernova.elements.Blocks;
 import net.fourthjose.supernova.elements.Items;
 import net.fourthjose.supernova.elements.extended.item.ExtendedItemProperties;
 import net.fourthjose.supernova.gui.CreativeTabs;
+import net.fourthjose.supernova.renderers.armor.layers.LayerDefinitionManager;
 import net.fourthjose.supernova.sounds.SoundEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -31,7 +32,6 @@ public class Supernova {
 	private static final Logger LOGGER = LogUtils.getLogger();
 
 	public Supernova(IEventBus modEventBus, ModContainer modContainer) {
-
 		modEventBus.addListener(this::commonSetup);
 
 		SoundEvents.Register(modEventBus);
@@ -40,8 +40,10 @@ public class Supernova {
 
 		Blocks.Register(modEventBus);
 
+		LayerDefinitionManager.init(modEventBus);
+
 		ExtendedItemProperties.Implement();
-		
+
 		DataComponents.Register(modEventBus);
 
 		CreativeTabs.Register(modEventBus);

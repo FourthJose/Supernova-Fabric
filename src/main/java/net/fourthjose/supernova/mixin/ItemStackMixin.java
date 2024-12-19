@@ -1,5 +1,6 @@
 package net.fourthjose.supernova.mixin;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Objects;
 import java.util.function.Consumer;
@@ -11,13 +12,16 @@ import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
+import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 import com.google.common.collect.Lists;
 import com.ibm.icu.impl.locale.LikelySubtags.Data;
 
 import net.fourthjose.supernova.Supernova;
-import net.fourthjose.supernova.data.records.SingleInt;
+import net.fourthjose.supernova.data.records.AttachedCore;
 import net.fourthjose.supernova.elements.extended.Rarities;
 import net.fourthjose.supernova.elements.extended.item.CoreItem;
 import net.minecraft.ChatFormatting;
@@ -59,138 +63,45 @@ public final class ItemStackMixin implements DataComponentHolder, IItemStackExte
 	/**
 	 * @author FourthJose
 	 */
-	@Overwrite
-	public List<Component> getTooltipLines(Item.TooltipContext tooltipContext, @Nullable Player player,
-			TooltipFlag tooltipFlag) {
-		boolean flag = this.getItem().shouldPrintOpWarning((ItemStack) (Object) this, player);
-		if (!tooltipFlag.isCreative() && this.has(DataComponents.HIDE_TOOLTIP)) {
-			return flag ? ((ItemStackAccessor) (Object) (ItemStack) (Object) this).getOpNbtWarning() : List.of();
-		} else {
-			List<Component> list = Lists.newArrayList();
-			list.add(this.getStyledHoverName());
-			if (!tooltipFlag.isAdvanced() && !this.has(DataComponents.CUSTOM_NAME)) {
-				MapId mapid = (MapId) this.get(DataComponents.MAP_ID);
-				if (mapid != null) {
-					list.add(MapItem.getTooltipForId(mapid));
-				}
-			}
+	@Inject(method = "getTooltipLines", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;addToTooltip(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V", ordinal = 6), locals = LocalCapture.CAPTURE_FAILSOFT)
+	private void insertCoreData(Item.TooltipContext context, @Nullable Player player, TooltipFlag tooltipFlag,
+			CallbackInfoReturnable<List<Component>> callback, boolean flag, List<Component> list,
+			Consumer<Component> consumer) {
+		if (this.getItem() instanceof CoreItem core) {
+			Integer purity = this.get(net.fourthjose.supernova.data.DataComponents.CORE_PURITY.get());
+			if (purity != null) {
+				String stringData = String.valueOf(purity);
 
-			Objects.requireNonNull(list);
-			Consumer<Component> consumer = list::add;
-			if (!this.has(DataComponents.HIDE_ADDITIONAL_TOOLTIP)) {
-				this.getItem().appendHoverText((ItemStack) (Object) this, tooltipContext, list, tooltipFlag);
-			}
+				consumer.accept(Component.translatable("purity." + Supernova.ID).append(": ")
+						.withStyle(ChatFormatting.GRAY)
+						.append(Component.literal(stringData).withStyle(core.getRoller().Color(purity))));
 
-			this.addToTooltip(DataComponents.JUKEBOX_PLAYABLE, tooltipContext, consumer, tooltipFlag);
-			this.addToTooltip(DataComponents.TRIM, tooltipContext, consumer, tooltipFlag);
-			this.addToTooltip(DataComponents.STORED_ENCHANTMENTS, tooltipContext, consumer, tooltipFlag);
-			this.addToTooltip(DataComponents.ENCHANTMENTS, tooltipContext, consumer, tooltipFlag);
-			this.addToTooltip(DataComponents.DYED_COLOR, tooltipContext, consumer, tooltipFlag);
-			this.addToTooltip(DataComponents.LORE, tooltipContext, consumer, tooltipFlag);
-			if (this.getItem() instanceof CoreItem core) {
-				SingleInt purityData = this.get(net.fourthjose.supernova.data.DataComponents.CORE_PURITY.get());
-				if (purityData != null) {
-					int purity = purityData.get();
-					String stringData = String.valueOf(purity);
-					consumer.accept(Component.translatable("purity." + Supernova.ID).append(": ")
-							.withStyle(ChatFormatting.GRAY)
-							.append(Component.literal(stringData).withStyle(CoreItem.getRoller().Color(purity))));
-					coreAttributeTooltip((ItemStack) (Object) this, consumer, player,
-							core.getAttributes(purity));
-				}
+				coreAttributeTooltip((ItemStack) (Object) this, consumer, null, core.getAttributes(purity));
 			}
-			AttributeUtil.addAttributeTooltips((ItemStack) (Object) this, consumer,
-					AttributeTooltipContext.of(player, tooltipContext, tooltipFlag));
-			this.addToTooltip(DataComponents.UNBREAKABLE, tooltipContext, consumer, tooltipFlag);
-			this.addToTooltip(DataComponents.OMINOUS_BOTTLE_AMPLIFIER, tooltipContext, consumer, tooltipFlag);
-			this.addToTooltip(DataComponents.SUSPICIOUS_STEW_EFFECTS, tooltipContext, consumer, tooltipFlag);
-			AdventureModePredicate adventuremodepredicate = (AdventureModePredicate) this.get(DataComponents.CAN_BREAK);
-			if (adventuremodepredicate != null && adventuremodepredicate.showInTooltip()) {
-				consumer.accept(CommonComponents.EMPTY);
-				consumer.accept(AdventureModePredicate.CAN_BREAK_HEADER);
-				adventuremodepredicate.addToTooltip(consumer);
-			}
+		}
 
-			AdventureModePredicate adventuremodepredicate1 = (AdventureModePredicate) this
-					.get(DataComponents.CAN_PLACE_ON);
-			if (adventuremodepredicate1 != null && adventuremodepredicate1.showInTooltip()) {
-				consumer.accept(CommonComponents.EMPTY);
-				consumer.accept(AdventureModePredicate.CAN_PLACE_HEADER);
-				adventuremodepredicate1.addToTooltip(consumer);
-			}
-
-			if (tooltipFlag.isAdvanced()) {
-				if (this.isDamaged()) {
-					list.add(Component.translatable("item.durability",
-							new Object[] { this.getMaxDamage() - this.getDamageValue(), this.getMaxDamage() }));
-				}
-
-				list.add(Component.literal(BuiltInRegistries.ITEM.getKey(this.getItem()).toString())
-						.withStyle(ChatFormatting.DARK_GRAY));
-				int i = this.getComponents().size();
-				if (i > 0) {
-					list.add(Component.translatable("item.components", new Object[] { i })
-							.withStyle(ChatFormatting.DARK_GRAY));
-				}
-			}
-
-			if (player != null && !this.getItem().isEnabled(player.level().enabledFeatures())) {
-				list.add(((ItemStackAccessor) (Object) (ItemStack) (Object) this).getDisabledItemTooltip());
-			}
-
-			if (flag) {
-				list.addAll(((ItemStackAccessor) (Object) (ItemStack) (Object) this).getOpNbtWarning());
-			}
-
-			EventHooks.onItemTooltip((ItemStack) (Object) this, player, list, tooltipFlag, tooltipContext);
-			return list;
+		AttachedCore attachedCore = this.get(net.fourthjose.supernova.data.DataComponents.ATTACHED_CORE.get());
+		if (attachedCore != null) {
+			consumer.accept(Component.literal(attachedCore.getMaterial().getName()));
 		}
 	}
 
-	@Shadow
-	private int getDamageValue() {
-		return 0;
-	}
-
-	@Shadow
-	private int getMaxDamage() {
-		return 0;
-	}
-
-	@Overwrite
-	public Component getStyledHoverName() {
-		MutableComponent mutablecomponent = Component.empty().append(this.getHoverName())
-				.withStyle(this.getRarity().getStyleModifier());
-		if (this.has(DataComponents.CUSTOM_NAME)) {
-			mutablecomponent.withStyle(ChatFormatting.ITALIC);
-		}
-
-		return mutablecomponent;
-	}
-
-	@Shadow
-	public Component getHoverName() {
-		return null;
-	}
-
-	@Overwrite
-	public Component getItemName() {
-		SingleInt corePurity = this.get(net.fourthjose.supernova.data.DataComponents.CORE_PURITY);
+	@Inject(method = "getItemName", at = @At("HEAD"), cancellable = true)
+	private void modifyItemName(CallbackInfoReturnable<Component> callback) {
+		Integer corePurity = this.get(net.fourthjose.supernova.data.DataComponents.CORE_PURITY.get());
 		Component name = this.getItem().getName((ItemStack) (Object) this);
-		if (this.getItem() instanceof CoreItem && corePurity != null) {
-			return CoreItem.getRoller().Purity(corePurity.get()).getLeft()
-					.append(CommonComponents.SPACE).append(MutableComponent.create(name.getContents()));
+		if (this.getItem() instanceof CoreItem core && corePurity != null) {
+			callback.setReturnValue(core.getRoller().Purity(corePurity).getLeft()
+					.append(CommonComponents.SPACE).append(MutableComponent.create(name.getContents())));
 		}
-		return this.getItem().getName((ItemStack) (Object) this);
 	}
 
 	private void coreAttributeTooltip(ItemStack stack, Consumer<Component> tooltip, @Nullable Player player,
 			ItemAttributeModifiers modifiers) {
 		if (!modifiers.modifiers().isEmpty()) {
 			tooltip.accept(Component.empty());
-			tooltip.accept(
-					Component.translatable("core.supernova.when_applied.on_" + ((CoreItem) stack.getItem()).getSlotString())
-							.append(Component.literal(":")).withStyle(ChatFormatting.GRAY));
+			tooltip.accept(Component.translatable("core.supernova.when_applied.on_" + ((CoreItem) stack.getItem())
+					.getSlotString()).append(Component.literal(":")).withStyle(ChatFormatting.GRAY));
 		}
 		for (ItemAttributeModifiers.Entry m : modifiers.modifiers()) {
 			Holder<Attribute> attribute = m.attribute();
@@ -211,56 +122,37 @@ public final class ItemStackMixin implements DataComponentHolder, IItemStackExte
 			}
 
 			if (d0 > 0.0) {
-				tooltip
-						.accept(Component
-								.translatable("attribute.modifier.plus." + modifier.operation().id(),
-										new Object[] { ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(d1),
-												Component
-														.translatable(
-																((Attribute) attribute.value()).getDescriptionId()) })
-								.withStyle(((Attribute) attribute.value()).getStyle(true)));
+				tooltip.accept(Component.translatable("attribute.modifier.plus." + modifier.operation().id(),
+						new Object[] { ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(d1),
+								Component.translatable(((Attribute) attribute.value()).getDescriptionId()) })
+						.withStyle(((Attribute) attribute.value()).getStyle(true)));
 			} else if (d0 < 0.0) {
-				tooltip
-						.accept(Component
-								.translatable("attribute.modifier.take." + modifier.operation().id(),
-										new Object[] { ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(-d1),
-												Component
-														.translatable(
-																((Attribute) attribute.value()).getDescriptionId()) })
-								.withStyle(((Attribute) attribute.value()).getStyle(false)));
+				tooltip.accept(Component.translatable("attribute.modifier.take." + modifier.operation().id(),
+						new Object[] { ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(-d1),
+								Component.translatable(((Attribute) attribute.value()).getDescriptionId()) })
+						.withStyle(((Attribute) attribute.value()).getStyle(false)));
 			}
 		}
 	}
 
-	@Shadow
-	public boolean hasFoil() {
-		return false;
-	}
-
-	@Shadow
-	public boolean isDamaged() {
-		return false;
-	}
-
-	@Overwrite
-	public Rarity getRarity() {
-		Rarity rarity = (Rarity) this.getOrDefault(DataComponents.RARITY, Rarity.COMMON);
-		SingleInt purity = this.get(net.fourthjose.supernova.data.DataComponents.CORE_PURITY);
-		if (this.getItem() instanceof CoreItem && purity != null) {
-			rarity = CoreItem.getRoller().Purity(purity.get()).getRight();
+	/**
+	 * @author FourthJose
+	 */
+	@Inject(method = "getRarity", at = @At("RETURN"), locals = LocalCapture.CAPTURE_FAILHARD, cancellable = true)
+	public void modifyRarityCriteria(CallbackInfoReturnable<Rarity> callback, Rarity rarity) {
+		Integer purity = this.get(net.fourthjose.supernova.data.DataComponents.CORE_PURITY);
+		if (this.getItem() instanceof CoreItem core && purity != null) {
+			rarity = core.getRoller().Purity(purity).getRight();
+			callback.setReturnValue(rarity);
 		}
-		if (this.isEnchanted()) {
-			return switch (rarity.ordinal()) {
-				case 0, 1 -> Rarity.RARE;
-				case 2 -> Rarity.EPIC;
-				case 3 -> Rarities.LEGENDARY.getValue();
-				default -> rarity;
-			};
-		} else {
-			return rarity;
+
+		if (rarity.ordinal() == 3 && this.isEnchanted()) {
+			rarity = Rarities.LEGENDARY.getValue();
+			callback.setReturnValue(rarity);
 		}
 	}
 
+	
 	@Shadow
 	private Item getItem() {
 		return null;

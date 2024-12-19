@@ -1,0 +1,14 @@
+{
+	"layers": {
+		"humanoid": [
+			{
+				"texture": "supernova:titanium"
+			}
+		],
+		"humanoid_leggings": [
+			{
+				"texture": "supernova:titanium"
+			}
+		]
+	}
+}

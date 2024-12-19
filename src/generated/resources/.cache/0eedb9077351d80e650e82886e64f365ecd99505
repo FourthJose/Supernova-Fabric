@@ -1,2 +1,10 @@
-// 1.21.4	2024-12-09T18:22:38.4651859	Tags for minecraft:item mod id supernova
+// 1.21.4	2024-12-15T14:27:16.1230644	Tags for minecraft:item mod id supernova
+4cec4a92dcab16d74afaab34c4875aa3ae83f075 data/minecraft/tags/item/chest_armor.json
+a2bbd1c44f51a6ae73bd2cfabc95140cbd38484a data/minecraft/tags/item/enchantable/sharp_weapon.json
+539108d49368fd29fa5103d65176e694d8d61a74 data/minecraft/tags/item/foot_armor.json
+41d6e2d5a1fffe2691520bf852ec3c0b6b41793a data/minecraft/tags/item/head_armor.json
+ceb48dacf30c3d17b3d78bc0a9b6033aed20ec71 data/minecraft/tags/item/leg_armor.json
+6b45abff8465fa8d96c9f804f6549f26e20e6951 data/minecraft/tags/item/swords.json
+5c4b9e7ad0ba171d610a158ecab915507a33bda3 data/minecraft/tags/item/trimmable_armor.json
+effafd2e100a9457e4d2d6de22cabdf1c05a97c9 data/supernova/tags/item/repairs_titanium_armor.json
 effafd2e100a9457e4d2d6de22cabdf1c05a97c9 data/supernova/tags/item/titanium_tool_materials.json

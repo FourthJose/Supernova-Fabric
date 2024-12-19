@@ -5,7 +5,12 @@
 	"mixins": [
 		"EnchantmentMixin",
 		"ItemStackMixin",
-		"ItemStackAccessor"
+		"AttributesMixin",
+		"PlayerRendererMixin",
+		"ArmorStandRendererMixin",
+		"HumanoidMobRendererMixin",
+		"AbstractZombieRendererMixin",
+		"AbstractSkeletonRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
