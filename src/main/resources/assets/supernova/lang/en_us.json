@@ -9,6 +9,7 @@
 	"item.supernova.concentrated_titanium": "Concentrated Titanium",
 	"item.supernova.titanium_core": "Titanium Core",
 	"item.supernova.titanium_plate": "Titanium Plate",
+	"item.supernova.black_titanium": "Black Titanium",
 
 	"item.supernova.titanium_sword": "Titanium Sword",
 	"item.supernova.titanium_katana": "Titanium Katana",
@@ -38,5 +39,7 @@
 	"block.supernova.deepslate_titanium_ore": "Deepslate Titanium Ore",
 
 	"tab.supernova.basics": "Supernova: Basics",
-	"tab.supernova.titanium": "Supernova: Titanium Items"
+	"tab.supernova.titanium": "Supernova: Titanium Items",
+
+	"item.supernova.model_cache_logger": "Model Cache Logger"
 }

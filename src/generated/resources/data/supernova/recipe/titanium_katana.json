@@ -4,14 +4,14 @@
   "group": "titanium_katana",
   "key": {
     "#": "supernova:titanium_plate",
+    "B": "supernova:black_titanium",
     "C": "supernova:concentrated_titanium",
-    "N": "minecraft:netherite_ingot",
     "S": "supernova:titanium_sword"
   },
   "pattern": [
     " C#",
-    "N#C",
-    "SN "
+    "B#C",
+    "SB "
   ],
   "result": {
     "count": 1,

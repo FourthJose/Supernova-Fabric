@@ -3,11 +3,12 @@
   "category": "equipment",
   "key": {
     "#": "supernova:titanium_plate",
+    "B": "supernova:black_titanium",
     "H": "supernova:titanium_helmet"
   },
   "pattern": [
-    "#H#",
-    "# #"
+    "#B#",
+    "#H#"
   ],
   "result": {
     "count": 1,

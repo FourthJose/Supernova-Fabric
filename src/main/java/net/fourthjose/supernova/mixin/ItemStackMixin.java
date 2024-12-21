@@ -24,6 +24,7 @@ import net.fourthjose.supernova.Supernova;
 import net.fourthjose.supernova.data.records.AttachedCore;
 import net.fourthjose.supernova.elements.extended.Rarities;
 import net.fourthjose.supernova.elements.extended.item.CoreItem;
+import net.fourthjose.supernova.elements.extended.item.ModelCacheLoggerItem;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentHolder;
@@ -94,12 +95,18 @@ public final class ItemStackMixin implements DataComponentHolder, IItemStackExte
 			callback.setReturnValue(core.getRoller().Purity(corePurity).getLeft()
 					.append(CommonComponents.SPACE).append(MutableComponent.create(name.getContents())));
 		}
+		if (this.getItem() instanceof ModelCacheLoggerItem) {
+			callback.setReturnValue(MutableComponent.create(name.getContents()).append(Component
+					.literal(" [" + String.valueOf(Supernova.getCollector().modelCacheSize()) + " models in cache]")));
+		}
 	}
 
 	private void coreAttributeTooltip(ItemStack stack, Consumer<Component> tooltip, @Nullable Player player,
 			ItemAttributeModifiers modifiers) {
 		if (!modifiers.modifiers().isEmpty()) {
 			tooltip.accept(Component.empty());
+			tooltip.accept(Component.translatable("core.supernova.when_applied.on_" + ((CoreItem) stack.getItem())
+					.getSlotString()).append(Component.literal(":")).withStyle(ChatFormatting.GRAY));
 			tooltip.accept(Component.translatable("core.supernova.when_applied.on_" + ((CoreItem) stack.getItem())
 					.getSlotString()).append(Component.literal(":")).withStyle(ChatFormatting.GRAY));
 		}

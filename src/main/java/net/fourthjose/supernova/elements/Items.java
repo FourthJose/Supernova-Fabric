@@ -8,9 +8,9 @@ import net.fourthjose.supernova.data.CoreMaterial;
 import net.fourthjose.supernova.data.ToolMaterials;
 import net.fourthjose.supernova.elements.extended.Rarities;
 import net.fourthjose.supernova.elements.extended.item.CoreItem;
+import net.fourthjose.supernova.elements.extended.item.ModelCacheLoggerItem;
 import net.fourthjose.supernova.elements.extended.item.RangedSwordItem;
 import net.fourthjose.supernova.elements.extended.item.WardenStaff;
-import net.fourthjose.supernova.elements.extended.item.equipment.CustomArmorItem;
 import net.fourthjose.supernova.elements.extended.item.equipment.PowerableArmorItem;
 import net.fourthjose.supernova.models.armor.titanic.TitanicChestplate;
 import net.fourthjose.supernova.models.armor.titanic.TitanicHelmet;
@@ -20,6 +20,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.food.FoodProperties;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.SwordItem;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
@@ -46,6 +47,8 @@ public class Items {
 			new Item.Properties(), Item::new);
 
 	public static final DeferredItem<Item> TITANIUM_PLATE = item("titanium_plate", new Item.Properties(), Item::new);
+
+	public static final DeferredItem<Item> BLACK_TITANIUM = item("black_titanium", new Item.Properties(), Item::new);
 
 	public static final DeferredItem<CoreItem> TITANIUM_CORE = item("titanium_core", new Item.Properties().stacksTo(64),
 			(props) -> {
@@ -110,6 +113,9 @@ public class Items {
 				return new ArmorItem(ArmorMaterials.TITANIC.get(), ArmorType.BOOTS,
 						props);
 			});
+
+	public static final DeferredItem<ModelCacheLoggerItem> MODEL_CACHE_LOGGER = item("model_cache_logger",
+			new Item.Properties().rarity(Rarity.EPIC), ModelCacheLoggerItem::new);
 
 	public static final DeferredItem<RangedSwordItem> REAPERS_LONGSWORD = item(
 			"reapers_longsword", new Item.Properties(), (props) -> {

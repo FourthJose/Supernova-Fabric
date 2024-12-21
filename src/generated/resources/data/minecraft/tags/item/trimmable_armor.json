@@ -1,8 +1,9 @@
 {
-  "values": [
-    "supernova:titanium_helmet",
-    "supernova:titanium_chestplate",
-    "supernova:titanium_leggings",
-    "supernova:titanium_boots"
-  ]
+  "remove": [
+    "supernova:titanic_helmet",
+    "supernova:titanic_chestplate",
+    "supernova:titanic_leggings",
+    "supernova:titanic_boots"
+  ],
+  "values": []
 }

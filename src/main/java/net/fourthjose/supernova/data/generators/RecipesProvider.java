@@ -86,6 +86,14 @@ public class RecipesProvider extends RecipeProvider {
 				.unlockedBy("get_concentrated_titanium", has(Items.CONCENTRATED_TITANIUM))
 				.save(this.output);
 
+		ShapelessRecipeBuilder
+				.shapeless(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.MISC, Items.BLACK_TITANIUM.get(), 2)
+				.requires(Items.TITANIUM_PLATE, 3)
+				.requires(net.minecraft.world.item.Items.NETHERITE_INGOT, 3)
+				.unlockedBy("get_titanium_plate", has(Items.TITANIUM_PLATE))
+				.unlockedBy("get_netherite", has(net.minecraft.world.item.Items.NETHERITE_INGOT))
+				.save(this.output);
+
 		ShapedRecipeBuilder
 				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.COMBAT,
 						Items.TITANIUM_SWORD.get())
@@ -138,25 +146,42 @@ public class RecipesProvider extends RecipeProvider {
 		ShapedRecipeBuilder
 				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.COMBAT,
 						Items.TITANIC_HELMET.get())
+				.pattern("#B#")
 				.pattern("#H#")
-				.pattern("# #")
+				.define('B', Items.BLACK_TITANIUM.get())
 				.define('H', Items.TITANIUM_HELMET.get())
 				.define('#', Items.TITANIUM_PLATE.get())
 				.unlockedBy("get_titanium_plate", has(Items.TITANIUM_PLATE))
+				.unlockedBy("get_black_titanium", has(Items.BLACK_TITANIUM))
 				.unlockedBy("get_titanium_helmet", has(Items.TITANIUM_HELMET))
+				.save(this.output);
+
+		ShapedRecipeBuilder
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.COMBAT,
+						Items.TITANIC_CHESTPLATE.get())
+				.pattern("B B")
+				.pattern("#C#")
+				.pattern("###")
+				.define('B', Items.BLACK_TITANIUM.get())
+				.define('C', Items.TITANIUM_CHESTPLATE.get())
+				.define('#', Items.TITANIUM_PLATE.get())
+				.unlockedBy("get_titanium_plate", has(Items.TITANIUM_PLATE))
+				.unlockedBy("get_black_titanium", has(Items.BLACK_TITANIUM))
+				.unlockedBy("get_titanium_chestplate", has(Items.TITANIUM_CHESTPLATE))
 				.save(this.output);
 
 		ShapedRecipeBuilder
 				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.COMBAT,
 						Items.TITANIUM_KATANA.get())
 				.pattern("#C ")
-				.pattern("C#N")
-				.pattern(" NS")
+				.pattern("C#B")
+				.pattern(" BS")
 				.define('#', Items.TITANIUM_PLATE.get())
 				.define('C', Items.CONCENTRATED_TITANIUM.get())
-				.define('N', net.minecraft.world.item.Items.NETHERITE_INGOT)
+				.define('B', Items.BLACK_TITANIUM.get())
 				.define('S', Items.TITANIUM_SWORD.get())
 				.unlockedBy("get_titanium_plate", has(Items.TITANIUM_PLATE))
+				.unlockedBy("get_black_titanium", has(Items.BLACK_TITANIUM))
 				.unlockedBy("get_concentrated_titanium", has(Items.CONCENTRATED_TITANIUM))
 				.unlockedBy("get_titanium_sword", has(Items.TITANIUM_SWORD))
 				.group("titanium_katana")
@@ -166,13 +191,14 @@ public class RecipesProvider extends RecipeProvider {
 				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.COMBAT,
 						Items.TITANIUM_KATANA.get())
 				.pattern(" C#")
-				.pattern("N#C")
-				.pattern("SN ")
+				.pattern("B#C")
+				.pattern("SB ")
 				.define('#', Items.TITANIUM_PLATE.get())
 				.define('C', Items.CONCENTRATED_TITANIUM.get())
-				.define('N', net.minecraft.world.item.Items.NETHERITE_INGOT)
+				.define('B', Items.BLACK_TITANIUM.get())
 				.define('S', Items.TITANIUM_SWORD.get())
 				.unlockedBy("get_titanium_plate", has(Items.TITANIUM_PLATE))
+				.unlockedBy("get_black_titanium", has(Items.BLACK_TITANIUM))
 				.unlockedBy("get_concentrated_titanium", has(Items.CONCENTRATED_TITANIUM))
 				.unlockedBy("get_titanium_sword", has(Items.TITANIUM_SWORD))
 				.group("titanium_katana")

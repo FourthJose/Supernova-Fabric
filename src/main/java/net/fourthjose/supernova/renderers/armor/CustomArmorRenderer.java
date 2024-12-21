@@ -33,6 +33,5 @@ public class CustomArmorRenderer {
 		VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(bufferSource,
 				RenderType.armorCutoutNoCull(textureLocation), flag);
 		armorModel.renderToBuffer(poseStack, vertexconsumer, packedLight, OverlayTexture.NO_OVERLAY, -1);
-		flag = false;
 	}
 }

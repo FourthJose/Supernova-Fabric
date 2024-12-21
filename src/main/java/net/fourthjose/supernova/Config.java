@@ -16,6 +16,8 @@ import net.neoforged.neoforge.common.ModConfigSpec;
 // Demonstrates how to use Neo's config APIs
 @EventBusSubscriber(modid = Supernova.ID, bus = EventBusSubscriber.Bus.MOD)
 public class Config {
+	public static int MAX_CACHE_SIZE = 1024;
+
 	private static final ModConfigSpec.Builder BUILDER = new ModConfigSpec.Builder();
 
 	private static final ModConfigSpec.BooleanValue LOG_DIRT_BLOCK = BUILDER
@@ -31,6 +33,7 @@ public class Config {
 			.define("magicNumberIntroduction", "The magic number is... ");
 
 	// a list of strings that are treated as resource locations for items
+	@SuppressWarnings("deprecation")
 	private static final ModConfigSpec.ConfigValue<List<? extends String>> ITEM_STRINGS = BUILDER
 			.comment("A list of items to log on common setup.")
 			.defineListAllowEmpty("items", List.of("minecraft:iron_ingot"), Config::validateItemName);

@@ -1,6 +1,16 @@
 {
   "parent": "minecraft:recipes/root",
   "criteria": {
+    "get_black_titanium": {
+      "conditions": {
+        "items": [
+          {
+            "items": "supernova:black_titanium"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
     "get_concentrated_titanium": {
       "conditions": {
         "items": [
@@ -42,6 +52,7 @@
     [
       "has_the_recipe",
       "get_titanium_plate",
+      "get_black_titanium",
       "get_concentrated_titanium",
       "get_titanium_sword"
     ]

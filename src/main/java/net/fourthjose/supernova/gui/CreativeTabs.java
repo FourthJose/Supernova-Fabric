@@ -27,6 +27,7 @@ public class CreativeTabs {
 						output.accept(Items.TITANIUM.get());
 						output.accept(Items.CONCENTRATED_TITANIUM.get());
 						output.accept(Items.TITANIUM_PLATE.get());
+						output.accept(Items.BLACK_TITANIUM.get());
 						output.accept(Items.TITANIUM_CORE.get());
 						output.accept(Blocks.TITANIUM_BLOCK.get());
 						output.accept(Items.TITANIUM_SWORD.get());

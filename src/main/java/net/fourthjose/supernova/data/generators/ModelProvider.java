@@ -97,6 +97,9 @@ public class ModelProvider extends ItemModelProvider {
 				this.withExistingParent(itemDeferredItem.getId().getPath(), mcLoc("item/generated")).texture("layer0",
 						ResourceLocation.fromNamespaceAndPath(Supernova.ID,
 								"item/" + itemDeferredItem.getId().getPath()));
+				this.withExistingParent(itemDeferredItem.getId().getPath(), mcLoc("item/generated")).texture("layer0",
+						ResourceLocation.fromNamespaceAndPath(Supernova.ID,
+								"item/" + itemDeferredItem.getId().getPath()));
 			});
 		}
 	}
@@ -111,6 +114,7 @@ public class ModelProvider extends ItemModelProvider {
 		basicItem(Items.RAW_TITANIUM.get());
 		basicItem(Items.CONCENTRATED_TITANIUM.get());
 		basicItem(Items.TITANIUM_PLATE.get());
+		basicItem(Items.BLACK_TITANIUM.get());
 		handheldItem(Items.TITANIUM_SWORD.get());
 		katanaItem(Items.TITANIUM_KATANA.get());
 		trimmedArmorItem(Items.TITANIUM_HELMET);
@@ -118,5 +122,8 @@ public class ModelProvider extends ItemModelProvider {
 		trimmedArmorItem(Items.TITANIUM_LEGGINGS);
 		trimmedArmorItem(Items.TITANIUM_BOOTS);
 		basicItem(Items.TITANIC_HELMET.get());
+		basicItem(Items.TITANIC_CHESTPLATE.get());
+
+		basicItem(Items.MODEL_CACHE_LOGGER.get());
 	}
 }

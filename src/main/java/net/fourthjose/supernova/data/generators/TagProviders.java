@@ -54,11 +54,11 @@ public class TagProviders {
 					.remove(Items.TITANIC_CHESTPLATE.get())
 					.remove(Items.TITANIC_LEGGINGS.get())
 					.remove(Items.TITANIC_BOOTS.get());
-			
+
 			tag(ItemTags.HEAD_ARMOR)
 					.add(Items.TITANIUM_HELMET.get())
 					.add(Items.TITANIC_HELMET.get());
-					
+
 			tag(ItemTags.CHEST_ARMOR)
 					.add(Items.TITANIUM_CHESTPLATE.get())
 					.add(Items.TITANIC_CHESTPLATE.get());
@@ -82,6 +82,9 @@ public class TagProviders {
 
 			tag(net.fourthjose.supernova.data.Tags.Items.REPAIRS_TITANIUM_ARMOR)
 					.add(Items.TITANIUM.get());
+
+			tag(net.fourthjose.supernova.data.Tags.Items.REPAIRS_TITANIC_ARMOR)
+					.add(Items.TITANIUM_PLATE.get());
 		}
 
 	}

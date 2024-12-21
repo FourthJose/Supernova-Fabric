@@ -10,7 +10,8 @@
 		"ArmorStandRendererMixin",
 		"HumanoidMobRendererMixin",
 		"AbstractZombieRendererMixin",
-		"AbstractSkeletonRendererMixin"
+		"AbstractSkeletonRendererMixin",
+		"ArmorMaterialAccessor"
 	],
 	"injectors": {
 		"defaultRequire": 1

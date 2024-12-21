@@ -9,7 +9,7 @@ import net.fourthjose.supernova.elements.Blocks;
 import net.fourthjose.supernova.elements.Items;
 import net.fourthjose.supernova.elements.extended.item.ExtendedItemProperties;
 import net.fourthjose.supernova.gui.CreativeTabs;
-import net.fourthjose.supernova.renderers.armor.layers.LayerDefinitionManager;
+import net.fourthjose.supernova.misc.Collector;
 import net.fourthjose.supernova.sounds.SoundEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.world.item.CreativeModeTabs;
@@ -30,6 +30,8 @@ import net.neoforged.neoforge.event.server.ServerStartingEvent;
 public class Supernova {
 	public static final String ID = "supernova";
 	private static final Logger LOGGER = LogUtils.getLogger();
+	@SuppressWarnings("rawtypes")
+	private static final Collector COLLECTOR = new Collector<>();
 
 	public Supernova(IEventBus modEventBus, ModContainer modContainer) {
 		modEventBus.addListener(this::commonSetup);
@@ -39,8 +41,6 @@ public class Supernova {
 		Items.Register(modEventBus);
 
 		Blocks.Register(modEventBus);
-
-		LayerDefinitionManager.init(modEventBus);
 
 		ExtendedItemProperties.Implement();
 
@@ -59,14 +59,15 @@ public class Supernova {
 		// Some common setup code
 	}
 
+	@SuppressWarnings("rawtypes")
+	public static Collector getCollector() {
+		return COLLECTOR;
+	}
+
 	// Add the example block item to the building blocks tab
 	private void addCreative(BuildCreativeModeTabContentsEvent event) {
-		if (event.getTabKey() == CreativeModeTabs.INGREDIENTS) {
-			event.accept(Items.MARKER);
-		}
-
-		if (event.getTabKey() == CreativeModeTabs.BUILDING_BLOCKS) {
-			event.accept(Blocks.TITANIUM_BLOCK);
+		if (event.getTabKey() == CreativeModeTabs.OP_BLOCKS) {
+			event.accept(Items.MODEL_CACHE_LOGGER);
 		}
 	}
 

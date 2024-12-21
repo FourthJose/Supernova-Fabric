@@ -5,6 +5,7 @@ import java.util.stream.Collectors;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
+import net.fourthjose.supernova.Supernova;
 import net.fourthjose.supernova.data.records.AttachedCore;
 import net.fourthjose.supernova.elements.extended.ExtendedLayer;
 import net.fourthjose.supernova.elements.extended.item.equipment.CustomArmorItem;
@@ -90,7 +91,7 @@ public class CustomArmorLayer<S extends HumanoidRenderState, H extends HumanoidM
 
 			if (((CustomArmorItem) armorItem.getItem()).hasExtraLayers()) {
 				Map<ModelLayerLocation, C> extraModels = getExtraLayerModels(armorItem);
-				for (var entry : extraModels.entrySet()) {
+				for (Map.Entry<ModelLayerLocation, C> entry : extraModels.entrySet()) {
 					((HumanoidModel) this.getParentModel()).copyPropertiesTo(entry.getValue());
 					this.setPartVisibility(entry.getValue(), slot);
 					this.equipmentRenderer.renderLayer(
@@ -129,29 +130,33 @@ public class CustomArmorLayer<S extends HumanoidRenderState, H extends HumanoidM
 
 	private C getArmorModel(ItemStack stack) {
 		if (stack.getItem() instanceof CustomArmorItem customArmorItem) {
-			return (C) ModelFactory.createModel(customArmorItem.getModelClass(),
-					context.bakeLayer(customArmorItem.getMainLayerLocation()));
+			return (C) Supernova.getCollector().modelCache(customArmorItem.getMainLayerLocation(), key -> ModelFactory
+					.createModel(customArmorItem.getModelClass(), context.bakeLayer((ModelLayerLocation) key)));
 		}
 		return null;
 	}
 
 	private C getCoreModel(ItemStack stack) {
 		if (stack.getItem() instanceof PowerableArmorItem powerArmorItem) {
-			return (C) ModelFactory.createModel(powerArmorItem.getModelClass(),
-					context.bakeLayer(powerArmorItem.getLayerLocations().get(powerArmorItem.coreLayer() - 1)));
+			return (C) Supernova.getCollector().modelCache(
+					powerArmorItem.getLayerLocations().get(powerArmorItem.coreLayer() - 1),
+					key -> ModelFactory.createModel(powerArmorItem.getModelClass(),
+							context.bakeLayer((ModelLayerLocation) key)));
 		}
 		return null;
 	}
 
 	private Map<ModelLayerLocation, C> getExtraLayerModels(ItemStack stack) {
 		if (stack.getItem() instanceof CustomArmorItem customArmorItem) {
-			return customArmorItem.getLayerLocations().stream()
+			return (Map<ModelLayerLocation, C>) customArmorItem.getLayerLocations().stream()
 					.filter(layerLocation -> !(stack.getItem() instanceof PowerableArmorItem powerArmorItem
 							&& layerLocation.layer().equals("layer_" + powerArmorItem.coreLayer())))
 					.collect(Collectors.toMap(
 							layerLocation -> layerLocation,
-							layerLocation -> (C) ModelFactory.createModel(customArmorItem.getModelClass(),
-									context.bakeLayer(layerLocation))));
+							layerLocation -> (C) Supernova.getCollector().modelCache(
+									layerLocation,
+									key -> ModelFactory.createModel(customArmorItem.getModelClass(),
+											context.bakeLayer((ModelLayerLocation) key)))));
 		}
 		return Map.of();
 	}

@@ -29,7 +29,7 @@ public class CustomArmorItem extends Item {
 
 	public CustomArmorItem(ArmorMaterials material, ArmorType armorType, Item.Properties properties,
 			Class<? extends CustomArmorModel> modelClass) {
-		super(material.get().humanoidProperties(properties, armorType));
+		super(material.humanoidProperties(properties, armorType));
 		this.mainLayerLocation = new ModelLayerLocation(
 				ResourceLocation.fromNamespaceAndPath(Supernova.ID,
 						LAYER_TEXTURE_PATH + material.getName() + "/" + armorType.getSerializedName() + ".png"),
