@@ -41,7 +41,7 @@ public class TitanicChestplate<T extends HumanoidRenderState> extends CustomArmo
 						.texOffs(28, 12).addBox(-1.5F, 8.0F, -3.4F, 3.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
 						.texOffs(28, 10).addBox(-2.5F, 7.0F, -3.4F, 1.0F, 1.0F, 1.0F, new CubeDeformation(0.0F))
 						.texOffs(32, 4).addBox(2.5F, 2.0F, -3.4F, 1.0F, 5.0F, 1.0F, new CubeDeformation(0.0F)),
-				PartPose.offset(0.0F, 1.0F, 0.0F));
+				PartPose.offset(0.0F, 0.0F, 0.0F));
 
 		PartDefinition right_arm = partdefinition.addOrReplaceChild("right_arm",
 				CubeListBuilder.create().texOffs(20, 18)
@@ -80,7 +80,7 @@ public class TitanicChestplate<T extends HumanoidRenderState> extends CustomArmo
 
 		body.addOrReplaceChild("core", CubeListBuilder.create().texOffs(0, 0).addBox(-1.5F, 2.0F, -4.0F, 3.0F, 7.0F, 1.0F, new CubeDeformation(0.0F))
 		.texOffs(0, 8).addBox(1.5F, 3.0F, -4.0F, 1.0F, 5.0F, 1.0F, new CubeDeformation(0.0F))
-		.texOffs(8, 0).addBox(-2.5F, 3.0F, -4.0F, 1.0F, 5.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, 0.0F, 0.0F));
+		.texOffs(8, 0).addBox(-2.5F, 3.0F, -4.0F, 1.0F, 5.0F, 1.0F, new CubeDeformation(0.0F)), PartPose.offset(0.0F, -1.0F, 0.0F));
 
 		partdefinition.addOrReplaceChild("right_arm", CubeListBuilder.create(), PartPose.offset(-5.0F, 2.0F, 0.0F));
 

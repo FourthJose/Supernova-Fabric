@@ -145,7 +145,7 @@ public final class ItemStackMixin implements DataComponentHolder, IItemStackExte
 	/**
 	 * @author FourthJose
 	 */
-	@Inject(method = "getRarity", at = @At("RETURN"), locals = LocalCapture.CAPTURE_FAILHARD, cancellable = true)
+	@Inject(method = "getRarity", at = @At("RETURN"), locals = LocalCapture.CAPTURE_FAILSOFT, cancellable = true)
 	public void modifyRarityCriteria(CallbackInfoReturnable<Rarity> callback, Rarity rarity) {
 		Integer purity = this.get(net.fourthjose.supernova.data.DataComponents.CORE_PURITY);
 		if (this.getItem() instanceof CoreItem core && purity != null) {

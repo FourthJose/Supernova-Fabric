@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "#": "supernova:titanium_plate",
+    "B": "supernova:black_titanium",
+    "L": "supernova:titanium_leggings"
+  },
+  "pattern": [
+    "BLB",
+    "# #",
+    "# #"
+  ],
+  "result": {
+    "count": 1,
+    "id": "supernova:titanic_leggings"
+  }
+}

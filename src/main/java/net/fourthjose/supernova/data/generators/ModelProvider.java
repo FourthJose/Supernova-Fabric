@@ -123,6 +123,8 @@ public class ModelProvider extends ItemModelProvider {
 		trimmedArmorItem(Items.TITANIUM_BOOTS);
 		basicItem(Items.TITANIC_HELMET.get());
 		basicItem(Items.TITANIC_CHESTPLATE.get());
+		basicItem(Items.TITANIC_LEGGINGS.get());
+		basicItem(Items.TITANIC_BOOTS.get());
 
 		basicItem(Items.MODEL_CACHE_LOGGER.get());
 	}

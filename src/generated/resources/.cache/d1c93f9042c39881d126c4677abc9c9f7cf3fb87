@@ -1,4 +1,5 @@
-// 1.21.4	2024-12-13T14:18:17.5454455	Item Models: supernova
+// 1.21.4	2024-12-23T22:01:44.8207414	Item Models: supernova
+ada7848b43f585d628d14c6cccb2cee078322901 assets/supernova/models/item/black_titanium.json
 ebe4f81ed652e01f3c75b97bbfbda6b7937d2547 assets/supernova/models/item/concentrated_titanium.json
 76fbef4fbd95e77f28bea6d34f173158c855031d assets/supernova/models/item/marker.json
 051ec1441de7e062f46f0d6cfcc8ffc428b1e147 assets/supernova/models/item/model_cache_logger.json
@@ -6,7 +7,10 @@ d842454673c21564cc65a8b7a761cb4101186078 assets/supernova/models/item/orange.jso
 9aa4a4c71aad110816329c2cf967c4945ff6dd17 assets/supernova/models/item/raw_titanium.json
 5388dde03fe883bb900724468bcf93b1399cd50a assets/supernova/models/item/reapers_longsword.json
 9f66475643396a1f09aa61010ca76775514e00e8 assets/supernova/models/item/reapers_longsword_display.json
+15f6baa9013c201ca94bccee034c061838479cfb assets/supernova/models/item/titanic_boots.json
+8e5e4b870bb8c1c9ab55cfbcad51b6af6f09246b assets/supernova/models/item/titanic_chestplate.json
 6a4104384a9b7c3186682b569ae8daa926b80666 assets/supernova/models/item/titanic_helmet.json
+a9a31d29ac7746222dffbf9406d1eedf6723d1f9 assets/supernova/models/item/titanic_leggings.json
 18458ad4773564af583b5304f9af644a61a40f7b assets/supernova/models/item/titanium.json
 f70c38bd925f6fd2fe3565006ab942566b26bc63 assets/supernova/models/item/titanium_boots.json
 459b8786465b8c437d8a7d3afaafe4b7742f4aec assets/supernova/models/item/titanium_boots_amethyst_trim.json

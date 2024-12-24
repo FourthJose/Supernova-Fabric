@@ -87,7 +87,8 @@ public class RecipesProvider extends RecipeProvider {
 				.save(this.output);
 
 		ShapelessRecipeBuilder
-				.shapeless(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.MISC, Items.BLACK_TITANIUM.get(), 2)
+				.shapeless(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.MISC,
+						Items.BLACK_TITANIUM.get(), 2)
 				.requires(Items.TITANIUM_PLATE, 3)
 				.requires(net.minecraft.world.item.Items.NETHERITE_INGOT, 3)
 				.unlockedBy("get_titanium_plate", has(Items.TITANIUM_PLATE))
@@ -168,6 +169,33 @@ public class RecipesProvider extends RecipeProvider {
 				.unlockedBy("get_titanium_plate", has(Items.TITANIUM_PLATE))
 				.unlockedBy("get_black_titanium", has(Items.BLACK_TITANIUM))
 				.unlockedBy("get_titanium_chestplate", has(Items.TITANIUM_CHESTPLATE))
+				.save(this.output);
+
+		ShapedRecipeBuilder
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.COMBAT,
+						Items.TITANIC_LEGGINGS.get())
+				.pattern("BLB")
+				.pattern("# #")
+				.pattern("# #")
+				.define('B', Items.BLACK_TITANIUM.get())
+				.define('L', Items.TITANIUM_LEGGINGS.get())
+				.define('#', Items.TITANIUM_PLATE.get())
+				.unlockedBy("get_titanium_plate", has(Items.TITANIUM_PLATE))
+				.unlockedBy("get_black_titanium", has(Items.BLACK_TITANIUM))
+				.unlockedBy("get_titanium_leggings", has(Items.TITANIUM_LEGGINGS))
+				.save(this.output);
+
+		ShapedRecipeBuilder
+				.shaped(this.registries.lookupOrThrow(Registries.ITEM), RecipeCategory.COMBAT,
+						Items.TITANIC_BOOTS.get())
+				.pattern("# #")
+				.pattern("BTB")
+				.define('B', Items.BLACK_TITANIUM.get())
+				.define('T', Items.TITANIUM_BOOTS.get())
+				.define('#', Items.TITANIUM_PLATE.get())
+				.unlockedBy("get_titanium_plate", has(Items.TITANIUM_PLATE))
+				.unlockedBy("get_black_titanium", has(Items.BLACK_TITANIUM))
+				.unlockedBy("get_titanium_boots", has(Items.TITANIUM_BOOTS))
 				.save(this.output);
 
 		ShapedRecipeBuilder

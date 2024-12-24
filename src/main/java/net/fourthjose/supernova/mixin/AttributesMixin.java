@@ -2,26 +2,26 @@ package net.fourthjose.supernova.mixin;
 
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.Inject;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-import net.fourthjose.supernova.misc.Constants;
 import net.minecraft.core.Holder;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.entity.ai.attributes.RangedAttribute;
 
 @Mixin(Attributes.class)
 public class AttributesMixin {
-	@Redirect(method = "<clinit>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/ai/attributes/Attributes;register(Ljava/lang/String;Lnet/minecraft/world/entity/ai/attributes/Attribute;)Lnet/minecraft/core/Holder;"))
-	private static Holder<Attribute> redirectRegister(String name, Attribute attribute) {
-		if (Constants.Attributes.TO_CHANGE.containsKey(name)) {
-			Attribute overwrite = Constants.Attributes.TO_CHANGE.get(name);
-			return Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE, ResourceLocation.withDefaultNamespace(name),
-					overwrite);
+	@Inject(method = "register", at = @At("HEAD"), cancellable = true)
+	private static void changeForAtribute(String name, Attribute attribute,
+			CallbackInfoReturnable<Holder<Attribute>> callback) {
+		if (name.equals("armor")) {
+			attribute = new RangedAttribute("attribute.name.armor", 0.0, 0.0, 4096.0).setSyncable(true);
+			callback.setReturnValue(Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE,
+					ResourceLocation.withDefaultNamespace(name), attribute));
 		}
-		return Registry.registerForHolder(BuiltInRegistries.ATTRIBUTE, ResourceLocation.withDefaultNamespace(name),
-				attribute);
 	}
 }

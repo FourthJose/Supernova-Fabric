@@ -11,9 +11,12 @@ import net.fourthjose.supernova.elements.extended.item.CoreItem;
 import net.fourthjose.supernova.elements.extended.item.ModelCacheLoggerItem;
 import net.fourthjose.supernova.elements.extended.item.RangedSwordItem;
 import net.fourthjose.supernova.elements.extended.item.WardenStaff;
+import net.fourthjose.supernova.elements.extended.item.equipment.CustomArmorItem;
 import net.fourthjose.supernova.elements.extended.item.equipment.PowerableArmorItem;
+import net.fourthjose.supernova.models.armor.titanic.TitanicBoots;
 import net.fourthjose.supernova.models.armor.titanic.TitanicChestplate;
 import net.fourthjose.supernova.models.armor.titanic.TitanicHelmet;
+import net.fourthjose.supernova.models.armor.titanic.TitanicLeggings;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
@@ -102,16 +105,16 @@ public class Items {
 						props, TitanicChestplate.class, 1);
 			});
 
-	public static final DeferredItem<ArmorItem> TITANIC_LEGGINGS = item("titanic_leggings", new Item.Properties(),
+	public static final DeferredItem<PowerableArmorItem> TITANIC_LEGGINGS = item("titanic_leggings",
+			new Item.Properties(),
 			(props) -> {
-				return new ArmorItem(ArmorMaterials.TITANIC.get(), ArmorType.LEGGINGS,
-						props);
+				return new PowerableArmorItem(ArmorMaterials.TITANIC, ArmorType.LEGGINGS,
+						props, TitanicLeggings.class, 1);
 			});
 
-	public static final DeferredItem<ArmorItem> TITANIC_BOOTS = item("titanic_boots", new Item.Properties(),
+	public static final DeferredItem<CustomArmorItem> TITANIC_BOOTS = item("titanic_boots", new Item.Properties(),
 			(props) -> {
-				return new ArmorItem(ArmorMaterials.TITANIC.get(), ArmorType.BOOTS,
-						props);
+				return new PowerableArmorItem(ArmorMaterials.TITANIC, ArmorType.BOOTS, props, TitanicBoots.class, 1);
 			});
 
 	public static final DeferredItem<ModelCacheLoggerItem> MODEL_CACHE_LOGGER = item("model_cache_logger",
