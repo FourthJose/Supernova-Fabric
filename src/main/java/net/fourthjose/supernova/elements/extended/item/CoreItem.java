@@ -1,11 +1,20 @@
 package net.fourthjose.supernova.elements.extended.item;
 
+import java.util.List;
+
+import org.apache.commons.lang3.tuple.Triple;
+
 import net.fourthjose.supernova.Supernova;
 import net.fourthjose.supernova.data.CoreMaterial;
 import net.fourthjose.supernova.data.DataComponents;
+import net.fourthjose.supernova.elements.Items;
 import net.fourthjose.supernova.misc.PurityRoller;
+import net.minecraft.core.Holder;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.Attribute;
+import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.inventory.Slot;
@@ -60,12 +69,59 @@ public class CoreItem extends Item {
 		};
 	}
 
-	public final ItemAttributeModifiers getAttributes(float purity) {
-		return roller.attributeBoost(getClass(), this.slot, purity);
+	public static final ItemStack getCore(CoreMaterial material) {
+		return switch (material.getName()) {
+			case "titanium" -> new ItemStack(Items.TITANIUM_CORE.get());
+			default -> ItemStack.EMPTY;
+		};
 	}
 
-	public final ItemAttributeModifiers getAttributes(ItemStack stack) {
-		return this.getAttributes(stack.get(DataComponents.CORE_PURITY));
+	public final ItemAttributeModifiers getAttributes(ItemStack appliedStack, Number purity, double sum) {
+		return roller.attributeBoost(getClass(), this.slot, purity.floatValue(), sum, appliedStack).getFirst();
+	}
+
+	public final ItemAttributeModifiers getAttributes(Number purity, double sum) {
+		return this.getAttributes(ItemStack.EMPTY, purity.floatValue(), sum);
+	}
+
+	public final ItemAttributeModifiers getAttributes(Number purity) {
+		return this.getAttributes(purity.floatValue(), 0.0D);
+	}
+
+	public final ItemAttributeModifiers getAttributes(ItemStack appliedStack, ItemStack coreStack, double sum) {
+		return this.getAttributes(appliedStack, coreStack.get(DataComponents.CORE_PURITY), sum);
+	}
+
+	public final ItemAttributeModifiers getAttributes(ItemStack coreStack, double sum) {
+		return this.getAttributes(ItemStack.EMPTY, coreStack.get(DataComponents.CORE_PURITY), sum);
+	}
+
+	public final ItemAttributeModifiers getAttributes(ItemStack coreStack) {
+		return this.getAttributes(coreStack.get(DataComponents.CORE_PURITY));
+	}
+
+	public final List<Triple<Holder<Attribute>, AttributeModifier, EquipmentSlotGroup>> getRawAttributes(ItemStack appliedStack, Number purity, double sum) {
+		return roller.attributeBoost(getClass(), this.slot, purity.floatValue(), sum, appliedStack).getSecond();
+	}
+	
+	public final List<Triple<Holder<Attribute>, AttributeModifier, EquipmentSlotGroup>> getRawAttributes(Number purity, double sum) {
+		return this.getRawAttributes(ItemStack.EMPTY, purity.floatValue(), sum);
+	}
+
+	public final List<Triple<Holder<Attribute>, AttributeModifier, EquipmentSlotGroup>> getRawAttributes(Number purity) {
+		return this.getRawAttributes(purity.floatValue(), 0.0D);
+	}
+
+	public final List<Triple<Holder<Attribute>, AttributeModifier, EquipmentSlotGroup>> getRawAttributes(ItemStack appliedStack, ItemStack coreStack, double sum) {
+		return this.getRawAttributes(appliedStack, coreStack.get(DataComponents.CORE_PURITY), sum);
+	}
+
+	public final List<Triple<Holder<Attribute>, AttributeModifier, EquipmentSlotGroup>> getRawAttributes(ItemStack coreStack, double sum) {
+		return this.getRawAttributes(coreStack.get(DataComponents.CORE_PURITY), sum);
+	}
+
+	public final List<Triple<Holder<Attribute>, AttributeModifier, EquipmentSlotGroup>> getRawAttributes(ItemStack coreStack) {
+		return this.getRawAttributes(coreStack.get(DataComponents.CORE_PURITY));
 	}
 
 	private final void rollPurity(ItemStack stack) {

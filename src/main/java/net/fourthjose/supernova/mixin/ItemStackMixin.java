@@ -19,6 +19,8 @@ import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
 
 import com.google.common.collect.Lists;
 import com.ibm.icu.impl.locale.LikelySubtags.Data;
+import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 
 import net.fourthjose.supernova.Supernova;
 import net.fourthjose.supernova.data.records.AttachedCore;
@@ -64,26 +66,26 @@ public final class ItemStackMixin implements DataComponentHolder, IItemStackExte
 	/**
 	 * @author FourthJose
 	 */
-	@Inject(method = "getTooltipLines", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;addToTooltip(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V", ordinal = 6), locals = LocalCapture.CAPTURE_FAILSOFT)
+	@Inject(method = "getTooltipLines", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;addToTooltip(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V", ordinal = 5, shift = At.Shift.AFTER))
 	private void insertCoreData(Item.TooltipContext context, @Nullable Player player, TooltipFlag tooltipFlag,
-			CallbackInfoReturnable<List<Component>> callback, boolean flag, List<Component> list,
-			Consumer<Component> consumer) {
+			CallbackInfoReturnable<List<Component>> callback,
+			@Local LocalRef<Consumer<Component>> consumer) {
 		if (this.getItem() instanceof CoreItem core) {
 			Integer purity = this.get(net.fourthjose.supernova.data.DataComponents.CORE_PURITY.get());
 			if (purity != null) {
 				String stringData = String.valueOf(purity);
 
-				consumer.accept(Component.translatable("purity." + Supernova.ID).append(": ")
+				consumer.get().accept(Component.translatable("purity." + Supernova.ID).append(": ")
 						.withStyle(ChatFormatting.GRAY)
 						.append(Component.literal(stringData).withStyle(core.getRoller().Color(purity))));
 
-				coreAttributeTooltip((ItemStack) (Object) this, consumer, null, core.getAttributes(purity));
+				coreAttributeTooltip((ItemStack) (Object) this, consumer.get(), null, core.getAttributes(purity));
 			}
 		}
 
 		AttachedCore attachedCore = this.get(net.fourthjose.supernova.data.DataComponents.ATTACHED_CORE.get());
 		if (attachedCore != null) {
-			consumer.accept(Component.literal(attachedCore.getMaterial().getName()));
+			consumer.get().accept(Component.literal(attachedCore.getMaterial().getName()));
 		}
 	}
 
@@ -105,8 +107,6 @@ public final class ItemStackMixin implements DataComponentHolder, IItemStackExte
 			ItemAttributeModifiers modifiers) {
 		if (!modifiers.modifiers().isEmpty()) {
 			tooltip.accept(Component.empty());
-			tooltip.accept(Component.translatable("core.supernova.when_applied.on_" + ((CoreItem) stack.getItem())
-					.getSlotString()).append(Component.literal(":")).withStyle(ChatFormatting.GRAY));
 			tooltip.accept(Component.translatable("core.supernova.when_applied.on_" + ((CoreItem) stack.getItem())
 					.getSlotString()).append(Component.literal(":")).withStyle(ChatFormatting.GRAY));
 		}
@@ -145,17 +145,17 @@ public final class ItemStackMixin implements DataComponentHolder, IItemStackExte
 	/**
 	 * @author FourthJose
 	 */
-	@Inject(method = "getRarity", at = @At("RETURN"), locals = LocalCapture.CAPTURE_FAILSOFT, cancellable = true)
-	public void modifyRarityCriteria(CallbackInfoReturnable<Rarity> callback, Rarity rarity) {
+	@Inject(method = "getRarity", at = @At("RETURN"), cancellable = true)
+	public void modifyRarityCriteria(CallbackInfoReturnable<Rarity> callback, @Local LocalRef<Rarity> rarity) {
 		Integer purity = this.get(net.fourthjose.supernova.data.DataComponents.CORE_PURITY);
 		if (this.getItem() instanceof CoreItem core && purity != null) {
-			rarity = core.getRoller().Purity(purity).getRight();
-			callback.setReturnValue(rarity);
+			rarity.set(core.getRoller().Purity(purity).getRight());
+			callback.setReturnValue(rarity.get());
 		}
 
-		if (rarity.ordinal() == 3 && this.isEnchanted()) {
-			rarity = Rarities.LEGENDARY.getValue();
-			callback.setReturnValue(rarity);
+		if (rarity.get().ordinal() == 3 && this.isEnchanted()) {
+			rarity.set(Rarities.LEGENDARY.getValue());
+			callback.setReturnValue(rarity.get());
 		}
 	}
 

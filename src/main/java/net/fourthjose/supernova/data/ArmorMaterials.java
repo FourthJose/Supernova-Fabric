@@ -86,7 +86,7 @@ public enum ArmorMaterials implements net.minecraft.world.item.equipment.ArmorMa
 		return this.get().humanoidProperties(properties, armorType).attributes(humanoidModifiers(armorType));
 	}
 
-	private ItemAttributeModifiers humanoidModifiers(ArmorType armorType) {
+	public ItemAttributeModifiers humanoidModifiers(ArmorType armorType) {
 		ItemAttributeModifiers attributes = 
 				((ArmorMaterialAccessor) (Object) this.get()).invokeCreateAttributes(armorType);
 		ResourceLocation resourcelocation = ResourceLocation.withDefaultNamespace("armor." + armorType.getName());

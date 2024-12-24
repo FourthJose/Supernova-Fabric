@@ -15,6 +15,7 @@ import net.minecraft.client.model.geom.builders.CubeDeformation;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.component.ItemAttributeModifiers;
 import net.minecraft.world.item.equipment.ArmorType;
 
 @SuppressWarnings("rawtypes")
@@ -26,10 +27,14 @@ public class CustomArmorItem extends Item {
 	private final LayerDefinition mainLayer;
 	private final Map<LayerDefinition, ModelLayerLocation> extraLayers;
 	private final boolean hasExtraLayers;
+	private final ItemAttributeModifiers defaultModifiers;
+	private final ArmorType armorType;
 
 	public CustomArmorItem(ArmorMaterials material, ArmorType armorType, Item.Properties properties,
 			Class<? extends CustomArmorModel> modelClass) {
 		super(material.humanoidProperties(properties, armorType));
+		this.armorType = armorType;
+		this.defaultModifiers = material.humanoidModifiers(armorType);
 		this.mainLayerLocation = new ModelLayerLocation(
 				ResourceLocation.fromNamespaceAndPath(Supernova.ID,
 						LAYER_TEXTURE_PATH + material.getName() + "/" + armorType.getSerializedName() + ".png"),
@@ -77,12 +82,20 @@ public class CustomArmorItem extends Item {
 		return this.hasExtraLayers;
 	}
 
+	public ItemAttributeModifiers defaultModifiers() {
+		return this.defaultModifiers;
+	}
+
 	public ModelLayerLocation getMainLayerLocation() {
 		return this.mainLayerLocation;
 	}
 
 	public List<ModelLayerLocation> getLayerLocations() {
 		return this.layerLocations;
+	}
+
+	public ArmorType getArmorType() {
+		return this.armorType;
 	}
 
 	private void loadLayers() {

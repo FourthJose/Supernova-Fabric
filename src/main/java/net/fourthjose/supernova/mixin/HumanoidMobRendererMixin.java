@@ -4,7 +4,9 @@ import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
+
+import com.llamalad7.mixinextras.sugar.Local;
+import com.llamalad7.mixinextras.sugar.ref.LocalRef;
 
 import net.fourthjose.supernova.renderers.armor.layers.CustomArmorLayer;
 import net.minecraft.client.renderer.entity.HumanoidMobRenderer;
@@ -14,11 +16,11 @@ import net.minecraft.world.item.ItemStack;
 
 @Mixin(HumanoidMobRenderer.class)
 public class HumanoidMobRendererMixin {
-	@Inject(method = "getEquipmentIfRenderable", at = @At("RETURN"), locals = LocalCapture.CAPTURE_FAILSOFT, cancellable = true)
+	@Inject(method = "getEquipmentIfRenderable", at = @At("RETURN"), cancellable = true)
 	private static void addCustomArmorCriteria(LivingEntity entity, EquipmentSlot slot,
-			CallbackInfoReturnable<ItemStack> callback, ItemStack stack) {
-			if (CustomArmorLayer.shouldRender(stack, slot)) {
-				callback.setReturnValue(stack.copy());
+			CallbackInfoReturnable<ItemStack> callback, @Local LocalRef<ItemStack> stack) {
+			if (CustomArmorLayer.shouldRender(stack.get(), slot)) {
+				callback.setReturnValue(stack.get().copy());
 			}
 	}
 }

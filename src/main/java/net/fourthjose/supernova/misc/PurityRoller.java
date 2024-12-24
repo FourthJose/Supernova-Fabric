@@ -1,19 +1,26 @@
 package net.fourthjose.supernova.misc;
 
+import java.util.List;
 import java.util.function.UnaryOperator;
 
 import org.apache.commons.lang3.tuple.Triple;
 
+import com.mojang.datafixers.util.Pair;
+
 import net.fourthjose.supernova.Supernova;
 import net.fourthjose.supernova.elements.extended.item.CoreItem;
+import net.fourthjose.supernova.elements.extended.item.equipment.CustomArmorItem;
 import net.minecraft.ChatFormatting;
+import net.minecraft.core.Holder;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.EquipmentSlotGroup;
+import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
+import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
 
@@ -72,7 +79,8 @@ public class PurityRoller {
 		};
 	}
 
-	public final ItemAttributeModifiers attributeBoost(Class<?> instance, ResourceLocation slot, float purity) {
+	public final Pair<ItemAttributeModifiers, List<Triple<Holder<Attribute>, AttributeModifier, EquipmentSlotGroup>>> attributeBoost(
+			Class<?> instance, ResourceLocation slot, float purity, double toSum, ItemStack stack) {
 		int rollSection = ((purity / this.max) == 1) ? -1 : (int) Math.ceil((purity / this.max) * 10);
 		double multiplier = switch (rollSection) {
 			case 0 -> 1.0D;
@@ -83,17 +91,38 @@ public class PurityRoller {
 			case -1 -> 3.5D;
 			default -> 0.0D;
 		};
+
 		if (instance == CoreItem.class) {
-			return switch (slot.getPath()) {
-				case "core_armor_boost" -> ItemAttributeModifiers.builder()
-						.add(Attributes.ARMOR, new AttributeModifier(CoreItem.BOOST_ARMOR,
-								Math.round(Math.pow(multiplier * purity / 500, 2)) + 1,
-								AttributeModifier.Operation.ADD_VALUE), EquipmentSlotGroup.ARMOR)
-						.build();
-				default -> ItemAttributeModifiers.builder().build();
+			ItemAttributeModifiers.Builder builder = ItemAttributeModifiers.builder();
+			List<Triple<Holder<Attribute>, AttributeModifier, EquipmentSlotGroup>> attributes = switch (slot.getPath()) {
+				case "core_armor_boost" -> List.of(Triple.of(Attributes.ARMOR, new AttributeModifier(this.getIdFor(stack),
+						Math.round(Math.pow(multiplier * purity / 500, 2)) + 1 + toSum,
+						AttributeModifier.Operation.ADD_VALUE), this.getSlotFor(stack)));
+				default -> null;
 			};
+			attributes.forEach(attribute -> builder.add(attribute.getLeft(), attribute.getMiddle(), attribute.getRight()));
+			return Pair.of(builder.build(), attributes);
 		}
 
-		return ItemAttributeModifiers.builder().build();
+		return Pair.of(ItemAttributeModifiers.builder().build(), null);
+	}
+
+	public final Pair<ItemAttributeModifiers, List<Triple<Holder<Attribute>, AttributeModifier, EquipmentSlotGroup>>> attributeBoost(
+			Class<?> instance, ResourceLocation slot, float purity) {
+		return this.attributeBoost(instance, slot, purity, 0.0D, ItemStack.EMPTY);
+	}
+
+	private final ResourceLocation getIdFor(ItemStack stack) {
+		if (stack.getItem() instanceof CustomArmorItem customArmor) {
+			return ResourceLocation.withDefaultNamespace("armor." + customArmor.getArmorType().getName());
+		}
+		return  ResourceLocation.withDefaultNamespace("armor");
+	}
+
+	private final EquipmentSlotGroup getSlotFor(ItemStack stack) {
+		if (stack.getItem() instanceof CustomArmorItem customArmor) {
+			return EquipmentSlotGroup.bySlot(customArmor.getArmorType().getSlot());
+		}
+		return EquipmentSlotGroup.ARMOR;
 	}
 }
