@@ -1,0 +1,6 @@
+{
+  "parent": "supernova:item/warden_staff_template",
+  "textures": {
+    "display": "supernova:item/warden_staff_display"
+  }
+}

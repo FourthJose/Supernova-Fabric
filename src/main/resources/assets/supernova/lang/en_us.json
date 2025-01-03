@@ -4,6 +4,8 @@
 
 	"item.supernova.reapers_longsword": "Reaper's Longsword",
 
+	"item.supernova.core": "%1$s %2$s",
+
 	"item.supernova.raw_titanium": "Raw Titanium",
 	"item.supernova.titanium": "Titanium",
 	"item.supernova.concentrated_titanium": "Concentrated Titanium",
@@ -34,7 +36,20 @@
 	"purity.supernova.flawless": "Flawless",
 	"purity.supernova.pure": "Pure",
 
-	"core.supernova.when_applied.on_armor": "When Applied on Armor",
+	"core.supernova.when_applied.on": "When Applied on %s",
+
+	"core.slot.supernova.helmet": "Helmet",
+	"core.slot.supernova.leggings_boots": "Leggings or Boots",
+	"core.slot.supernova.armor": "Armor",
+
+	"core.supernova.material.titanium": "Titanium",
+	"core.supernova.material.emerald": "Emerald",
+
+	"item.supernova.emerald_core": "Emerald Core",
+
+	"attached_core.supernova": "Attached Core",
+	"attached_core.supernova.core": "%1$s %2$s",
+	"attached_core.supernova.none": "No core attached",
 
 	"item.supernova.warden_staff": "Warden Staff",
 	"subtitles.supernova.player.sonic_boom": "Player casts a sonically-charged shriek",

@@ -1,6 +1,6 @@
 {
 	"required": true,
-	"package": "net.fourthjose.supernova.mixin",
+	"package": "star.fourthjose.supernova.mixin",
 	"compatibilityLevel": "JAVA_21",
 	"mixins": [
 		"EnchantmentMixin",
