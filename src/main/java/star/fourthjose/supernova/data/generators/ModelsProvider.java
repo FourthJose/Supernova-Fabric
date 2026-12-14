@@ -1,182 +1,241 @@
 package star.fourthjose.supernova.data.generators;
 
 import java.util.ArrayList;
-import java.util.HashMap;
+import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Optional;
+import java.util.Set;
+import java.util.TreeMap;
 
-import star.fourthjose.supernova.Supernova;
-import star.fourthjose.supernova.data.ArmorMaterials;
-import star.fourthjose.supernova.elements.Blocks;
-import star.fourthjose.supernova.elements.Items;
-import star.fourthjose.supernova.elements.extended.item.CoreItem;
-import star.fourthjose.supernova.elements.extended.item.properties.CorePurity;
+import org.jspecify.annotations.Nullable;
+
+import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.ModelProvider;
 import net.minecraft.client.data.models.model.ItemModelUtils;
-import net.minecraft.client.data.models.model.ModelLocationUtils;
 import net.minecraft.client.data.models.model.ModelTemplate;
 import net.minecraft.client.data.models.model.ModelTemplates;
 import net.minecraft.client.data.models.model.TextureMapping;
 import net.minecraft.client.data.models.model.TextureSlot;
+import net.minecraft.client.renderer.item.EmptyModel;
+import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.RangeSelectItemModel;
-import net.minecraft.client.renderer.item.SelectItemModel;
 import net.minecraft.client.renderer.item.properties.select.DisplayContext;
-import net.minecraft.data.PackOutput;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.client.resources.model.sprite.Material;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
-import net.minecraft.world.item.equipment.trim.TrimMaterial;
-import net.minecraft.world.item.equipment.trim.TrimMaterials;
-import net.neoforged.neoforge.registries.DeferredItem;
+import star.fourthjose.supernova.Supernova;
+import star.fourthjose.supernova.elements.Blocks;
+import star.fourthjose.supernova.elements.Items;
+import star.fourthjose.supernova.elements.extended.item.AttachableItem;
+import star.fourthjose.supernova.elements.extended.item.equipment.SpecialArmorItem;
+import star.fourthjose.supernova.elements.extended.item.properties.CorePurity;
+import star.fourthjose.supernova.elements.extended.item.properties.HasAttachedLayer;
 
-public class ModelsProvider extends ModelProvider {
-	private static final List<ResourceKey<TrimMaterial>> materials = new ArrayList<>();
-	static {
-		materials.add(TrimMaterials.QUARTZ);
-		materials.add(TrimMaterials.IRON);
-		materials.add(TrimMaterials.NETHERITE);
-		materials.add(TrimMaterials.REDSTONE);
-		materials.add(TrimMaterials.COPPER);
-		materials.add(TrimMaterials.GOLD);
-		materials.add(TrimMaterials.EMERALD);
-		materials.add(TrimMaterials.DIAMOND);
-		materials.add(TrimMaterials.LAPIS);
-		materials.add(TrimMaterials.AMETHYST);
-		materials.add(TrimMaterials.RESIN);
-	}
+public class ModelsProvider extends FabricModelProvider {
+    private static final Map<Float, String> corePurities = new TreeMap<>();
 
-	private static final Map<Float, String> corePurities = new HashMap<>();
-	static {
-		corePurities.put(0.1F, "destroyed");
-		corePurities.put(0.2F, "very_impure");
-		corePurities.put(0.3F, "impure");
-		corePurities.put(0.4F, "flawed");
-		corePurities.put(0.5F, "lustrous");
-		corePurities.put(0.7F, "pure");
-	}
+    static {
+        corePurities.put(0.1F, "destroyed");
+        corePurities.put(0.2F, "very_impure");
+        corePurities.put(0.3F, "impure");
+        corePurities.put(0.4F, "flawed");
+        corePurities.put(0.5F, "lustrous");
+        corePurities.put(0.7F, "pure");
+    }
 
-	public ModelsProvider(PackOutput output) {
-		super(output, Supernova.ID);
-	}
+    public ModelsProvider(FabricPackOutput output) {
+        super(output);
+    }
 
-	public static final TextureSlot DISPLAY = TextureSlot.create("display", TextureSlot.ALL);
+    public static final TextureSlot DISPLAY = TextureSlot.create("display", TextureSlot.ALL);
 
-	public static final ModelTemplate LONGSWORD = new ModelTemplate(
-			Optional.of(
-					ModelLocationUtils.decorateItemModelLocation(Supernova.ID + ":longsword")),
-			Optional.of("_display"),
-			DISPLAY);
+    public static final ModelTemplate LONGSWORD = new ModelTemplate(
+            Optional.of(Identifier.fromNamespaceAndPath(Supernova.ID, "item/longsword")),
+            Optional.of("_display"),
+            DISPLAY);
 
-	public static final ModelTemplate KATANA = new ModelTemplate(
-			Optional.of(
-					ModelLocationUtils.decorateItemModelLocation(Supernova.ID + ":ranged_sword")),
-			Optional.of("_display"),
-			DISPLAY);
+    public static final ModelTemplate KATANA = new ModelTemplate(
+            Optional.of(Identifier.fromNamespaceAndPath(Supernova.ID, "item/ranged_sword")),
+            Optional.of("_display"),
+            DISPLAY);
 
-	private static final ModelTemplate WARDEN_STAFF = new ModelTemplate(
-			Optional.of(
-					ModelLocationUtils.decorateItemModelLocation(Supernova.ID + ":warden_staff_template")),
-			Optional.of("_3d"),
-			DISPLAY);
+    private void coreItem(Item core, String materialName, ItemModelGenerators itemModels) {
+        String itemName = BuiltInRegistries.ITEM.getKey(core).getPath();
+        List<RangeSelectItemModel.Entry> entries = new ArrayList<>();
 
-	private void coreItem(DeferredItem<CoreItem> core, ItemModelGenerators itemModels) {
-		if (core.get() instanceof CoreItem coreItem) {
-			List<RangeSelectItemModel.Entry> entries = new ArrayList<>();
-			corePurities.forEach((threshold, purity) -> {
-				String itemName = core.getId().getPath();
-				String coreName = purity + "_" + itemName;
-				String corePath = "item/cores/" + coreItem.getMaterial().getName() + "/" + coreName;
-				String coreTexPath = "item/" + coreName;
-				ResourceLocation coreLoc = ResourceLocation.fromNamespaceAndPath(Supernova.ID, corePath);
-				ResourceLocation coreTexLoc = ResourceLocation.fromNamespaceAndPath(Supernova.ID, coreTexPath);
+        corePurities.forEach((threshold, purity) -> {
+            String coreName = purity + "_" + itemName;
+            String corePath = "item/cores/" + materialName + "/" + coreName;
+            String coreTexPath = "item/" + coreName;
+            Identifier coreLoc = Identifier.fromNamespaceAndPath(Supernova.ID, corePath);
+            Identifier coreTexLoc = Identifier.fromNamespaceAndPath(Supernova.ID, coreTexPath);
 
-				entries.add(new RangeSelectItemModel.Entry(
-						threshold,
-						ItemModelUtils.plainModel(
-								ModelTemplates.FLAT_ITEM.create(coreLoc, TextureMapping.layer0(coreTexLoc),
-										itemModels.modelOutput))));
-			});
-			itemModels.itemModelOutput.accept(
-					coreItem,
-					new RangeSelectItemModel.Unbaked(
-							new CorePurity(),
-							1.0F,
-							entries,
-							Optional.of(ItemModelUtils.plainModel(
-									itemModels.createFlatItemModel(coreItem, ModelTemplates.FLAT_ITEM)))));
-		}
-	}
+            entries.add(new RangeSelectItemModel.Entry(
+                    threshold,
+                    ItemModelUtils.plainModel(
+                            ModelTemplates.FLAT_ITEM.create(
+                                    coreLoc,
+                                    TextureMapping.layer0(new Material(coreTexLoc)),
+                                    itemModels.modelOutput))));
+        });
 
-	private void nonFlatSword(Item item, ModelTemplate rangedTemplate,
-			ItemModelGenerators itemModels) {
-		itemModels.itemModelOutput.accept(
-				item,
-				new SelectItemModel.Unbaked(
-						new SelectItemModel.UnbakedSwitch<>(
-								new DisplayContext(),
-								List.of(
-										new SelectItemModel.SwitchCase<>(
-												List.of(ItemDisplayContext.GUI, ItemDisplayContext.GROUND,
-														ItemDisplayContext.FIXED),
-												ItemModelUtils.plainModel(
-														rangedTemplate.create(item,
-																new TextureMapping().put(DISPLAY,
-																		TextureMapping.getItemTexture(item,
-																				"_display")),
-																itemModels.modelOutput))))),
-						Optional.of(ItemModelUtils.plainModel(
-								itemModels.createFlatItemModel(item, ModelTemplates.FLAT_ITEM)))));
-	}
+        itemModels.itemModelOutput.accept(
+                core,
+                ItemModelUtils.rangeSelect(
+                        new CorePurity(),
+                        ItemModelUtils.plainModel(
+                                itemModels.createFlatItemModel(core, ModelTemplates.FLAT_ITEM)),
+                        entries));
+    }
 
-	@Override
-	protected void registerModels(BlockModelGenerators blockModels, ItemModelGenerators itemModels) {
-		// ITEMS
-		itemModels.generateFlatItem(Items.ORANGE.get(), ModelTemplates.FLAT_ITEM);
-		itemModels.generateFlatItem(Items.MARKER.get(), ModelTemplates.FLAT_ITEM);
+    private void flatInGui(Item item, ModelTemplate displayTemplate, ItemModelGenerators itemModels) {
+        ItemModel.Unbaked flatModel = ItemModelUtils.plainModel(
+                itemModels.createFlatItemModel(item, ModelTemplates.FLAT_ITEM));
+        ItemModel.Unbaked displayModel = ItemModelUtils.plainModel(
+                displayTemplate.create(item,
+                        new TextureMapping().put(DISPLAY,
+                                TextureMapping.getItemTexture(item, "_display")),
+                        itemModels.modelOutput));
 
-		nonFlatSword(Items.WARDEN_STAFF.get(), WARDEN_STAFF, itemModels);
-		nonFlatSword(Items.REAPERS_LONGSWORD.get(), LONGSWORD, itemModels);
+        itemModels.itemModelOutput.accept(
+                item,
+                ItemModelUtils.select(
+                        new DisplayContext(),
+                        displayModel,
+                        ItemModelUtils.when(
+                                List.of(ItemDisplayContext.GUI, ItemDisplayContext.GROUND, ItemDisplayContext.FIXED),
+                                flatModel)));
+    }
 
-		itemModels.generateFlatItem(Items.TITANIUM.get(), ModelTemplates.FLAT_ITEM);
-		itemModels.generateFlatItem(Items.RAW_TITANIUM.get(), ModelTemplates.FLAT_ITEM);
-		itemModels.generateFlatItem(Items.CONCENTRATED_TITANIUM.get(), ModelTemplates.FLAT_ITEM);
-		itemModels.generateFlatItem(Items.TITANIUM_PLATE.get(), ModelTemplates.FLAT_ITEM);
-		itemModels.generateFlatItem(Items.BLACK_TITANIUM.get(), ModelTemplates.FLAT_ITEM);
+    private static boolean textureExists(Identifier textureLoc) {
+        String resourcePath = "/assets/" + textureLoc.getNamespace() + "/textures/" + textureLoc.getPath() + ".png";
+        return ModelsProvider.class.getResource(resourcePath) != null;
+    }
 
-		itemModels.generateFlatItem(Items.TITANIUM_SWORD.get(), ModelTemplates.FLAT_HANDHELD_ITEM);
-		nonFlatSword(Items.TITANIUM_KATANA.get(), KATANA, itemModels);
+    private static @Nullable Identifier resolveOverlayTexture(String armorName, String bodyPart, String attachableName) {
+        Identifier specific = Identifier.fromNamespaceAndPath(
+                Supernova.ID, "item/overlays/" + armorName + "/" + attachableName);
+        if (textureExists(specific)) {
+            return specific;
+        }
 
-		itemModels.generateTrimmableItem(Items.TITANIUM_HELMET.get(), ArmorMaterials.TITANIUM.get().assetId(),
-				"helmet", false);
-		itemModels.generateTrimmableItem(Items.TITANIUM_CHESTPLATE.get(), ArmorMaterials.TITANIUM.get().assetId(),
-				"chestplate", false);
-		itemModels.generateTrimmableItem(Items.TITANIUM_LEGGINGS.get(), ArmorMaterials.TITANIUM.get().assetId(),
-				"leggings", false);
-		itemModels.generateTrimmableItem(Items.TITANIUM_BOOTS.get(), ArmorMaterials.TITANIUM.get().assetId(),
-				"boots", false);
+        Identifier general = Identifier.fromNamespaceAndPath(
+                Supernova.ID, "item/overlays/" + bodyPart + "/" + attachableName);
+        if (textureExists(general)) {
+            return general;
+        }
 
-		itemModels.generateFlatItem(Items.TITANIC_HELMET.get(), ModelTemplates.FLAT_ITEM);
-		itemModels.generateFlatItem(Items.TITANIC_CHESTPLATE.get(), ModelTemplates.FLAT_ITEM);
-		itemModels.generateFlatItem(Items.TITANIC_LEGGINGS.get(), ModelTemplates.FLAT_ITEM);
-		itemModels.generateFlatItem(Items.TITANIC_BOOTS.get(), ModelTemplates.FLAT_ITEM);
+        return null;
+    }
 
-		itemModels.generateFlatItem(Items.LOVE_BOWTIE.get(), ModelTemplates.FLAT_ITEM);
-		itemModels.generateFlatItem(Items.LOVE_SHIRT.get(), ModelTemplates.FLAT_ITEM);
-		itemModels.generateFlatItem(Items.LOVE_SKIRT.get(), ModelTemplates.FLAT_ITEM);
-		itemModels.generateFlatItem(Items.LOVE_SHOES.get(), ModelTemplates.FLAT_ITEM);
+    private void specialArmorItem(
+            SpecialArmorItem armor,
+            List<AttachableItem> attachables,
+            ItemModelGenerators itemModels,
+            Set<Identifier> generatedOverlays) {
+        String armorName = BuiltInRegistries.ITEM.getKey(armor).getPath();
+        String bodyPart = armor.getArmorType().getSerializedName();
+        ItemModel.Unbaked baseModel = ItemModelUtils.plainModel(
+                itemModels.createFlatItemModel(armor, ModelTemplates.FLAT_ITEM));
 
-		coreItem(Items.TITANIUM_CORE, itemModels);
-		itemModels.generateFlatItem(Items.EMERALD_CORE.get(), ModelTemplates.FLAT_ITEM);
+        List<ItemModel.Unbaked> layers = new ArrayList<>();
+        layers.add(baseModel);
 
-		itemModels.generateFlatItem(Items.MODEL_CACHE_LOGGER.get(), ModelTemplates.FLAT_ITEM);
+        EquipmentSlotGroup armorSlot = EquipmentSlotGroup.bySlot(armor.getArmorType().getSlot());
+        for (AttachableItem attachable : attachables) {
+            if (!attachable.getSlots().contains(armorSlot)) {
+                continue;
+            }
 
-		// BLOCKS
-		blockModels.createTrivialCube(Blocks.TITANIUM_BLOCK.get());
-		blockModels.createTrivialCube(Blocks.TITANIUM_ORE.get());
-		blockModels.createTrivialCube(Blocks.DEEPSLATE_TITANIUM_ORE.get());
-	}
+            Identifier attachableId = BuiltInRegistries.ITEM.getKey(attachable);
+            Identifier overlayLoc = resolveOverlayTexture(armorName, bodyPart, attachableId.getPath());
+
+            ItemModel.Unbaked onTrue;
+            if (overlayLoc != null) {
+                if (generatedOverlays.add(overlayLoc)) {
+                    ModelTemplates.FLAT_ITEM.create(
+                            overlayLoc,
+                            TextureMapping.layer0(new Material(overlayLoc)),
+                            itemModels.modelOutput);
+                }
+                onTrue = ItemModelUtils.plainModel(overlayLoc);
+            } else {
+                onTrue = new EmptyModel.Unbaked();
+            }
+
+            layers.add(ItemModelUtils.conditional(
+                    new HasAttachedLayer(attachableId),
+                    onTrue,
+                    new EmptyModel.Unbaked()));
+        }
+
+        itemModels.itemModelOutput.accept(
+                armor,
+                layers.size() == 1
+                        ? baseModel
+                        : ItemModelUtils.composite(layers.toArray(ItemModel.Unbaked[]::new)));
+    }
+
+    @Override
+    public void generateBlockStateModels(BlockModelGenerators blockModels) {
+        blockModels.createTrivialCube(Blocks.TITANIUM_BLOCK);
+        blockModels.createTrivialCube(Blocks.TITANIUM_ORE);
+        blockModels.createTrivialCube(Blocks.DEEPSLATE_TITANIUM_ORE);
+    }
+
+    @Override
+    public void generateItemModels(ItemModelGenerators itemModels) {
+        itemModels.generateFlatItem(Items.ORANGE, ModelTemplates.FLAT_ITEM);
+
+        flatInGui(Items.MARKER, new ModelTemplate(
+                Optional.of(Identifier.fromNamespaceAndPath(Supernova.ID, "item/marker_template")),
+                Optional.of("_display"),
+                DISPLAY), itemModels);
+        flatInGui(Items.WARDEN_STAFF, new ModelTemplate(
+                Optional.of(Identifier.fromNamespaceAndPath(Supernova.ID, "item/warden_staff_template")),
+                Optional.of("_display"),
+                DISPLAY), itemModels);
+
+        flatInGui(Items.REAPERS_LONGSWORD, LONGSWORD, itemModels);
+
+        itemModels.generateFlatItem(Items.TITANIUM, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(Items.RAW_TITANIUM, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(Items.CONCENTRATED_TITANIUM, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(Items.TITANIUM_PLATE, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(Items.BLACK_TITANIUM, ModelTemplates.FLAT_ITEM);
+
+        itemModels.generateFlatItem(Items.TITANIUM_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
+        flatInGui(Items.TITANIUM_KATANA, KATANA, itemModels);
+
+        itemModels.generateTrimmableArmorSet(
+                Items.TITANIUM_HELMET,
+                Items.TITANIUM_CHESTPLATE,
+                Items.TITANIUM_LEGGINGS,
+                Items.TITANIUM_BOOTS,
+                false,
+                Map.of());
+
+        List<AttachableItem> titanicCores = List.of(Items.TITANIUM_CORE, Items.EMERALD_CORE);
+        Set<Identifier> generatedOverlays = new HashSet<>();
+        specialArmorItem(Items.TITANIC_HELMET, titanicCores, itemModels, generatedOverlays);
+        specialArmorItem(Items.TITANIC_CHESTPLATE, titanicCores, itemModels, generatedOverlays);
+        specialArmorItem(Items.TITANIC_LEGGINGS, titanicCores, itemModels, generatedOverlays);
+        specialArmorItem(Items.TITANIC_BOOTS, titanicCores, itemModels, generatedOverlays);
+
+        itemModels.generateFlatItem(Items.LOVE_BOWTIE, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(Items.LOVE_SHIRT, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(Items.LOVE_SKIRT, ModelTemplates.FLAT_ITEM);
+        itemModels.generateFlatItem(Items.LOVE_SHOES, ModelTemplates.FLAT_ITEM);
+
+        coreItem(Items.TITANIUM_CORE, "titanium", itemModels);
+        itemModels.generateFlatItem(Items.EMERALD_CORE, ModelTemplates.FLAT_ITEM);
+
+        itemModels.generateFlatItem(Items.MODEL_CACHE_LOGGER, ModelTemplates.FLAT_ITEM);
+    }
 }

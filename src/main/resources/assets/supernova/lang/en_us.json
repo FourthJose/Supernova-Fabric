@@ -61,5 +61,20 @@
 	"tab.supernova.basics": "Supernova: Basics",
 	"tab.supernova.titanium": "Supernova: Titanium Items",
 
+	"item.supernova.love_bowtie": "Love Bowtie",
+	"item.supernova.love_shirt": "Love Shirt",
+	"item.supernova.love_skirt": "Love Skirt",
+	"item.supernova.love_shoes": "Love Shoes",
+
+	"attachable.supernova.tier": "Tier",
+	"attachable.supernova.when_applied": "When Applied on %s",
+	"attachable.layer.supernova.helmet": "Helmet",
+	"attachable.layer.supernova.chestplate": "Chestplate",
+	"attachable.layer.supernova.leggings": "Leggings",
+	"attachable.layer.supernova.boots": "Boots",
+	"attachable.layer.supernova.armor": "Armor",
+	"attached_layers.supernova": "Attached Layers",
+	"attached_layers.supernova.none": "No layers attached",
+
 	"item.supernova.model_cache_logger": "Model Cache Logger"
 }

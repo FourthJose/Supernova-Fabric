@@ -1,0 +1,19 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "group": "titanium_katana",
+  "key": {
+    "#": "supernova:titanium_plate",
+    "B": "supernova:black_titanium",
+    "C": "supernova:concentrated_titanium",
+    "S": "supernova:titanium_sword"
+  },
+  "pattern": [
+    " C#",
+    "B#C",
+    "SB "
+  ],
+  "result": {
+    "id": "supernova:titanium_katana"
+  }
+}

@@ -7,17 +7,20 @@ import net.minecraft.client.model.geom.ModelLayerLocation;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 
 public class Collector<S extends HumanoidRenderState, C extends HumanoidModel<S>> {
-	private Cache<ModelLayerLocation, C> modelCache = new Cache<ModelLayerLocation, C>();
+    private final Cache<ModelLayerLocation, C> modelCache = new Cache<>();
 
-	public Collector() {
-	}
+    public Collector() {
+    }
 
-	public C modelCache(ModelLayerLocation key, Function<ModelLayerLocation, C> func) {
-		return modelCache.getOrCreate(key, func);
-	}
+    public C modelCache(ModelLayerLocation key, Function<ModelLayerLocation, C> func) {
+        return modelCache.getOrCreate(key, func);
+    }
 
-	public int modelCacheSize() {
-		return modelCache.size();
-	}
+    public int modelCacheSize() {
+        return (int) modelCache.size();
+    }
 
+    public void clear() {
+        modelCache.clear();
+    }
 }

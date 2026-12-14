@@ -1,0 +1,13 @@
+{
+  "fabric:remove": [
+    "supernova:titanic_helmet",
+    "supernova:titanic_chestplate",
+    "supernova:titanic_leggings",
+    "supernova:titanic_boots",
+    "supernova:love_bowtie",
+    "supernova:love_shirt",
+    "supernova:love_skirt",
+    "supernova:love_shoes"
+  ],
+  "values": []
+}

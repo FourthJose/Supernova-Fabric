@@ -1,173 +1,145 @@
 package star.fourthjose.supernova.renderers.armor.layers;
 
-import java.util.Map;
-import java.util.stream.Collectors;
+import java.util.function.Function;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 
-import star.fourthjose.supernova.Supernova;
-import star.fourthjose.supernova.data.records.AttachedCore;
-import star.fourthjose.supernova.elements.extended.ExtendedLayer;
-import star.fourthjose.supernova.elements.extended.item.equipment.CustomArmorItem;
-import star.fourthjose.supernova.elements.extended.item.equipment.PowerableArmorItem;
-import star.fourthjose.supernova.misc.ModelFactory;
-import star.fourthjose.supernova.renderers.armor.CustomArmorRenderer;
 import net.minecraft.client.model.HumanoidModel;
 import net.minecraft.client.model.geom.ModelLayerLocation;
-import net.minecraft.client.renderer.MultiBufferSource;
+import net.minecraft.client.model.geom.ModelPart;
+import net.minecraft.client.renderer.SubmitNodeCollector;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.RenderLayerParent;
 import net.minecraft.client.renderer.entity.layers.RenderLayer;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
 import net.minecraft.core.component.DataComponents;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.equipment.Equippable;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+import star.fourthjose.supernova.Supernova;
+import star.fourthjose.supernova.elements.extended.item.AttachableItem;
+import star.fourthjose.supernova.elements.extended.item.equipment.CustomArmorItem;
+import star.fourthjose.supernova.elements.extended.item.equipment.SpecialArmorItem;
+import star.fourthjose.supernova.registries.ArmorClientRegistry;
+import star.fourthjose.supernova.renderers.armor.CustomArmorRenderer;
 
 @SuppressWarnings({ "unchecked", "rawtypes" })
-@OnlyIn(Dist.CLIENT)
 public class CustomArmorLayer<S extends HumanoidRenderState, H extends HumanoidModel<S>, C extends HumanoidModel<S>>
-		extends RenderLayer<S, H> {
-	private final CustomArmorRenderer equipmentRenderer;
-	private final EntityRendererProvider.Context context;
+        extends RenderLayer<S, H> {
+    private final CustomArmorRenderer equipmentRenderer;
+    private final EntityRendererProvider.Context context;
 
-	public CustomArmorLayer(RenderLayerParent<S, H> renderer, EntityRendererProvider.Context context,
-			CustomArmorRenderer equipmentRenderer) {
-		super(renderer);
-		this.context = context;
-		this.equipmentRenderer = equipmentRenderer;
-	}
+    public CustomArmorLayer(RenderLayerParent<S, H> renderer, EntityRendererProvider.Context context,
+                            CustomArmorRenderer equipmentRenderer) {
+        super(renderer);
+        this.context = context;
+        this.equipmentRenderer = equipmentRenderer;
+    }
 
-	public static boolean shouldRender(ItemStack stack, EquipmentSlot slot) {
-		Equippable equippable = (Equippable) stack.get(DataComponents.EQUIPPABLE);
-		return equippable != null && stack.getItem() instanceof CustomArmorItem;
-	}
+    public static boolean shouldRender(ItemStack stack, EquipmentSlot slot) {
+        Equippable equippable = stack.get(DataComponents.EQUIPPABLE);
+        return equippable != null && equippable.slot() == slot && stack.getItem() instanceof CustomArmorItem;
+    }
 
-	@Override
-	public void render(PoseStack pose, MultiBufferSource bufferSource, int packedLight, S renderState,
-			float var5, float var6) {
-		C headModel = this.getArmorModel(renderState.headEquipment);
-		C chestModel = this.getArmorModel(renderState.chestEquipment);
-		C legsModel = this.getArmorModel(renderState.legsEquipment);
-		C feetModel = this.getArmorModel(renderState.feetEquipment);
+    @Override
+    public void submit(PoseStack pose, SubmitNodeCollector nodeCollector, int packedLight, S renderState,
+                       float yRot, float xRot) {
+        renderArmorPiece(pose, nodeCollector, renderState, renderState.headEquipment, EquipmentSlot.HEAD, packedLight);
+        renderArmorPiece(pose, nodeCollector, renderState, renderState.chestEquipment, EquipmentSlot.CHEST, packedLight);
+        renderArmorPiece(pose, nodeCollector, renderState, renderState.legsEquipment, EquipmentSlot.LEGS, packedLight);
+        renderArmorPiece(pose, nodeCollector, renderState, renderState.feetEquipment, EquipmentSlot.FEET, packedLight);
+    }
 
-		this.renderArmorPiece(pose, bufferSource, renderState.headEquipment, EquipmentSlot.HEAD, packedLight,
-				headModel);
-		this.renderArmorPiece(pose, bufferSource, renderState.chestEquipment, EquipmentSlot.CHEST, packedLight,
-				chestModel);
-		this.renderArmorPiece(pose, bufferSource, renderState.legsEquipment, EquipmentSlot.LEGS, packedLight,
-				legsModel);
-		this.renderArmorPiece(pose, bufferSource, renderState.feetEquipment, EquipmentSlot.FEET, packedLight,
-				feetModel);
-	}
+    private void renderArmorPiece(PoseStack poseStack, SubmitNodeCollector nodeCollector, S renderState,
+                                  ItemStack armorStack, EquipmentSlot slot, int packedLight) {
+        if (!shouldRender(armorStack, slot)) {
+            return;
+        }
 
-	private void renderArmorPiece(PoseStack poseStack, MultiBufferSource bufferSource, ItemStack armorItem,
-			EquipmentSlot slot, int packedLight, C model) {
-		Equippable equippable = (Equippable) armorItem.get(DataComponents.EQUIPPABLE);
-		if (equippable != null && shouldRender(armorItem, slot)) {
-			((HumanoidModel) this.getParentModel()).copyPropertiesTo(model);
-			this.setPartVisibility(model, slot);
-			ExtendedLayer layer = this.getLayer(slot);
-			this.equipmentRenderer.renderLayer(layer,
-					((CustomArmorItem) armorItem.getItem()).getMainLayerLocation().model(), model, armorItem, poseStack,
-					bufferSource,
-					packedLight);
+        CustomArmorItem customArmor = (CustomArmorItem) armorStack.getItem();
+        ArmorClientRegistry.ArmorVisual armorVisual = ArmorClientRegistry.getArmor(customArmor);
+        if (armorVisual == null) {
+            return;
+        }
 
-			AttachedCore attachedCore = armorItem.get(star.fourthjose.supernova.data.DataComponents.ATTACHED_CORE.get());
-			if (armorItem.getItem() instanceof PowerableArmorItem powerableArmorItem && attachedCore != null) {
-				C coreModel = getCoreModel(armorItem);
-				((HumanoidModel) this.getParentModel()).copyPropertiesTo(coreModel);
-				this.setPartVisibility(coreModel, slot);
-				ResourceLocation loc = PowerableArmorItem.obtainCoreTexture(armorItem, powerableArmorItem.getMaterial(),
-						attachedCore.getMaterial(), layer);
-				if (loc != null) {
-					this.equipmentRenderer.renderLayer(layer, loc, coreModel, armorItem, poseStack,
-							bufferSource, packedLight);
-				}
-			}
+        C baseModel = getOrBakeModel(armorVisual.layerLocation(), armorVisual.modelFactory());
+        baseModel.setupAnim(renderState);
+        setPartVisibility(baseModel, slot);
+        equipmentRenderer.renderLayer(
+                armorVisual.texture(), baseModel, renderState, armorStack.hasFoil(),
+                poseStack, nodeCollector, packedLight);
 
-			if (((CustomArmorItem) armorItem.getItem()).hasExtraLayers()) {
-				Map<ModelLayerLocation, C> extraModels = getExtraLayerModels(armorItem);
-				for (Map.Entry<ModelLayerLocation, C> entry : extraModels.entrySet()) {
-					((HumanoidModel) this.getParentModel()).copyPropertiesTo(entry.getValue());
-					this.setPartVisibility(entry.getValue(), slot);
-					this.equipmentRenderer.renderLayer(
-							layer, entry.getKey().model(), entry.getValue(), armorItem, poseStack, bufferSource,
-							packedLight);
-				}
-			}
-		}
-	}
+        if (customArmor instanceof SpecialArmorItem) {
+            EquipmentSlotGroup slotGroup = EquipmentSlotGroup.bySlot(slot);
+            for (ItemStack attachableStack : SpecialArmorItem.layerItems(armorStack)) {
+                if (!(attachableStack.getItem() instanceof AttachableItem attachable)) {
+                    continue;
+                }
+                if (!attachable.getSlots().contains(slotGroup)) {
+                    continue;
+                }
 
-	protected void setPartVisibility(C model, EquipmentSlot slot) {
-		model.setAllVisible(false);
-		switch (slot) {
-			case HEAD -> {
-				model.head.visible = true;
-				model.hat.visible = true;
-			}
-			case CHEST -> {
-				model.body.visible = true;
-				model.rightArm.visible = true;
-				model.leftArm.visible = true;
-			}
-			case LEGS -> {
-				model.body.visible = true;
-				model.rightLeg.visible = true;
-				model.leftLeg.visible = true;
-			}
-			case FEET -> {
-				model.rightLeg.visible = true;
-				model.leftLeg.visible = true;
-			}
-			default -> {
-			}
-		}
-	}
+                ArmorClientRegistry.AttachableVisual visual = ArmorClientRegistry.getAttachable(customArmor, attachable);
+                if (visual == null) {
+                    continue;
+                }
 
-	private C getArmorModel(ItemStack stack) {
-		if (stack.getItem() instanceof CustomArmorItem customArmorItem) {
-			return (C) Supernova.getCollector().modelCache(customArmorItem.getMainLayerLocation(), key -> ModelFactory
-					.createModel(customArmorItem.getModelClass(), context.bakeLayer((ModelLayerLocation) key)));
-		}
-		return null;
-	}
+                C attachableModel = getOrBakeModel(visual.layerLocation(), visual.modelFactory());
+                attachableModel.setupAnim(renderState);
+                setPartVisibility(attachableModel, slot);
 
-	private C getCoreModel(ItemStack stack) {
-		if (stack.getItem() instanceof PowerableArmorItem powerArmorItem) {
-			return (C) Supernova.getCollector().modelCache(
-					powerArmorItem.getLayerLocations().get(powerArmorItem.coreLayer() - 1),
-					key -> ModelFactory.createModel(powerArmorItem.getModelClass(),
-							context.bakeLayer((ModelLayerLocation) key)));
-		}
-		return null;
-	}
+                Identifier texture = visual.textureResolver().resolve(attachableStack, armorStack, slot);
+                if (texture == null) {
+                    continue;
+                }
+                boolean hasFoil = armorStack.hasFoil() || attachableStack.hasFoil();
 
-	private Map<ModelLayerLocation, C> getExtraLayerModels(ItemStack stack) {
-		if (stack.getItem() instanceof CustomArmorItem customArmorItem) {
-			return (Map<ModelLayerLocation, C>) customArmorItem.getLayerLocations().stream()
-					.filter(layerLocation -> !(stack.getItem() instanceof PowerableArmorItem powerArmorItem
-							&& layerLocation.layer().equals("layer_" + powerArmorItem.coreLayer())))
-					.collect(Collectors.toMap(
-							layerLocation -> layerLocation,
-							layerLocation -> (C) Supernova.getCollector().modelCache(
-									layerLocation,
-									key -> ModelFactory.createModel(customArmorItem.getModelClass(),
-											context.bakeLayer((ModelLayerLocation) key)))));
-		}
-		return Map.of();
-	}
+                equipmentRenderer.renderLayer(
+                        texture, attachableModel, renderState, hasFoil,
+                        poseStack, nodeCollector, packedLight);
+            }
+        }
+    }
 
-	private ExtendedLayer getLayer(EquipmentSlot slot) {
-		return switch (slot) {
-			case HEAD -> ExtendedLayer.HELMET;
-			case CHEST -> ExtendedLayer.CHESTPLATE;
-			case LEGS -> ExtendedLayer.LEGGINGS;
-			case FEET -> ExtendedLayer.BOOTS;
-			default -> null;
-		};
-	}
+    @SuppressWarnings("unchecked")
+    private C getOrBakeModel(ModelLayerLocation location, Function<ModelPart, ? extends HumanoidModel<?>> factory) {
+        return (C) Supernova.getCollector().modelCache(
+                location,
+                key -> factory.apply(context.bakeLayer((ModelLayerLocation) key)));
+    }
+
+    protected void setPartVisibility(C model, EquipmentSlot slot) {
+        model.head.visible = false;
+        model.hat.visible = false;
+        model.body.visible = false;
+        model.rightArm.visible = false;
+        model.leftArm.visible = false;
+        model.rightLeg.visible = false;
+        model.leftLeg.visible = false;
+
+        switch (slot) {
+            case HEAD -> {
+                model.head.visible = true;
+                model.hat.visible = true;
+            }
+            case CHEST -> {
+                model.body.visible = true;
+                model.rightArm.visible = true;
+                model.leftArm.visible = true;
+            }
+            case LEGS -> {
+                model.body.visible = true;
+                model.rightLeg.visible = true;
+                model.leftLeg.visible = true;
+            }
+            case FEET -> {
+                model.rightLeg.visible = true;
+                model.leftLeg.visible = true;
+            }
+            default -> {
+            }
+        }
+    }
 }

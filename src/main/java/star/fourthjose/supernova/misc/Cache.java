@@ -1,31 +1,40 @@
 package star.fourthjose.supernova.misc;
 
-import java.util.Map;
-import java.util.concurrent.ConcurrentHashMap;
+import java.util.concurrent.ExecutionException;
 import java.util.function.Function;
+
+import org.jspecify.annotations.Nullable;
+
+import com.google.common.cache.CacheBuilder;
 
 import star.fourthjose.supernova.Config;
 
 public class Cache<K, V> {
-    private final Map<K, V> cache = new ConcurrentHashMap<>(Config.MAX_CACHE_SIZE);
+    private final com.google.common.cache.Cache<K, V> cache = CacheBuilder.newBuilder()
+            .maximumSize(Config.MAX_CACHE_SIZE)
+            .build();
 
     public V getOrCreate(K key, Function<K, V> mappingFunction) {
-        return cache.computeIfAbsent(key, mappingFunction);
+        try {
+            return cache.get(key, () -> mappingFunction.apply(key));
+        } catch (ExecutionException e) {
+            throw new RuntimeException(e.getCause());
+        }
     }
 
-	public int size() {
-		return cache.size();
-	}
+    public long size() {
+        return cache.size();
+    }
 
-	public V get(K key) {
-		return cache.get(key);
-	}
+    public @Nullable V get(K key) {
+        return cache.getIfPresent(key);
+    }
 
     public void clear() {
-        cache.clear();
+        cache.invalidateAll();
     }
 
-    public V remove(K key) {
-        return cache.remove(key);
+    public void remove(K key) {
+        cache.invalidate(key);
     }
 }

@@ -7,34 +7,33 @@ import net.minecraft.network.chat.MutableComponent;
 import net.minecraft.world.item.Item;
 
 public enum CoreMaterial {
-	TITANIUM("titanium", 1000, Items.TITANIUM.get()),
-	EMERALD("emerald", 10000, net.minecraft.world.item.Items.EMERALD),
-	LOVE("love", 10000, net.minecraft.world.item.Items.AIR),
-	UNKNOWN("unknown", -1, net.minecraft.world.item.Items.AIR);
+    TITANIUM("titanium", 1000, Items.TITANIUM),
+    EMERALD("emerald", 10000, net.minecraft.world.item.Items.EMERALD),
+    UNKNOWN("unknown", -1, net.minecraft.world.item.Items.AIR);
 
-	private final String name;
-	private final int maxPurity;
-	private final Item mineral;
+    private final String name;
+    private final int maxPurity;
+    private final Item mineral;
 
-	CoreMaterial(String name, int maxPurity, Item mineral) {
-		this.name = name;
-		this.maxPurity = maxPurity;
-		this.mineral = mineral;
-	}
+    CoreMaterial(String name, int maxPurity, Item mineral) {
+        this.name = name;
+        this.maxPurity = maxPurity;
+        this.mineral = mineral;
+    }
 
-	public String getName() {
-		return this.name;
-	}
+    public String getName() {
+        return this.name;
+    }
 
-	public MutableComponent getKey() {
-		return Component.translatable("core." + Supernova.ID + ".material." + this.getName());
-	}
+    public MutableComponent getKey() {
+        return Component.translatable("core." + Supernova.ID + ".material." + this.getName());
+    }
 
-	public int getMaxPurity() {
-		return this.maxPurity;
-	}
+    public int getMaxPurity() {
+        return this.maxPurity;
+    }
 
-	public Item getMineral() {
-		return this.mineral;
-	}
+    public Item getMineral() {
+        return this.mineral;
+    }
 }

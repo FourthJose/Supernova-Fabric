@@ -1,0 +1,6 @@
+{
+  "parent": "supernova:item/marker_template",
+  "textures": {
+    "display": "supernova:item/marker_display"
+  }
+}

@@ -1,39 +1,25 @@
 package star.fourthjose.supernova.data.generators;
 
-import java.util.Collections;
-import java.util.List;
-import java.util.concurrent.CompletableFuture;
-
+import net.fabricmc.fabric.api.datagen.v1.DataGeneratorEntrypoint;
+import net.fabricmc.fabric.api.datagen.v1.FabricDataGenerator;
 import star.fourthjose.supernova.Supernova;
-import net.minecraft.core.HolderLookup;
-import net.minecraft.data.DataGenerator;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.loot.LootTableProvider;
-import net.minecraft.world.level.storage.loot.parameters.LootContextParamSets;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.data.event.GatherDataEvent;
 
-@EventBusSubscriber(modid = Supernova.ID, bus = EventBusSubscriber.Bus.MOD)
-public class MainDatagen {
-	@SubscribeEvent
-	public static void gatherClient(GatherDataEvent.Client dataEvent) {
-		CompletableFuture<HolderLookup.Provider> provider = dataEvent.getLookupProvider();
-		DataGenerator generator = dataEvent.getGenerator();
-		PackOutput output = generator.getPackOutput();
+public class MainDatagen implements DataGeneratorEntrypoint {
+    @Override
+    public void onInitializeDataGenerator(FabricDataGenerator fabricDataGenerator) {
+        FabricDataGenerator.Pack pack = fabricDataGenerator.createPack();
 
-		dataEvent.addProvider(new LootTableProvider(output, Collections.emptySet(),
-				List.of(new LootTableProvider.SubProviderEntry(BlockLootTablesProvider::new,
-						LootContextParamSets.BLOCK)),
-				provider));
+        pack.addProvider(BlockLootTablesProvider::new);
+        pack.addProvider(RecipesProvider::new);
+        pack.addProvider(ModelsProvider::new);
 
-		dataEvent.addProvider(new RecipesProvider.Runner(output, provider));
+        TagProviders.BlockTag blockTagProvider = pack.addProvider(TagProviders.BlockTag::new);
+        pack.addProvider((output, registriesFuture) -> new TagProviders.ItemTag(output, registriesFuture,
+                blockTagProvider));
+    }
 
-		dataEvent.addProvider(new ModelsProvider(output));
-
-		TagProviders.BlockTag blockTagProvider = new TagProviders.BlockTag(output, provider);
-		dataEvent.addProvider(blockTagProvider);
-		dataEvent
-				.addProvider(new TagProviders.ItemTag(output, provider, blockTagProvider.contentsGetter()));
-	}
+    @Override
+    public String getEffectiveModId() {
+        return Supernova.ID;
+    }
 }

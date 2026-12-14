@@ -1,37 +1,74 @@
 package star.fourthjose.supernova.renderers.armor;
 
+import org.jspecify.annotations.Nullable;
 import com.mojang.blaze3d.vertex.PoseStack;
-import com.mojang.blaze3d.vertex.VertexConsumer;
-import javax.annotation.Nullable;
-
-import star.fourthjose.supernova.elements.extended.ExtendedLayer;
 import net.minecraft.client.model.Model;
-import net.minecraft.client.renderer.MultiBufferSource;
-import net.minecraft.client.renderer.RenderType;
-import net.minecraft.client.renderer.entity.ItemRenderer;
+import net.minecraft.client.renderer.SubmitNodeCollector;
+import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.texture.OverlayTexture;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+import star.fourthjose.supernova.elements.extended.ExtendedLayer;
 
-@OnlyIn(Dist.CLIENT)
 public class CustomArmorRenderer {
-	public CustomArmorRenderer() {
-	}
+    public CustomArmorRenderer() {
+    }
 
-	public void renderLayer(ExtendedLayer layerType, ResourceLocation textureLocation,
-			Model armorModel, ItemStack item, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight) {
-		this.renderLayer(layerType, textureLocation, armorModel, item, poseStack, bufferSource, packedLight,
-				(ResourceLocation) null);
-	}
+    @Deprecated
+    public <S extends HumanoidRenderState> void legacyRender(ExtendedLayer layerType, Identifier textureLocation,
+                                                             Model<? super S> armorModel, S renderState, ItemStack item, PoseStack poseStack,
+                                                             SubmitNodeCollector nodeCollector, int packedLight) {
+        this.legacyRender(layerType, textureLocation, armorModel, renderState, item, poseStack, nodeCollector,
+                packedLight, null);
+    }
 
-	public void renderLayer(ExtendedLayer layerType, ResourceLocation textureLocation,
-			Model armorModel, ItemStack item, PoseStack poseStack, MultiBufferSource bufferSource, int packedLight,
-			@Nullable ResourceLocation playerTexture) {
-		boolean flag = item.hasFoil();
-		VertexConsumer vertexconsumer = ItemRenderer.getArmorFoilBuffer(bufferSource,
-				RenderType.armorCutoutNoCull(textureLocation), flag);
-		armorModel.renderToBuffer(poseStack, vertexconsumer, packedLight, OverlayTexture.NO_OVERLAY, -1);
-	}
+    @Deprecated
+    public <S extends HumanoidRenderState> void legacyRender(ExtendedLayer layerType, Identifier textureLocation,
+                                                             Model<? super S> armorModel, S renderState, ItemStack item, PoseStack poseStack,
+                                                             SubmitNodeCollector nodeCollector, int packedLight, @Nullable Identifier playerTexture) {
+        nodeCollector.submitModel(
+                armorModel,
+                renderState,
+                poseStack,
+                RenderTypes.armorCutoutNoCull(textureLocation),
+                packedLight,
+                OverlayTexture.NO_OVERLAY,
+                renderState.outlineColor);
+
+        if (item.hasFoil()) {
+            nodeCollector.order(1).submitModel(
+                    armorModel,
+                    renderState,
+                    poseStack,
+                    RenderTypes.armorCutoutNoCullGlint(textureLocation),
+                    packedLight,
+                    OverlayTexture.NO_OVERLAY,
+                    0);
+        }
+    }
+
+    public <S extends HumanoidRenderState> void renderLayer(Identifier textureLocation, Model<? super S> model, S renderState,
+                                                             boolean hasFoil, PoseStack poseStack, SubmitNodeCollector nodeCollector,
+                                                             int packedLight) {
+        nodeCollector.submitModel(
+                model,
+                renderState,
+                poseStack,
+                RenderTypes.armorCutoutNoCull(textureLocation),
+                packedLight,
+                OverlayTexture.NO_OVERLAY,
+                renderState.outlineColor);
+
+        if (hasFoil) {
+            nodeCollector.order(1).submitModel(
+                    model,
+                    renderState,
+                    poseStack,
+                    RenderTypes.armorCutoutNoCullGlint(textureLocation),
+                    packedLight,
+                    OverlayTexture.NO_OVERLAY,
+                    0);
+        }
+    }
 }

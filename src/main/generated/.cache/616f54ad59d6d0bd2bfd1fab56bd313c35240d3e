@@ -1,0 +1,13 @@
+// 26.4	-999999999-01-01T00:00:00	Supernova/Tags for minecraft:item
+9d91287fff77c637c6d532144232d661a00c73a5 data/minecraft/tags/item/chest_armor.json
+fa75c0511f6e96ee16f7908c3aa7ef63fc8307a5 data/minecraft/tags/item/enchantable/sharp_weapon.json
+1f6f5a8d83a2c181e38bd0aef6a5e3ea7054df43 data/minecraft/tags/item/foot_armor.json
+40afd6de3b06bc67532d1e8ea248fa9571d4aad2 data/minecraft/tags/item/head_armor.json
+304f751ad6adf8d0a3d3a86b567ba8d8c931e8b2 data/minecraft/tags/item/leg_armor.json
+6b45abff8465fa8d96c9f804f6549f26e20e6951 data/minecraft/tags/item/swords.json
+dcb42fb8ab0c4a4619d550b279e59dc1cd3fab94 data/minecraft/tags/item/trimmable_armor.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/supernova/tags/item/repairs_fabric_armor.json
+35133e95f1c8fdd7a1c21afcc231fc0bffefb9a8 data/supernova/tags/item/repairs_fine_leather_armor.json
+01ba29c37551487a7ece8d796555680cca84380f data/supernova/tags/item/repairs_titanic_armor.json
+effafd2e100a9457e4d2d6de22cabdf1c05a97c9 data/supernova/tags/item/repairs_titanium_armor.json
+effafd2e100a9457e4d2d6de22cabdf1c05a97c9 data/supernova/tags/item/titanium_tool_materials.json

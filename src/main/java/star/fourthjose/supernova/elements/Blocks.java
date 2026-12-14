@@ -2,48 +2,55 @@ package star.fourthjose.supernova.elements;
 
 import java.util.function.Function;
 
-import star.fourthjose.supernova.Supernova;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.world.item.BlockItem;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SoundType;
+import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredBlock;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import star.fourthjose.supernova.Supernova;
 
 public class Blocks {
-	public static final DeferredRegister.Blocks BLOCKS = DeferredRegister.createBlocks(Supernova.ID);
 
-	private static <T extends Block> DeferredBlock<T> blockWithItem(String name, BlockBehaviour.Properties properties,
-			Function<BlockBehaviour.Properties, T> constructor) {
-		DeferredBlock<T> returnBlock = BLOCKS.register(name, () -> constructor.apply(properties
-				.setId(ResourceKey.create(Registries.BLOCK, ResourceLocation.parse(Supernova.ID + ":" + name)))));
-		Items.ITEMS.registerSimpleBlockItem(name, returnBlock);
-		return returnBlock;
-	}
+    private static <T extends Block> T registerBlockWithItem(String name, BlockBehaviour.Properties properties,
+                                                             Function<BlockBehaviour.Properties, T> constructor) {
+        Identifier id = Identifier.fromNamespaceAndPath(Supernova.ID, name);
+        ResourceKey<Block> blockKey = ResourceKey.create(Registries.BLOCK, id);
+        ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, id);
 
-	public static final DeferredBlock<Block> TITANIUM_ORE = blockWithItem("titanium_ore",
-			BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DIAMOND_ORE)
-					.strength(5.0F, 5.0F),
-			Block::new);
+        T block = constructor.apply(properties.setId(blockKey));
+        Registry.register(BuiltInRegistries.BLOCK, blockKey, block);
 
-	public static final DeferredBlock<Block> DEEPSLATE_TITANIUM_ORE = blockWithItem("deepslate_titanium_ore",
-			BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DEEPSLATE_DIAMOND_ORE)
-					.strength(7.5F, 5.0F),
-			Block::new);
+        BlockItem blockItem = new BlockItem(block,
+                new Item.Properties().useBlockDescriptionPrefix().setId(itemKey));
+        Registry.register(BuiltInRegistries.ITEM, itemKey, blockItem);
 
-	public static final DeferredBlock<Block> TITANIUM_BLOCK = blockWithItem("titanium_block",
-			BlockBehaviour.Properties.of()
-					.strength(20.0F, 200.0F)
-					.mapColor(MapColor.COLOR_LIGHT_GRAY)
-					.sound(SoundType.METAL)
-					.requiresCorrectToolForDrops(),
-			Block::new);
+        return block;
+    }
 
-	public static void Register(IEventBus eventBus) {
-		BLOCKS.register(eventBus);
-	}
+    public static final Block TITANIUM_ORE = registerBlockWithItem("titanium_ore",
+            BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DIAMOND_ORE)
+                    .strength(3.0F, 3.0F),
+            Block::new);
+
+    public static final Block DEEPSLATE_TITANIUM_ORE = registerBlockWithItem("deepslate_titanium_ore",
+            BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.DEEPSLATE_DIAMOND_ORE)
+                    .strength(4.5F, 3.0F),
+            Block::new);
+
+    public static final Block TITANIUM_BLOCK = registerBlockWithItem("titanium_block",
+            BlockBehaviour.Properties.of()
+                    .strength(4.5F, 5.5F)
+                    .mapColor(MapColor.COLOR_LIGHT_GRAY)
+                    .sound(BlockSoundSets.METAL)
+                    .requiresCorrectToolForDrops(),
+            Block::new);
+
+    public static void register() {
+    }
 }

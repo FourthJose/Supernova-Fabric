@@ -1,0 +1,4 @@
+// 26.4	-999999999-01-01T00:00:00	Supernova/Block Loot Tables
+f7fe097fb4d4edb8c7dff3c2f47aeeafb8900b7e data/supernova/loot_table/blocks/deepslate_titanium_ore.json
+7c15c1a4778f9daa034ce1f85ca6cee1162ebe97 data/supernova/loot_table/blocks/titanium_block.json
+cbedb3154e7f03ae2703ca8be53b47c0c6ab9283 data/supernova/loot_table/blocks/titanium_ore.json

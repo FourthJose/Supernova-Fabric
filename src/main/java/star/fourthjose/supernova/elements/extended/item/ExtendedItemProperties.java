@@ -1,20 +1,21 @@
 package star.fourthjose.supernova.elements.extended.item;
 
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.core.Registry;
+import net.minecraft.resources.Identifier;
 import star.fourthjose.supernova.Supernova;
 import star.fourthjose.supernova.elements.extended.item.properties.CorePurity;
-import net.minecraft.client.renderer.item.properties.numeric.RangeSelectItemModelProperties;
-import net.minecraft.resources.ResourceLocation;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.neoforge.client.event.RegisterRangeSelectItemModelPropertyEvent;
+import star.fourthjose.supernova.elements.extended.item.properties.HasAttachedLayer;
 
-@EventBusSubscriber(modid = Supernova.ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-public class ExtendedItemProperties extends RangeSelectItemModelProperties {
-	@SubscribeEvent
-	public static void Implement(RegisterRangeSelectItemModelPropertyEvent event) {
-		event.register(
-				ResourceLocation.fromNamespaceAndPath(Supernova.ID, "purity"),
-				CorePurity.MAP_CODEC);
-	}
+public class ExtendedItemProperties {
+    public static void register() {
+        Registry.register(
+                BuiltInClientRegistries.RANGE_SELECT_ITEM_MODEL_PROPERTY_TYPE,
+                Identifier.fromNamespaceAndPath(Supernova.ID, "purity"),
+                CorePurity.MAP_CODEC);
+        Registry.register(
+                BuiltInClientRegistries.CONDITIONAL_ITEM_MODEL_PROPERTY_TYPE,
+                Identifier.fromNamespaceAndPath(Supernova.ID, "has_attached_layer"),
+                HasAttachedLayer.MAP_CODEC);
+    }
 }

@@ -2,86 +2,105 @@ package star.fourthjose.supernova.data.generators;
 
 import java.util.concurrent.CompletableFuture;
 
-import star.fourthjose.supernova.Supernova;
-import star.fourthjose.supernova.elements.Blocks;
-import star.fourthjose.supernova.elements.Items;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricTagsProvider;
 import net.minecraft.core.HolderLookup;
-import net.minecraft.core.HolderLookup.Provider;
-import net.minecraft.data.PackOutput;
-import net.minecraft.data.tags.ItemTagsProvider;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.ResourceKey;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.ItemTags;
+import net.minecraft.world.item.Item;
 import net.minecraft.world.level.block.Block;
-import net.neoforged.neoforge.common.Tags;
-import net.neoforged.neoforge.common.data.BlockTagsProvider;
+import star.fourthjose.supernova.data.Tags;
+import star.fourthjose.supernova.elements.Blocks;
+import star.fourthjose.supernova.elements.Items;
 
 public class TagProviders {
-	public static class BlockTag extends BlockTagsProvider {
-		public BlockTag(PackOutput output, CompletableFuture<HolderLookup.Provider> provider) {
-			super(output, provider, Supernova.ID);
-		}
+    public static class BlockTag extends FabricTagsProvider.BlockTagsProvider {
+        public BlockTag(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture) {
+            super(output, registriesFuture);
+        }
 
-		@Override
-		protected void addTags(Provider provider) {
-			tag(BlockTags.MINEABLE_WITH_PICKAXE)
-					.add(Blocks.TITANIUM_BLOCK.get())
-					.add(Blocks.TITANIUM_ORE.get())
-					.add(Blocks.DEEPSLATE_TITANIUM_ORE.get());
+        private static ResourceKey<Block> key(Block block) {
+            return BuiltInRegistries.BLOCK.getResourceKey(block).orElseThrow();
+        }
 
-			tag(Tags.Blocks.NEEDS_NETHERITE_TOOL)
-					.add(Blocks.TITANIUM_ORE.get())
-					.add(Blocks.DEEPSLATE_TITANIUM_ORE.get());
-		}
-	}
+        @Override
+        protected void addTags(HolderLookup.Provider wrapperLookup) {
+            tag(BlockTags.MINEABLE_WITH_PICKAXE)
+                    .add(key(Blocks.TITANIUM_BLOCK))
+                    .add(key(Blocks.TITANIUM_ORE))
+                    .add(key(Blocks.DEEPSLATE_TITANIUM_ORE));
 
-	public static class ItemTag extends ItemTagsProvider {
-		public ItemTag(PackOutput output, CompletableFuture<HolderLookup.Provider> provider,
-				CompletableFuture<TagLookup<Block>> blockTags) {
-			super(output, provider, blockTags, Supernova.ID);
-		}
+            tag(BlockTags.INCORRECT_FOR_GOLD_TOOL)
+                    .add(key(Blocks.TITANIUM_ORE))
+                    .add(key(Blocks.DEEPSLATE_TITANIUM_ORE));
+        }
+    }
 
-		@Override
-		protected void addTags(Provider provider) {
-			tag(star.fourthjose.supernova.data.Tags.Items.TITANIUM_TOOL_MATERIALS)
-					.add(Items.TITANIUM.get());
+    public static class ItemTag extends FabricTagsProvider.ItemTagsProvider {
+        public ItemTag(FabricPackOutput output, CompletableFuture<HolderLookup.Provider> registriesFuture,
+                       FabricTagsProvider.BlockTagsProvider blockTagProvider) {
+            super(output, registriesFuture, blockTagProvider);
+        }
 
-			tag(ItemTags.TRIMMABLE_ARMOR)
-					.remove(Items.TITANIC_HELMET.get())
-					.remove(Items.TITANIC_CHESTPLATE.get())
-					.remove(Items.TITANIC_LEGGINGS.get())
-					.remove(Items.TITANIC_BOOTS.get());
+        private static ResourceKey<Item> key(Item item) {
+            return BuiltInRegistries.ITEM.getResourceKey(item).orElseThrow();
+        }
 
-			tag(ItemTags.HEAD_ARMOR)
-					.add(Items.TITANIUM_HELMET.get())
-					.add(Items.TITANIC_HELMET.get());
+        @Override
+        protected void addTags(HolderLookup.Provider wrapperLookup) {
+            tag(Tags.Items.TITANIUM_TOOL_MATERIALS)
+                    .add(key(Items.TITANIUM));
 
-			tag(ItemTags.CHEST_ARMOR)
-					.add(Items.TITANIUM_CHESTPLATE.get())
-					.add(Items.TITANIC_CHESTPLATE.get());
+            tag(ItemTags.TRIMMABLE_ARMOR)
+                    .remove(key(Items.TITANIC_HELMET))
+                    .remove(key(Items.TITANIC_CHESTPLATE))
+                    .remove(key(Items.TITANIC_LEGGINGS))
+                    .remove(key(Items.TITANIC_BOOTS))
+                    .remove(key(Items.LOVE_BOWTIE))
+                    .remove(key(Items.LOVE_SHIRT))
+                    .remove(key(Items.LOVE_SKIRT))
+                    .remove(key(Items.LOVE_SHOES));
 
-			tag(ItemTags.LEG_ARMOR)
-					.add(Items.TITANIUM_LEGGINGS.get())
-					.add(Items.TITANIC_LEGGINGS.get());
+            tag(ItemTags.HEAD_ARMOR)
+                    .add(key(Items.TITANIUM_HELMET))
+                    .add(key(Items.TITANIC_HELMET))
+                    .add(key(Items.LOVE_BOWTIE));
 
-			tag(ItemTags.FOOT_ARMOR)
-					.add(Items.TITANIUM_BOOTS.get())
-					.add(Items.TITANIC_BOOTS.get());
+            tag(ItemTags.CHEST_ARMOR)
+                    .add(key(Items.TITANIUM_CHESTPLATE))
+                    .add(key(Items.TITANIC_CHESTPLATE))
+                    .add(key(Items.LOVE_SHIRT));
 
-			tag(ItemTags.SWORDS)
-					.add(Items.REAPERS_LONGSWORD.get())
-					.add(Items.TITANIUM_SWORD.get())
-					.add(Items.TITANIUM_KATANA.get())
-					.add(Items.WARDEN_STAFF.get());
+            tag(ItemTags.LEG_ARMOR)
+                    .add(key(Items.TITANIUM_LEGGINGS))
+                    .add(key(Items.TITANIC_LEGGINGS))
+                    .add(key(Items.LOVE_SKIRT));
 
-			tag(ItemTags.SHARP_WEAPON_ENCHANTABLE)
-					.remove(Items.WARDEN_STAFF.get());
+            tag(ItemTags.FOOT_ARMOR)
+                    .add(key(Items.TITANIUM_BOOTS))
+                    .add(key(Items.TITANIC_BOOTS))
+                    .add(key(Items.LOVE_SHOES));
 
-			tag(star.fourthjose.supernova.data.Tags.Items.REPAIRS_TITANIUM_ARMOR)
-					.add(Items.TITANIUM.get());
+            tag(ItemTags.SWORDS)
+                    .add(key(Items.REAPERS_LONGSWORD))
+                    .add(key(Items.TITANIUM_SWORD))
+                    .add(key(Items.TITANIUM_KATANA))
+                    .add(key(Items.WARDEN_STAFF));
 
-			tag(star.fourthjose.supernova.data.Tags.Items.REPAIRS_TITANIC_ARMOR)
-					.add(Items.TITANIUM_PLATE.get());
-		}
+            tag(ItemTags.SHARP_WEAPON_ENCHANTABLE)
+                    .remove(key(Items.WARDEN_STAFF));
 
-	}
+            tag(Tags.Items.REPAIRS_TITANIUM_ARMOR)
+                    .add(key(Items.TITANIUM));
+
+            tag(Tags.Items.REPAIRS_TITANIC_ARMOR)
+                    .add(key(Items.TITANIUM_PLATE));
+
+            tag(Tags.Items.REPAIRS_FABRIC_ARMOR);
+
+            tag(Tags.Items.REPAIRS_FINE_LEATHER_ARMOR);
+        }
+    }
 }

@@ -1,0 +1,37 @@
+{
+  "schemaVersion": 1,
+  "id": "supernova",
+  "version": "${version}",
+  "name": "Supernova",
+  "description": "I cried migrating this mod from Neoforge 1.21 to Fabric 26.4",
+  "authors": [
+    "FourthJose"
+  ],
+  "contact": {
+    "homepage": "",
+    "sources": ""
+  },
+  "license": "MIT",
+  "icon": "assets/supernova/icon.png",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "star.fourthjose.supernova.Supernova"
+    ],
+    "client": [
+      "star.fourthjose.supernova.SupernovaClient"
+    ],
+    "fabric-datagen": [
+      "star.fourthjose.supernova.data.generators.MainDatagen"
+    ]
+  },
+  "mixins": [
+    "supernova.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=0.20.1",
+    "minecraft": "~26.4",
+    "java": ">=25",
+    "fabric-api": "*"
+  }
+}

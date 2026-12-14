@@ -1,23 +1,11 @@
 package star.fourthjose.supernova;
 
 import org.slf4j.Logger;
-
 import com.mojang.logging.LogUtils;
-
-import net.minecraft.client.Minecraft;
+import net.fabricmc.api.ModInitializer;
+import net.fabricmc.fabric.api.creativetab.v1.CreativeModeTabEvents;
+import net.fabricmc.fabric.api.event.lifecycle.v1.ServerLifecycleEvents;
 import net.minecraft.world.item.CreativeModeTabs;
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.bus.api.SubscribeEvent;
-import net.neoforged.fml.ModContainer;
-import net.neoforged.fml.common.EventBusSubscriber;
-import net.neoforged.fml.common.Mod;
-import net.neoforged.fml.config.ModConfig;
-import net.neoforged.fml.event.lifecycle.FMLClientSetupEvent;
-import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
-import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
-import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import star.fourthjose.supernova.data.DataComponents;
 import star.fourthjose.supernova.elements.Blocks;
 import star.fourthjose.supernova.elements.Items;
@@ -25,62 +13,30 @@ import star.fourthjose.supernova.gui.CreativeTabs;
 import star.fourthjose.supernova.misc.Collector;
 import star.fourthjose.supernova.sounds.SoundEvents;
 
-@Mod(Supernova.ID)
-public class Supernova {
-	public static final String ID = "supernova";
-	public static final Logger LOGGER = LogUtils.getLogger();
-	@SuppressWarnings("rawtypes")
-	private static final Collector COLLECTOR = new Collector<>();
+public class Supernova implements ModInitializer {
+    public static final String ID = "supernova";
+    public static final Logger LOGGER = LogUtils.getLogger();
+    @SuppressWarnings("rawtypes")
+    private static final Collector COLLECTOR = new Collector<>();
 
-	public Supernova(IEventBus modEventBus, ModContainer modContainer) {
-		modEventBus.addListener(this::commonSetup);
+    @Override
+    public void onInitialize() {
+        DataComponents.register();
+        SoundEvents.register();
+        Blocks.register();
+        Items.register();
+        CreativeTabs.register();
 
-		SoundEvents.Register(modEventBus);
+        CreativeModeTabEvents.modifyOutputEvent(CreativeModeTabs.OP_BLOCKS)
+                .register(entries -> entries.accept(Items.MODEL_CACHE_LOGGER));
 
-		Items.Register(modEventBus);
+        ServerLifecycleEvents.SERVER_STARTING.register(server -> {
+            LOGGER.info("HELLO from server starting");
+        });
+    }
 
-		Blocks.Register(modEventBus);
-
-		DataComponents.Register(modEventBus);
-
-		CreativeTabs.Register(modEventBus);
-
-		NeoForge.EVENT_BUS.register(this);
-
-		modEventBus.addListener(this::addCreative);
-
-		modContainer.registerConfig(ModConfig.Type.COMMON, Config.SPEC);
-	}
-
-	private void commonSetup(final FMLCommonSetupEvent event) {
-		// Some common setup code
-	}
-
-	@SuppressWarnings("rawtypes")
-	public static Collector getCollector() {
-		return COLLECTOR;
-	}
-
-	// Add the example block item to the building blocks tab
-	private void addCreative(BuildCreativeModeTabContentsEvent event) {
-		if (event.getTabKey() == CreativeModeTabs.OP_BLOCKS) {
-			event.accept(Items.MODEL_CACHE_LOGGER);
-		}
-	}
-
-	@SubscribeEvent
-	public void onServerStarting(ServerStartingEvent event) {
-		LOGGER.info("HELLO from server starting");
-	}
-
-	// You can use EventBusSubscriber to automatically register all static methods
-	// in the class annotated with @SubscribeEvent
-	@EventBusSubscriber(modid = ID, bus = EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-	public static class ClientModEvents {
-		@SubscribeEvent
-		public static void onClientSetup(FMLClientSetupEvent event) {
-			LOGGER.info("HELLO FROM CLIENT SETUP");
-			LOGGER.info("MINECRAFT NAME >> {}", Minecraft.getInstance().getUser().getName());
-		}
-	}
+    @SuppressWarnings("rawtypes")
+    public static Collector getCollector() {
+        return COLLECTOR;
+    }
 }

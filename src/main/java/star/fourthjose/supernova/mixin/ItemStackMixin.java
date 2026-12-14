@@ -1,234 +1,273 @@
 package star.fourthjose.supernova.mixin;
 
-import java.util.ArrayList;
+import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Objects;
+import java.util.Map;
 import java.util.function.Consumer;
 
-import javax.annotation.Nullable;
-
+import net.minecraft.resources.Identifier;
+import net.minecraft.world.entity.EquipmentSlotGroup;
+import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.Mixin;
-import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
-import org.spongepowered.asm.mixin.gen.Accessor;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.Redirect;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
-import org.spongepowered.asm.mixin.injection.callback.LocalCapture;
-
-import com.google.common.collect.Lists;
-import com.ibm.icu.impl.locale.LikelySubtags.Data;
-import com.llamalad7.mixinextras.sugar.Local;
-import com.llamalad7.mixinextras.sugar.ref.LocalRef;
-
-import star.fourthjose.supernova.Supernova;
-import star.fourthjose.supernova.data.records.AttachedCore;
-import star.fourthjose.supernova.elements.extended.Rarities;
-import star.fourthjose.supernova.elements.extended.item.CoreItem;
-import star.fourthjose.supernova.elements.extended.item.ModelCacheLoggerItem;
-import star.fourthjose.supernova.elements.extended.item.equipment.PowerableArmorItem;
-import star.fourthjose.supernova.misc.PurityRoller;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.Holder;
 import net.minecraft.core.component.DataComponentHolder;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentPatch;
-import net.minecraft.core.component.DataComponentType;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.core.component.PatchedDataComponentMap;
-import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.CommonComponents;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.ComponentUtils;
 import net.minecraft.network.chat.MutableComponent;
-import net.minecraft.resources.ResourceLocation;
-import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
-import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier.Operation;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.item.AdventureModePredicate;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.MapItem;
 import net.minecraft.world.item.Rarity;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.item.component.ItemAttributeModifiers;
-import net.minecraft.world.level.saveddata.maps.MapId;
-import net.neoforged.neoforge.common.MutableDataComponentHolder;
-import net.neoforged.neoforge.common.extensions.IItemStackExtension;
-import net.neoforged.neoforge.common.util.AttributeTooltipContext;
-import net.neoforged.neoforge.common.util.AttributeUtil;
-import net.neoforged.neoforge.event.EventHooks;
+import star.fourthjose.supernova.Supernova;
+import star.fourthjose.supernova.data.records.AttachedCore;
+import star.fourthjose.supernova.elements.extended.ExtendedLayer;
+import star.fourthjose.supernova.elements.extended.Rarities;
+import star.fourthjose.supernova.elements.extended.item.AttachableItem;
+import star.fourthjose.supernova.elements.extended.item.CoreItem;
+import star.fourthjose.supernova.elements.extended.item.ModelCacheLoggerItem;
+import star.fourthjose.supernova.elements.extended.item.equipment.PowerableArmorItem;
+import star.fourthjose.supernova.elements.extended.item.equipment.SpecialArmorItem;
+import star.fourthjose.supernova.misc.AttributeBaker;
+import star.fourthjose.supernova.misc.PurityRoller;
+import star.fourthjose.supernova.misc.Tierer;
 
-@SuppressWarnings("unused")
 @Mixin(ItemStack.class)
-public final class ItemStackMixin implements DataComponentHolder, IItemStackExtension, MutableDataComponentHolder {
-	/**
-	 * @author FourthJose
-	 */
-	@Inject(method = "getTooltipLines", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;addToTooltip(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V", ordinal = 6))
-	private void insertCoreData(Item.TooltipContext context, @Nullable Player player, TooltipFlag tooltipFlag,
-			CallbackInfoReturnable<List<Component>> callback,
-			@Local LocalRef<Consumer<Component>> consumer) {
-		if (this.getItem() instanceof CoreItem core) {
-			Integer purity = this.get(star.fourthjose.supernova.data.DataComponents.CORE_PURITY.get());
-			if (purity != null) {
-				String stringData = String.valueOf(purity);
+public abstract class ItemStackMixin implements DataComponentHolder {
 
-				consumer.get().accept(Component.translatable("purity." + Supernova.ID).append(": ")
-						.withStyle(ChatFormatting.GRAY)
-						.append(Component.literal(stringData).withStyle(core.getRoller().Color(purity))));
+    @Inject(method = "getTooltipLines", at = @At("RETURN"))
+    private void appendSupernovaTooltips(Item.TooltipContext context, @Nullable Player player, TooltipFlag tooltipFlag, CallbackInfoReturnable<List<Component>> callback) {
+        List<Component> tooltip = callback.getReturnValue();
+        if (tooltip.isEmpty()) {
+            return;
+        }
 
-				coreAttributeTooltip((ItemStack) (Object) this, consumer.get(), core.getAttributes(purity), true);
-			}
-		}
-	}
+        if (this.getItem() instanceof AttachableItem attachable) {
+            if (attachable.isTierable()) {
+                Integer tier = this.get(star.fourthjose.supernova.data.DataComponents.TIER);
+                if (tier != null) {
+                    tooltip.add(Component.translatable("attachable." + Supernova.ID + ".tier")
+                            .append(": ")
+                            .withStyle(ChatFormatting.GRAY)
+                            .append(Component.literal(String.valueOf(tier))
+                                    .withStyle(Tierer.tierColor(tier, attachable.getMaxTier()))));
+                }
+            }
 
-	@Inject(method = "getTooltipLines", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;addToTooltip(Lnet/minecraft/core/component/DataComponentType;Lnet/minecraft/world/item/Item$TooltipContext;Ljava/util/function/Consumer;Lnet/minecraft/world/item/TooltipFlag;)V", ordinal = 5, shift = At.Shift.AFTER))
-	private void attachedCoreData(Item.TooltipContext context, @Nullable Player player, TooltipFlag tooltipFlag,
-			CallbackInfoReturnable<List<Component>> callback,
-			@Local LocalRef<Consumer<Component>> consumer) {
-		if (this.getItem() instanceof PowerableArmorItem powerable) {
-			AttachedCore core = this.get(star.fourthjose.supernova.data.DataComponents.ATTACHED_CORE);
-			consumer.get().accept(CommonComponents.EMPTY);
-			consumer.get().accept(Component.translatable("attached_core." + Supernova.ID).append(": ")
-					.withStyle(ChatFormatting.GRAY));
-			if (core != null) {
-				ItemStack coreStack = core.getCore();
-				CoreItem coreItem = (CoreItem) coreStack.getItem();
-				PurityRoller roller = coreItem.getRoller();
-				int purity = core.getPurity();
-				consumer.get().accept(Component
-						.translatable("attached_core." + Supernova.ID + ".core",
-								new Object[] { roller.Purity(purity).getLeft(), coreItem.getMaterial().getKey() })
-						.append(CommonComponents.SPACE).append(ComponentUtils.wrapInSquareBrackets(
-								Component.literal(String.valueOf(purity) + "/" + coreItem.getMaterial().getMaxPurity()))
-								.withStyle(ChatFormatting.GRAY))
-						.append(":").withStyle(roller.Color(purity)));
-				coreAttributeTooltip(coreStack, consumer.get(), coreItem.getAttributes(purity), false);
-			} else {
-				consumer.get().accept(Component.translatable("attached_core." + Supernova.ID + ".none")
-						.withStyle(ChatFormatting.DARK_GRAY));
-			}
-		}
-	}
+            List<ItemAttributeModifiers.Entry> baked = AttributeBaker.bake((ItemStack) (Object) this);
+            if (!baked.isEmpty()) {
+                record ModKey(Holder<Attribute> attribute, Identifier id) {}
+                Map<ModKey, ItemAttributeModifiers.Entry> unique = new LinkedHashMap<>();
+                for (ItemAttributeModifiers.Entry entry : baked) {
+                    unique.putIfAbsent(new ModKey(entry.attribute(), entry.modifier().id()), entry);
+                }
 
-	@Inject(method = "getItemName", at = @At("HEAD"), cancellable = true)
-	private void modifyItemName(CallbackInfoReturnable<Component> callback) {
-		Integer corePurity = this.get(star.fourthjose.supernova.data.DataComponents.CORE_PURITY.get());
-		Component name = this.getItem().getName((ItemStack) (Object) this);
-		if (this.getItem() instanceof CoreItem core && corePurity != null) {
-			callback.setReturnValue(Component.translatable("item." + Supernova.ID + ".core", new Object[] {
-					core.getRoller().Purity(corePurity).getLeft(),
-					core.getName() }));
-		}
-		if (this.getItem() instanceof ModelCacheLoggerItem) {
-			callback.setReturnValue(MutableComponent.create(name.getContents()).append(Component
-					.literal(" [" + String.valueOf(Supernova.getCollector().modelCacheSize()) + " models in cache]")));
-		}
-	}
+                Component slotText = formatAttachableSlots(attachable.getSlots());
+                tooltip.add(Component.empty());
+                tooltip.add(Component.translatable("attachable." + Supernova.ID + ".when_applied", slotText)
+                        .append(Component.literal(":"))
+                        .withStyle(ChatFormatting.GRAY));
+                for (ItemAttributeModifiers.Entry entry : unique.values()) {
+                    appendAttributeLine(entry, tooltip::add, false);
+                }
+            }
+        }
 
-	private void coreAttributeTooltip(ItemStack stack, Consumer<Component> tooltip, ItemAttributeModifiers modifiers,
-			boolean longDescriptor) {
-		if (!modifiers.modifiers().isEmpty() && longDescriptor) {
-			tooltip.accept(Component.empty());
-			tooltip.accept(Component
-					.translatable("core.supernova.when_applied.on",
-							new Object[] { ((CoreItem) stack.getItem()).getSlotObj().getKey() })
-					.append(Component.literal(":")).withStyle(ChatFormatting.GRAY));
-		}
-		for (ItemAttributeModifiers.Entry m : modifiers.modifiers()) {
-			Holder<Attribute> attribute = m.attribute();
-			AttributeModifier modifier = m.modifier();
-			double d0 = modifier.amount();
-			int id = modifier.operation().id();
+        if (this.getItem() instanceof SpecialArmorItem specialArmor) {
+            List<ItemStack> layers = SpecialArmorItem.layerItems((ItemStack) (Object) this);
+            tooltip.add(CommonComponents.EMPTY);
+            tooltip.add(Component.translatable("attached_layers." + Supernova.ID)
+                    .append(": ")
+                    .withStyle(ChatFormatting.GRAY));
+            if (layers.isEmpty()) {
+                tooltip.add(Component.translatable("attached_layers." + Supernova.ID + ".none")
+                        .withStyle(ChatFormatting.DARK_GRAY));
+            } else {
+                EquipmentSlotGroup armorSlot = EquipmentSlotGroup.bySlot(specialArmor.getArmorType().getSlot());
+                for (ItemStack layerStack : layers) {
+                    MutableComponent line = layerStack.getItemName().copy();
+                    if (layerStack.getItem() instanceof AttachableItem attachable && attachable.isTierable()) {
+                        Integer tier = layerStack.get(star.fourthjose.supernova.data.DataComponents.TIER);
+                        if (tier != null) {
+                            line = line.withStyle(Tierer.tierColor(tier, attachable.getMaxTier()))
+                                    .append(CommonComponents.SPACE)
+                                    .append(ComponentUtils.wrapInSquareBrackets(
+                                            Component.literal(tier + "/" + attachable.getMaxTier()))
+                                            .withStyle(ChatFormatting.GRAY));
+                        }
+                    }
+                    tooltip.add(line.append(":"));
+                    for (ItemAttributeModifiers.Entry entry : AttributeBaker.bake(layerStack)) {
+                        if (entry.slot() == armorSlot) {
+                            appendAttributeLine(entry, tooltip::add, true);
+                        }
+                    }
+                }
+            }
+        }
 
-			double d1;
-			if (modifier.operation() != Operation.ADD_MULTIPLIED_BASE
-					&& modifier.operation() != Operation.ADD_MULTIPLIED_TOTAL) {
-				if (attribute == Attributes.KNOCKBACK_RESISTANCE) {
-					d1 = d0 * 10.0;
-					id = 2;
-				} else if (attribute == Attributes.MOVEMENT_SPEED) {
-					d1 = d0 * 1000.0;
-					id = 2;
-				} else {
-					d1 = d0;
-				}
-			} else {
-				d1 = d0 * 100.0;
-			}
+        if (this.getItem() instanceof CoreItem core) {
+            Integer purity = this.get(star.fourthjose.supernova.data.DataComponents.CORE_PURITY);
+            if (purity != null) {
+                tooltip.add(Component.translatable("purity." + Supernova.ID).append(": ").withStyle(ChatFormatting.GRAY).append(Component.literal(String.valueOf(purity)).withStyle(core.getRoller().Color(purity))));
 
-			MutableComponent addSpacing = longDescriptor ? Component.empty() : Component.literal(" ");
+                this.coreAttributeTooltip((ItemStack) (Object) this, tooltip::add, core.getAttributes(purity), true);
+            }
+        }
 
-			if (d0 > 0.0) {
-				tooltip.accept(addSpacing.append(Component
-						.translatable("attribute.modifier.plus." + id,
-								new Object[] { ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(d1),
-										Component.translatable(((Attribute) attribute.value()).getDescriptionId()) })
-						.withStyle(((Attribute) attribute.value()).getStyle(true))));
-			} else if (d0 < 0.0) {
-				tooltip.accept(addSpacing.append(Component
-						.translatable("attribute.modifier.take." + modifier.operation().id(),
-								new Object[] { ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(-d1),
-										Component.translatable(((Attribute) attribute.value()).getDescriptionId()) })
-						.withStyle(((Attribute) attribute.value()).getStyle(false))));
-			}
-		}
-	}
+        if (this.getItem() instanceof PowerableArmorItem) {
+            AttachedCore core = this.get(star.fourthjose.supernova.data.DataComponents.ATTACHED_CORE);
+            tooltip.add(CommonComponents.EMPTY);
+            tooltip.add(Component.translatable("attached_core." + Supernova.ID).append(": ").withStyle(ChatFormatting.GRAY));
+            if (core != null) {
+                ItemStack coreStack = core.getCore();
+                CoreItem coreItem = (CoreItem) coreStack.getItem();
+                PurityRoller roller = coreItem.getRoller();
+                int purity = core.getPurity();
+                tooltip.add(Component.translatable("attached_core." + Supernova.ID + ".core", roller.Purity(purity).getLeft(), coreItem.getMaterial().getKey()).append(CommonComponents.SPACE).append(ComponentUtils.wrapInSquareBrackets(Component.literal(purity + "/" + coreItem.getMaterial().getMaxPurity())).withStyle(ChatFormatting.GRAY)).append(":").withStyle(roller.Color(purity)));
+                this.coreAttributeTooltip(coreStack, tooltip::add, coreItem.getAttributes(purity), false);
+            } else {
+                tooltip.add(Component.translatable("attached_core." + Supernova.ID + ".none").withStyle(ChatFormatting.DARK_GRAY));
+            }
+        }
+    }
 
-	/**
-	 * @author FourthJose
-	 */
-	@Inject(method = "getRarity", at = @At("RETURN"), cancellable = true)
-	public void modifyRarityCriteria(CallbackInfoReturnable<Rarity> callback, @Local LocalRef<Rarity> rarity) {
-		Integer purity = this.get(star.fourthjose.supernova.data.DataComponents.CORE_PURITY);
-		if (this.getItem() instanceof CoreItem core && purity != null) {
-			rarity.set(core.getRoller().Purity(purity).getRight());
-			callback.setReturnValue(rarity.get());
-		}
+    @Inject(method = "getItemName", at = @At("HEAD"), cancellable = true)
+    private void modifyItemName(CallbackInfoReturnable<Component> callback) {
+        Item item = this.getItem();
+        if (item instanceof AttachableItem attachable && attachable.isTierable()) {
+            Integer tier = this.get(star.fourthjose.supernova.data.DataComponents.TIER);
+            if (tier != null) {
+                Component baseName = attachable.getName((ItemStack) (Object) this);
+                callback.setReturnValue(Component.translatable(
+                        "item." + Supernova.ID + ".core",
+                        Tierer.tierInfo(tier, attachable.getMaxTier()).label(),
+                        baseName));
+            }
+        } else if (item instanceof CoreItem core) {
+            Integer corePurity = this.get(star.fourthjose.supernova.data.DataComponents.CORE_PURITY);
+            if (corePurity != null) {
+                Component baseName = core.getName((ItemStack) (Object) this);
+                callback.setReturnValue(Component.translatable("item." + Supernova.ID + ".core", core.getRoller().Purity(corePurity).getLeft(), baseName));
+            }
+        } else if (item instanceof ModelCacheLoggerItem && Supernova.getCollector() != null) {
+            Component baseName = item.getName((ItemStack) (Object) this);
+            callback.setReturnValue(MutableComponent.create(baseName.getContents()).append(Component.literal(" [" + Supernova.getCollector().modelCacheSize() + " models in cache]")));
+        }
+    }
 
-		if (rarity.get().ordinal() == 3 && this.isEnchanted()) {
-			rarity.set(Rarities.LEGENDARY.getValue());
-			callback.setReturnValue(rarity.get());
-		}
-	}
+    private void coreAttributeTooltip(ItemStack stack, Consumer<Component> tooltip, ItemAttributeModifiers modifiers, boolean longDescriptor) {
+        if (!modifiers.modifiers().isEmpty() && longDescriptor) {
+            tooltip.accept(Component.empty());
+            tooltip.accept(Component.translatable("core.supernova.when_applied.on", ((CoreItem) stack.getItem()).getSlotObj().getKey()).append(Component.literal(":")).withStyle(ChatFormatting.GRAY));
+        }
+        for (ItemAttributeModifiers.Entry m : modifiers.modifiers()) {
+            appendAttributeLine(m, tooltip, !longDescriptor);
+        }
+    }
 
-	@Shadow
-	private Item getItem() {
-		return null;
-	}
+    private static Component formatAttachableSlots(List<EquipmentSlotGroup> slots) {
+        if (slots.size() >= 4) {
+            return Component.translatable("attachable.layer." + Supernova.ID + ".armor");
+        }
+        MutableComponent combined = Component.empty();
+        boolean first = true;
+        for (EquipmentSlotGroup slot : slots) {
+            ExtendedLayer layer = switch (slot) {
+                case HEAD -> ExtendedLayer.HELMET;
+                case CHEST -> ExtendedLayer.CHESTPLATE;
+                case LEGS -> ExtendedLayer.LEGGINGS;
+                case FEET -> ExtendedLayer.BOOTS;
+                default -> null;
+            };
+            if (layer == null) {
+                continue;
+            }
+            if (!first) {
+                combined.append(", ");
+            }
+            combined.append(layer.getKey());
+            first = false;
+        }
+        return combined;
+    }
 
-	@Shadow
-	private boolean isEnchanted() {
-		return false;
-	}
+    private static void appendAttributeLine(ItemAttributeModifiers.Entry m, Consumer<Component> tooltip, boolean indent) {
+        Holder<Attribute> attribute = m.attribute();
+        AttributeModifier modifier = m.modifier();
+        double d0 = modifier.amount();
+        int id = modifier.operation().id();
 
-	@Shadow
-	public void applyComponents(DataComponentPatch arg0) {
-	}
+        double d1;
+        if (modifier.operation() != Operation.ADD_MULTIPLIED_BASE && modifier.operation() != Operation.ADD_MULTIPLIED_TOTAL) {
+            if (attribute == Attributes.KNOCKBACK_RESISTANCE) {
+                d1 = d0 * 10.0;
+                id = 2;
+            } else if (attribute == Attributes.MOVEMENT_SPEED) {
+                d1 = d0 * 1000.0;
+                id = 2;
+            } else {
+                d1 = d0;
+            }
+        } else {
+            d1 = d0 * 100.0;
+        }
 
-	@Shadow
-	public void applyComponents(DataComponentMap arg0) {
-	}
+        MutableComponent addSpacing = indent ? Component.literal(" ") : Component.empty();
 
-	@Shadow
-	@Nullable
-	public <T> T remove(DataComponentType<? extends T> arg0) {
-		return null;
-	}
+        if (d0 > 0.0) {
+            tooltip.accept(addSpacing.append(Component.translatable("attribute.modifier.plus." + id, ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(d1), Component.translatable(attribute.value().getDescriptionId())).withStyle(attribute.value().getStyle(true))));
+        } else if (d0 < 0.0) {
+            tooltip.accept(addSpacing.append(Component.translatable("attribute.modifier.take." + modifier.operation().id(), ItemAttributeModifiers.ATTRIBUTE_MODIFIER_FORMAT.format(-d1), Component.translatable(attribute.value().getDescriptionId())).withStyle(attribute.value().getStyle(false))));
+        }
+    }
 
-	@Shadow
-	@Nullable
-	public <T> T set(DataComponentType<? super T> arg0, @Nullable T arg1) {
-		return null;
-	}
+    @Inject(method = "getRarity", at = @At("RETURN"), cancellable = true)
+    public void modifyRarityCriteria(CallbackInfoReturnable<Rarity> callback) {
+        Rarity baseRarity = this.getOrDefault(DataComponents.RARITY, Rarity.COMMON);
 
-	@Shadow
-	public DataComponentMap getComponents() {
-		return null;
-	}
+        if (this.getItem() instanceof AttachableItem attachable && attachable.isTierable()) {
+            Integer tier = this.get(star.fourthjose.supernova.data.DataComponents.TIER);
+            if (tier != null) {
+                baseRarity = Tierer.tierInfo(tier, attachable.getMaxTier()).rarity();
+                callback.setReturnValue(baseRarity);
+            }
+        }
+
+        Integer purity = this.get(star.fourthjose.supernova.data.DataComponents.CORE_PURITY);
+        if (this.getItem() instanceof CoreItem core && purity != null) {
+            baseRarity = core.getRoller().Purity(purity).getRight();
+            callback.setReturnValue(baseRarity);
+        }
+
+        if (baseRarity == Rarity.EPIC && this.isEnchanted()) {
+            callback.setReturnValue(Rarities.LEGENDARY);
+        }
+    }
+
+    @Shadow
+    public abstract Item getItem();
+
+    @Shadow
+    public abstract boolean isEnchanted();
+
+    @Shadow
+    public DataComponentMap getComponents() {
+        return null;
+    }
 }

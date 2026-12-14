@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "supernova:concentrated_titanium"
+  },
+  "pattern": [
+    "###"
+  ],
+  "result": {
+    "id": "supernova:titanium_plate"
+  }
+}

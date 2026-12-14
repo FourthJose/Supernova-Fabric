@@ -1,0 +1,22 @@
+{
+  "model": {
+    "type": "minecraft:composite",
+    "models": [
+      {
+        "type": "minecraft:model",
+        "model": "supernova:item/titanic_helmet"
+      },
+      {
+        "type": "minecraft:condition",
+        "item": "supernova:titanium_core",
+        "on_false": {
+          "type": "minecraft:empty"
+        },
+        "on_true": {
+          "type": "minecraft:empty"
+        },
+        "property": "supernova:has_attached_layer"
+      }
+    ]
+  }
+}

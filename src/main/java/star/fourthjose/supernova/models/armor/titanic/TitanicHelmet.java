@@ -11,16 +11,17 @@ import net.minecraft.client.model.geom.builders.CubeListBuilder;
 import net.minecraft.client.model.geom.builders.LayerDefinition;
 import net.minecraft.client.model.geom.builders.MeshDefinition;
 import net.minecraft.client.model.geom.builders.PartDefinition;
-import net.minecraft.client.renderer.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderType;
+import net.minecraft.client.renderer.rendertype.RenderTypes;
 import net.minecraft.client.renderer.entity.state.HumanoidRenderState;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 
 public class TitanicHelmet<T extends HumanoidRenderState> extends CustomArmorModel<T> {
 	public TitanicHelmet(ModelPart root) {
-		this(root, RenderType::entityCutoutNoCull);
+		this(root, RenderTypes::entityCutout);
 	}
 
-	public TitanicHelmet(ModelPart root, Function<ResourceLocation, RenderType> renderType) {
+	public TitanicHelmet(ModelPart root, Function<Identifier, RenderType> renderType) {
 		super(root, renderType);
 	}
 

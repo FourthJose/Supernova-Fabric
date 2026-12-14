@@ -1,0 +1,54 @@
+{
+  "model": {
+    "type": "minecraft:range_dispatch",
+    "entries": [
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "supernova:item/cores/titanium/destroyed_titanium_core"
+        },
+        "threshold": 0.1
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "supernova:item/cores/titanium/very_impure_titanium_core"
+        },
+        "threshold": 0.2
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "supernova:item/cores/titanium/impure_titanium_core"
+        },
+        "threshold": 0.3
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "supernova:item/cores/titanium/flawed_titanium_core"
+        },
+        "threshold": 0.4
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "supernova:item/cores/titanium/lustrous_titanium_core"
+        },
+        "threshold": 0.5
+      },
+      {
+        "model": {
+          "type": "minecraft:model",
+          "model": "supernova:item/cores/titanium/pure_titanium_core"
+        },
+        "threshold": 0.7
+      }
+    ],
+    "fallback": {
+      "type": "minecraft:model",
+      "model": "supernova:item/titanium_core"
+    },
+    "property": "supernova:purity"
+  }
+}

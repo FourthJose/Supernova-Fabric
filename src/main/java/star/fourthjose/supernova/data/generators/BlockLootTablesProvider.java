@@ -1,12 +1,11 @@
 package star.fourthjose.supernova.data.generators;
 
-import java.util.Set;
+import java.util.concurrent.CompletableFuture;
 
-import net.minecraft.core.Holder;
+import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
+import net.fabricmc.fabric.api.datagen.v1.provider.FabricBlockLootSubProvider;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.core.registries.Registries;
-import net.minecraft.data.loot.BlockLootSubProvider;
-import net.minecraft.world.flag.FeatureFlags;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.enchantment.Enchantment;
 import net.minecraft.world.item.enchantment.Enchantments;
@@ -15,33 +14,33 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.functions.ApplyBonusCount;
 import net.minecraft.world.level.storage.loot.functions.SetItemCountFunction;
-import net.minecraft.world.level.storage.loot.providers.number.UniformGenerator;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import star.fourthjose.supernova.elements.Blocks;
 import star.fourthjose.supernova.elements.Items;
 
-public class BlockLootTablesProvider extends BlockLootSubProvider {
-	BlockLootTablesProvider(HolderLookup.Provider registries) {
-		super(Set.of(), FeatureFlags.REGISTRY.allFlags(), registries);
-	}
+public class BlockLootTablesProvider extends FabricBlockLootSubProvider {
+    private final CompletableFuture<HolderLookup.Provider> registryLookup;
 
-	protected LootTable.Builder createMultipleOreDrops(Block block, Item item, float min, float max) {
-		HolderLookup.RegistryLookup<Enchantment> registrylookup = this.registries.lookupOrThrow(Registries.ENCHANTMENT);
-		return this.createSilkTouchDispatchTable(block, this.applyExplosionDecay(block,
-				LootItem.lootTableItem(item)
-						.apply(SetItemCountFunction.setCount(UniformGenerator.between(min, max)))
-						.apply(ApplyBonusCount.addOreBonusCount(registrylookup.getOrThrow(Enchantments.FORTUNE)))));
-	}
+    public BlockLootTablesProvider(FabricPackOutput dataOutput,
+                                   CompletableFuture<HolderLookup.Provider> registryLookup) {
+        super(dataOutput, registryLookup);
+        this.registryLookup = registryLookup;
+    }
 
-	@Override
-	protected void generate() {
-		dropSelf(Blocks.TITANIUM_BLOCK.get());
-		add(Blocks.TITANIUM_ORE.get(), block -> createOreDrop(Blocks.TITANIUM_ORE.get(), Items.RAW_TITANIUM.get()));
-		add(Blocks.DEEPSLATE_TITANIUM_ORE.get(),
-				block -> createOreDrop(Blocks.DEEPSLATE_TITANIUM_ORE.get(), Items.RAW_TITANIUM.get()));
-	}
+    protected LootTable.Builder createMultipleOreDrops(Block block, Item item, int min, int max) {
+        HolderLookup.RegistryLookup<Enchantment> enchantmentLookup = this.registryLookup.join()
+                .lookupOrThrow(Registries.ENCHANTMENT);
+        return this.createSilkTouchDispatchTable(block, this.applyExplosionDecay(block,
+                LootItem.lootTableItem(item)
+                        .apply(SetItemCountFunction.setCount(ContextIntProviders.between(min, max)))
+                        .apply(ApplyBonusCount.addOreBonusCount(enchantmentLookup.getOrThrow(Enchantments.FORTUNE)))));
+    }
 
-	@Override
-	protected Iterable<Block> getKnownBlocks() {
-		return Blocks.BLOCKS.getEntries().stream().map(Holder::value)::iterator;
-	}
+    @Override
+    public void generate() {
+        dropSelf(Blocks.TITANIUM_BLOCK);
+        add(Blocks.TITANIUM_ORE, block -> createOreDrop(Blocks.TITANIUM_ORE, Items.RAW_TITANIUM));
+        add(Blocks.DEEPSLATE_TITANIUM_ORE,
+                block -> createOreDrop(Blocks.DEEPSLATE_TITANIUM_ORE, Items.RAW_TITANIUM));
+    }
 }

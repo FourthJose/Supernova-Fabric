@@ -1,21 +1,26 @@
 {
 	"required": true,
 	"package": "star.fourthjose.supernova.mixin",
-	"compatibilityLevel": "JAVA_21",
+	"compatibilityLevel": "JAVA_25",
 	"mixins": [
+		"ArmorMaterialAccessor",
+		"AttributesMixin",
+		"CombatRulesMixin",
 		"EnchantmentMixin",
 		"ItemStackMixin",
-		"AttributesMixin",
-		"PlayerRendererMixin",
+		"RarityMixin"
+	],
+	"client": [
+		"AbstractSkeletonRendererMixin",
+		"AbstractZombieRendererMixin",
 		"ArmorStandRendererMixin",
 		"HumanoidMobRendererMixin",
-		"AbstractZombieRendererMixin",
-		"AbstractSkeletonRendererMixin",
-		"ArmorMaterialAccessor",
-		"CombatRulesMixin"
+		"AvatarRendererMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1
 	},
-	"refmap": "mixins.supernova.refmap.json"
+	"overwrites": {
+		"requireAnnotations": true
+	}
 }

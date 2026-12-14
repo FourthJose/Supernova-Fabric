@@ -9,6 +9,6 @@ import net.minecraft.world.item.equipment.ArmorType;
 
 @Mixin(ArmorMaterial.class)
 public interface ArmorMaterialAccessor {
-	@Invoker("createAttributes")
-	ItemAttributeModifiers invokeCreateAttributes(ArmorType armorType);
+    @Invoker("createAttributes")
+    ItemAttributeModifiers invokeCreateAttributes(ArmorType armorType);
 }

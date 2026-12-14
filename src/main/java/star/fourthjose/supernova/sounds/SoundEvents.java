@@ -1,26 +1,19 @@
 package star.fourthjose.supernova.sounds;
 
-import java.util.function.Supplier;
-
-import star.fourthjose.supernova.Supernova;
-import net.minecraft.core.registries.Registries;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.core.Registry;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.resources.Identifier;
 import net.minecraft.sounds.SoundEvent;
-import net.neoforged.bus.api.IEventBus;
-import net.neoforged.neoforge.registries.DeferredRegister;
+import star.fourthjose.supernova.Supernova;
 
 public class SoundEvents {
-	public static final DeferredRegister<SoundEvent> SOUND_EVENTS = DeferredRegister.create(Registries.SOUND_EVENT,
-			Supernova.ID);
+    public static final SoundEvent PLAYER_SONIC_BOOM = basicSound("player.sonic_boom");
 
-	public static Supplier<SoundEvent> BasicSound(String name) {
-		return SOUND_EVENTS.register(name,
-			() -> SoundEvent.createVariableRangeEvent(ResourceLocation.fromNamespaceAndPath(Supernova.ID, name)));
-	} 
+    public static SoundEvent basicSound(String name) {
+        Identifier id = Identifier.fromNamespaceAndPath(Supernova.ID, name);
+        return Registry.register(BuiltInRegistries.SOUND_EVENT, id, SoundEvent.createVariableRangeEvent(id));
+    }
 
-	public static final Supplier<SoundEvent> PLAYER_SONIC_BOOM = BasicSound("player.sonic_boom");
-
-	public static void Register(IEventBus eventBus) {
-		SOUND_EVENTS.register(eventBus);
-	}
+    public static void register() {
+    }
 }

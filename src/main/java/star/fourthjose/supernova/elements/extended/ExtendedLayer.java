@@ -1,22 +1,23 @@
 package star.fourthjose.supernova.elements.extended;
 
-import net.neoforged.api.distmarker.Dist;
-import net.neoforged.api.distmarker.OnlyIn;
+import net.minecraft.network.chat.Component;
+import star.fourthjose.supernova.Supernova;
 
-@OnlyIn(Dist.CLIENT)
 public enum ExtendedLayer {
-	HELMET("helmet"),
-	CHESTPLATE("chestplate"),
-	LEGGINGS("leggings"),
-	BOOTS("boots");
+    HELMET("helmet"),
+    CHESTPLATE("chestplate"),
+    LEGGINGS("leggings"),
+    BOOTS("boots");
 
-	private String id;
+    private final String id;
 
-	ExtendedLayer(String id) {
-		this.id = id;
-	}
+    ExtendedLayer(String id) {
+        this.id = id;
+    }
 
-	public final String getId() {
-		return this.id;
-	}
+    public String getId() {
+        return this.id;
+    }
+
+    public Component getKey() { return Component.translatable("attachable.layer." + Supernova.ID + "." + this.getId()); }
 }
