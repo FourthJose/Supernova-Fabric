@@ -19,6 +19,8 @@ public class Tags {
     public static class Items {
         public static final TagKey<Item> TITANIUM_TOOL_MATERIALS = createTag("titanium_tool_materials");
 
+        public static final TagKey<Item> TITANIC_ARMOR = createTag("titanic_armor");
+
         public static final TagKey<Item> REPAIRS_TITANIUM_ARMOR = createTag("repairs_titanium_armor");
         public static final TagKey<Item> REPAIRS_TITANIC_ARMOR = createTag("repairs_titanic_armor");
         public static final TagKey<Item> REPAIRS_FABRIC_ARMOR = createTag("repairs_fabric_armor");

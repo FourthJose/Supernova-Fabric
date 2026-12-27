@@ -24,8 +24,15 @@ import java.util.Map;
 import java.util.Objects;
 
 public class SpecialArmorItem extends CustomArmorItem {
-    public SpecialArmorItem(ArmorMaterials material, ArmorType armorType, Item.Properties properties) {
+    private final int maxLayers;
+
+    public SpecialArmorItem(ArmorMaterials material, ArmorType armorType, Item.Properties properties, int maxLayers) {
         super(material, armorType, properties);
+        this.maxLayers = maxLayers;
+    }
+
+    public final int getMaxLayers() {
+        return this.maxLayers;
     }
 
     public static List<ItemStack> layerItems(ItemStack stack) {

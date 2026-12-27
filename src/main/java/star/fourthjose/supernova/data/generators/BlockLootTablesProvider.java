@@ -39,6 +39,7 @@ public class BlockLootTablesProvider extends FabricBlockLootSubProvider {
     @Override
     public void generate() {
         dropSelf(Blocks.TITANIUM_BLOCK);
+        dropSelf(Blocks.MASTER_ATTACHER);
         add(Blocks.TITANIUM_ORE, block -> createOreDrop(Blocks.TITANIUM_ORE, Items.RAW_TITANIUM));
         add(Blocks.DEEPSLATE_TITANIUM_ORE,
                 block -> createOreDrop(Blocks.DEEPSLATE_TITANIUM_ORE, Items.RAW_TITANIUM));

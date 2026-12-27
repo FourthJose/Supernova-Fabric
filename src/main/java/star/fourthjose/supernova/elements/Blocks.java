@@ -14,6 +14,7 @@ import net.minecraft.world.level.block.sounds.BlockSoundSets;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
 import star.fourthjose.supernova.Supernova;
+import star.fourthjose.supernova.elements.extended.block.MasterAttacherBlock;
 
 public class Blocks {
 
@@ -50,6 +51,10 @@ public class Blocks {
                     .sound(BlockSoundSets.METAL)
                     .requiresCorrectToolForDrops(),
             Block::new);
+
+    public static final Block MASTER_ATTACHER = registerBlockWithItem("master_attacher",
+            BlockBehaviour.Properties.ofFullCopy(net.minecraft.world.level.block.Blocks.SMITHING_TABLE),
+            MasterAttacherBlock::new);
 
     public static void register() {
     }

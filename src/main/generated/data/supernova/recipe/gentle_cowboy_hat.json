@@ -1,0 +1,15 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "key": {
+    "#": "supernova:fine_leather",
+    "L": "minecraft:lead"
+  },
+  "pattern": [
+    " # ",
+    "LLL",
+    "###"
+  ],
+  "result": {
+    "id": "supernova:gentle_cowboy_hat"
+  }
+}

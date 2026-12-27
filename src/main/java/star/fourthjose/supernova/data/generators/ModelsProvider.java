@@ -8,17 +8,14 @@ import java.util.Optional;
 import java.util.Set;
 import java.util.TreeMap;
 
+import net.minecraft.client.data.models.model.*;
+import net.minecraft.tags.TagKey;
 import org.jspecify.annotations.Nullable;
 
 import net.fabricmc.fabric.api.client.datagen.v1.provider.FabricModelProvider;
 import net.fabricmc.fabric.api.datagen.v1.FabricPackOutput;
 import net.minecraft.client.data.models.BlockModelGenerators;
 import net.minecraft.client.data.models.ItemModelGenerators;
-import net.minecraft.client.data.models.model.ItemModelUtils;
-import net.minecraft.client.data.models.model.ModelTemplate;
-import net.minecraft.client.data.models.model.ModelTemplates;
-import net.minecraft.client.data.models.model.TextureMapping;
-import net.minecraft.client.data.models.model.TextureSlot;
 import net.minecraft.client.renderer.item.EmptyModel;
 import net.minecraft.client.renderer.item.ItemModel;
 import net.minecraft.client.renderer.item.RangeSelectItemModel;
@@ -30,6 +27,7 @@ import net.minecraft.world.entity.EquipmentSlotGroup;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemDisplayContext;
 import star.fourthjose.supernova.Supernova;
+import star.fourthjose.supernova.data.Tags;
 import star.fourthjose.supernova.elements.Blocks;
 import star.fourthjose.supernova.elements.Items;
 import star.fourthjose.supernova.elements.extended.item.AttachableItem;
@@ -38,15 +36,20 @@ import star.fourthjose.supernova.elements.extended.item.properties.CorePurity;
 import star.fourthjose.supernova.elements.extended.item.properties.HasAttachedLayer;
 
 public class ModelsProvider extends FabricModelProvider {
-    private static final Map<Float, String> corePurities = new TreeMap<>();
+    private static final Map<Float, String> CORE_PURITIES = new TreeMap<>(); // to be removed
+    private static final List<AttachableItem> ATTACHABLE_ITEMS = new ArrayList<>();
 
     static {
-        corePurities.put(0.1F, "destroyed");
-        corePurities.put(0.2F, "very_impure");
-        corePurities.put(0.3F, "impure");
-        corePurities.put(0.4F, "flawed");
-        corePurities.put(0.5F, "lustrous");
-        corePurities.put(0.7F, "pure");
+        ATTACHABLE_ITEMS.addLast(Items.TITANIUM_CORE);
+        ATTACHABLE_ITEMS.addLast(Items.EMERALD_CORE);
+
+        // core initializer to be removed
+        CORE_PURITIES.put(0.1F, "destroyed");
+        CORE_PURITIES.put(0.2F, "very_impure");
+        CORE_PURITIES.put(0.3F, "impure");
+        CORE_PURITIES.put(0.4F, "flawed");
+        CORE_PURITIES.put(0.5F, "lustrous");
+        CORE_PURITIES.put(0.7F, "pure");
     }
 
     public ModelsProvider(FabricPackOutput output) {
@@ -65,11 +68,15 @@ public class ModelsProvider extends FabricModelProvider {
             Optional.of("_display"),
             DISPLAY);
 
+    /**
+     * This method is going to be removed soon.
+     */
+    @Deprecated
     private void coreItem(Item core, String materialName, ItemModelGenerators itemModels) {
         String itemName = BuiltInRegistries.ITEM.getKey(core).getPath();
         List<RangeSelectItemModel.Entry> entries = new ArrayList<>();
 
-        corePurities.forEach((threshold, purity) -> {
+        CORE_PURITIES.forEach((threshold, purity) -> {
             String coreName = purity + "_" + itemName;
             String corePath = "item/cores/" + materialName + "/" + coreName;
             String coreTexPath = "item/" + coreName;
@@ -136,8 +143,8 @@ public class ModelsProvider extends FabricModelProvider {
 
     private void specialArmorItem(
             SpecialArmorItem armor,
-            List<AttachableItem> attachables,
             ItemModelGenerators itemModels,
+            TagKey<Item> masterTag,
             Set<Identifier> generatedOverlays) {
         String armorName = BuiltInRegistries.ITEM.getKey(armor).getPath();
         String bodyPart = armor.getArmorType().getSerializedName();
@@ -148,8 +155,8 @@ public class ModelsProvider extends FabricModelProvider {
         layers.add(baseModel);
 
         EquipmentSlotGroup armorSlot = EquipmentSlotGroup.bySlot(armor.getArmorType().getSlot());
-        for (AttachableItem attachable : attachables) {
-            if (!attachable.getSlots().contains(armorSlot)) {
+        for (AttachableItem attachable : ATTACHABLE_ITEMS) {
+            if (!attachable.getSlots().contains(armorSlot) || (attachable.isRestricted() && !attachable.canBeAttachedTo(masterTag))) {
                 continue;
             }
 
@@ -187,6 +194,20 @@ public class ModelsProvider extends FabricModelProvider {
         blockModels.createTrivialCube(Blocks.TITANIUM_BLOCK);
         blockModels.createTrivialCube(Blocks.TITANIUM_ORE);
         blockModels.createTrivialCube(Blocks.DEEPSLATE_TITANIUM_ORE);
+
+        TexturedModel.Provider smithingStyle = TexturedModel.createDefault(
+                b -> new TextureMapping()
+                        .put(TextureSlot.PARTICLE, TextureMapping.getBlockTexture(b, "_front"))
+                        .put(TextureSlot.DOWN, TextureMapping.getBlockTexture(b, "_bottom"))
+                        .put(TextureSlot.UP, TextureMapping.getBlockTexture(b, "_top"))
+                        .put(TextureSlot.NORTH, TextureMapping.getBlockTexture(b, "_front"))
+                        .put(TextureSlot.SOUTH, TextureMapping.getBlockTexture(b, "_front"))
+                        .put(TextureSlot.EAST, TextureMapping.getBlockTexture(b, "_side"))
+                        .put(TextureSlot.WEST, TextureMapping.getBlockTexture(b, "_side")),
+                ModelTemplates.CUBE
+        );
+
+        blockModels.createTrivialBlock(Blocks.MASTER_ATTACHER, smithingStyle);
     }
 
     @Override
@@ -210,6 +231,8 @@ public class ModelsProvider extends FabricModelProvider {
         itemModels.generateFlatItem(Items.TITANIUM_PLATE, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(Items.BLACK_TITANIUM, ModelTemplates.FLAT_ITEM);
 
+        itemModels.generateFlatItem(Items.FINE_LEATHER, ModelTemplates.FLAT_ITEM);
+
         itemModels.generateFlatItem(Items.TITANIUM_SWORD, ModelTemplates.FLAT_HANDHELD_ITEM);
         flatInGui(Items.TITANIUM_KATANA, KATANA, itemModels);
 
@@ -221,19 +244,20 @@ public class ModelsProvider extends FabricModelProvider {
                 false,
                 Map.of());
 
-        List<AttachableItem> titanicCores = List.of(Items.TITANIUM_CORE, Items.EMERALD_CORE);
         Set<Identifier> generatedOverlays = new HashSet<>();
-        specialArmorItem(Items.TITANIC_HELMET, titanicCores, itemModels, generatedOverlays);
-        specialArmorItem(Items.TITANIC_CHESTPLATE, titanicCores, itemModels, generatedOverlays);
-        specialArmorItem(Items.TITANIC_LEGGINGS, titanicCores, itemModels, generatedOverlays);
-        specialArmorItem(Items.TITANIC_BOOTS, titanicCores, itemModels, generatedOverlays);
+        specialArmorItem(Items.TITANIC_HELMET, itemModels, Tags.Items.TITANIC_ARMOR, generatedOverlays);
+        specialArmorItem(Items.TITANIC_CHESTPLATE, itemModels, Tags.Items.TITANIC_ARMOR, generatedOverlays);
+        specialArmorItem(Items.TITANIC_LEGGINGS, itemModels, Tags.Items.TITANIC_ARMOR, generatedOverlays);
+        specialArmorItem(Items.TITANIC_BOOTS, itemModels, Tags.Items.TITANIC_ARMOR, generatedOverlays);
 
         itemModels.generateFlatItem(Items.LOVE_BOWTIE, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(Items.LOVE_SHIRT, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(Items.LOVE_SKIRT, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(Items.LOVE_SHOES, ModelTemplates.FLAT_ITEM);
 
-        coreItem(Items.TITANIUM_CORE, "titanium", itemModels);
+        itemModels.generateFlatItem(Items.GENTLE_COWBOY_HAT, ModelTemplates.FLAT_ITEM);
+
+        itemModels.generateFlatItem(Items.TITANIUM_CORE, ModelTemplates.FLAT_ITEM);
         itemModels.generateFlatItem(Items.EMERALD_CORE, ModelTemplates.FLAT_ITEM);
 
         itemModels.generateFlatItem(Items.MODEL_CACHE_LOGGER, ModelTemplates.FLAT_ITEM);

@@ -1,0 +1,32 @@
+{
+  "parent": "minecraft:recipes/root",
+  "criteria": {
+    "get_fine_leather": {
+      "conditions": {
+        "items": [
+          {
+            "items": "supernova:fine_leather"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "has_the_recipe": {
+      "conditions": {
+        "recipes": "supernova:gentle_cowboy_hat"
+      },
+      "trigger": "minecraft:recipe_unlocked"
+    }
+  },
+  "requirements": [
+    [
+      "has_the_recipe",
+      "get_fine_leather"
+    ]
+  ],
+  "rewards": {
+    "recipes": [
+      "supernova:gentle_cowboy_hat"
+    ]
+  }
+}

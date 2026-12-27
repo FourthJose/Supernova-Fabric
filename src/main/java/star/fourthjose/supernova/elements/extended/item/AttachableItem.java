@@ -1,5 +1,6 @@
 package star.fourthjose.supernova.elements.extended.item;
 
+import net.fabricmc.fabric.api.tag.convention.v2.TagUtil;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.entity.Entity;
@@ -11,6 +12,7 @@ import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.inventory.Slot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.equipment.Equippable;
 import net.minecraft.world.level.Level;
 import star.fourthjose.supernova.data.DataComponents;
 import star.fourthjose.supernova.misc.AttributeBaker;
@@ -32,27 +34,29 @@ public class AttachableItem extends Item {
     private final boolean tierable;
     private final int maxTier;
     private final List<TagKey<Item>> canBeAttachedTo;
+    private final boolean isRestricted;
 
     public AttachableItem(Properties properties, Quadruple<Boolean, Boolean, Boolean, Boolean> admittedSlots,
-                          List<Pair<Attribute, AttributeBaker.FormulaType>> attributes, int maxPurity, boolean tierable,
+                          List<Pair<Attribute, AttributeBaker.FormulaType>> attributes, int maxTier,
                           List<TagKey<Item>> canBeAttachedTo) {
         super(properties);
         this.admittedSlots = admittedSlots;
         this.hasModifiers = attributes != null && !attributes.isEmpty();
         this.attributes = attributes != null ? List.copyOf(attributes) : List.of();
-        this.tierable = tierable;
-        this.maxTier = maxPurity;
+        this.tierable = maxTier > 0;
+        this.maxTier = maxTier;
         this.canBeAttachedTo = canBeAttachedTo;
+        this.isRestricted = !canBeAttachedTo.isEmpty();
     }
 
     public AttachableItem(Properties properties, Quadruple<Boolean, Boolean, Boolean, Boolean> admittedSlots,
-                          List<Pair<Attribute, AttributeBaker.FormulaType>> attributes, int maxPurity, boolean tierable) {
-        this(properties, admittedSlots, attributes, maxPurity, tierable, List.of());
+                          List<Pair<Attribute, AttributeBaker.FormulaType>> attributes, int maxTier) {
+        this(properties, admittedSlots, attributes, maxTier, List.of());
     }
 
     public AttachableItem(Properties properties, Quadruple<Boolean, Boolean, Boolean, Boolean> admittedSlots,
-                          List<Pair<Attribute, AttributeBaker.FormulaType>> attributes, int maxPurity) {
-        this(properties, admittedSlots, attributes, maxPurity, false);
+                          List<Pair<Attribute, AttributeBaker.FormulaType>> attributes) {
+        this(properties, admittedSlots, attributes, 0);
     }
 
     public AttachableItem(Properties properties, Quadruple<Boolean, Boolean, Boolean, Boolean> admittedSlots) {
@@ -93,12 +97,42 @@ public class AttachableItem extends Item {
         return toReturn;
     }
 
-    public final boolean canBeAttachedTo(ItemStack item) {
-        if (item == null || item.isEmpty() || this.canBeAttachedTo.isEmpty()) {
+    public final boolean canBeAttachedTo(TagKey<Item> tag) {
+        if (tag == null) {
             return false;
         }
 
+        if (!this.isRestricted) {
+            return true;
+        }
+
+        return this.canBeAttachedTo.contains(tag);
+    }
+
+    public final boolean canBeAttachedTo(ItemStack item) {
+        if (item == null || item.isEmpty()) {
+            return false;
+        }
+
+        if (!this.isRestricted) {
+            return true;
+        }
+
         return item.tags().anyMatch(this.canBeAttachedTo::contains);
+    }
+
+    public final boolean admitsForSlot(ItemStack item) {
+        Equippable equippable = item.get(net.minecraft.core.component.DataComponents.EQUIPPABLE);
+        if (equippable != null) {
+            EquipmentSlotGroup equipmentSlot = EquipmentSlotGroup
+                    .bySlot(equippable.slot());
+            return this.getSlots().contains(equipmentSlot);
+        }
+        return false;
+    }
+
+    public final boolean isRestricted() {
+        return this.isRestricted;
     }
 
     public final List<Pair<Attribute, AttributeBaker.FormulaType>> getCompositeAttributes() {

@@ -53,6 +53,12 @@ public class TagProviders {
             tag(Tags.Items.TITANIUM_TOOL_MATERIALS)
                     .add(key(Items.TITANIUM));
 
+            tag(Tags.Items.TITANIC_ARMOR)
+                    .add(key(Items.TITANIC_HELMET))
+                    .add(key(Items.TITANIC_CHESTPLATE))
+                    .add(key(Items.TITANIC_LEGGINGS))
+                    .add(key(Items.TITANIC_BOOTS));
+
             tag(ItemTags.TRIMMABLE_ARMOR)
                     .remove(key(Items.TITANIC_HELMET))
                     .remove(key(Items.TITANIC_CHESTPLATE))
@@ -66,7 +72,8 @@ public class TagProviders {
             tag(ItemTags.HEAD_ARMOR)
                     .add(key(Items.TITANIUM_HELMET))
                     .add(key(Items.TITANIC_HELMET))
-                    .add(key(Items.LOVE_BOWTIE));
+                    .add(key(Items.LOVE_BOWTIE))
+                    .add(key(Items.GENTLE_COWBOY_HAT));
 
             tag(ItemTags.CHEST_ARMOR)
                     .add(key(Items.TITANIUM_CHESTPLATE))
@@ -100,7 +107,8 @@ public class TagProviders {
 
             tag(Tags.Items.REPAIRS_FABRIC_ARMOR);
 
-            tag(Tags.Items.REPAIRS_FINE_LEATHER_ARMOR);
+            tag(Tags.Items.REPAIRS_FINE_LEATHER_ARMOR)
+                    .add(key(Items.FINE_LEATHER));
         }
     }
 }

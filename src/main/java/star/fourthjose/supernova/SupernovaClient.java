@@ -1,10 +1,16 @@
 package star.fourthjose.supernova;
 
 import net.fabricmc.api.ClientModInitializer;
+import net.minecraft.client.core.registries.BuiltInClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
 import net.minecraft.client.model.geom.builders.CubeDeformation;
+import net.minecraft.core.WritableRegistry;
 import net.minecraft.resources.Identifier;
 import star.fourthjose.supernova.elements.Items;
 import star.fourthjose.supernova.elements.extended.item.ExtendedItemProperties;
+import star.fourthjose.supernova.gui.MenuTypes;
+import star.fourthjose.supernova.gui.blockentities.MasterAttacherScreen;
+import star.fourthjose.supernova.models.armor.gentlecowboy.GentleCowboyHat;
 import star.fourthjose.supernova.models.armor.love.LoveBowtie;
 import star.fourthjose.supernova.models.armor.love.LoveShirt;
 import star.fourthjose.supernova.models.armor.love.LoveShoes;
@@ -19,6 +25,16 @@ public class SupernovaClient implements ClientModInitializer {
     @Override
     public void onInitializeClient() {
         ExtendedItemProperties.register();
+
+        MenuScreens.register((WritableRegistry<MenuScreens.ScreenConstructor<?, ?>>) BuiltInClientRegistries.MENU_SCREEN,
+                MenuTypes.MASTER_ATTACHER, MasterAttacherScreen::new);
+
+        ArmorClientRegistry.registerArmor(
+                Items.GENTLE_COWBOY_HAT,
+                "gentle_cowboy",
+                () -> GentleCowboyHat.create(CubeDeformation.NONE),
+                GentleCowboyHat::new
+        );
 
         ArmorClientRegistry.registerArmor(
                 Items.TITANIC_HELMET,

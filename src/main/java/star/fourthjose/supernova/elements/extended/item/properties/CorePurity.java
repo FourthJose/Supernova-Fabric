@@ -13,6 +13,7 @@ import star.fourthjose.supernova.elements.extended.item.AttachableItem;
 import star.fourthjose.supernova.elements.extended.item.CoreItem;
 import star.fourthjose.supernova.misc.Tierer;
 
+@Deprecated
 public class CorePurity implements RangeSelectItemModelProperty {
     public static final MapCodec<CorePurity> MAP_CODEC = MapCodec.unit(new CorePurity());
 

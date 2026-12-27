@@ -16,6 +16,7 @@ import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.equipment.ArmorType;
 import star.fourthjose.supernova.Supernova;
 import star.fourthjose.supernova.data.ArmorMaterials;
+import star.fourthjose.supernova.data.Tags;
 import star.fourthjose.supernova.data.ToolMaterials;
 import star.fourthjose.supernova.elements.extended.Rarities;
 import star.fourthjose.supernova.elements.extended.item.AttachableItem;
@@ -57,7 +58,7 @@ public class Items {
                     Quadruple.of(true, true, true, true),
                     List.of(Pair.of(Attributes.ARMOR.value(), AttributeBaker.FormulaType.EXPONENTIAL)),
                     1000,
-                    true));
+                    List.of(Tags.Items.TITANIC_ARMOR)));
 
     public static final Item TITANIUM_SWORD = registerItem("titanium_sword",
             new Item.Properties().sword(ToolMaterials.TITANIUM, -0.5F, -2.4F),
@@ -84,19 +85,19 @@ public class Items {
 
     public static final SpecialArmorItem TITANIC_HELMET = registerItem("titanic_helmet",
             new Item.Properties().rarity(Rarity.RARE),
-            props -> new SpecialArmorItem(ArmorMaterials.TITANIC, ArmorType.HELMET, props));
+            props -> new SpecialArmorItem(ArmorMaterials.TITANIC, ArmorType.HELMET, props, 1));
 
     public static final SpecialArmorItem TITANIC_CHESTPLATE = registerItem("titanic_chestplate",
             new Item.Properties().rarity(Rarity.RARE),
-            props -> new SpecialArmorItem(ArmorMaterials.TITANIC, ArmorType.CHESTPLATE, props));
+            props -> new SpecialArmorItem(ArmorMaterials.TITANIC, ArmorType.CHESTPLATE, props, 1));
 
     public static final SpecialArmorItem TITANIC_LEGGINGS = registerItem("titanic_leggings",
             new Item.Properties().rarity(Rarity.RARE),
-            props -> new SpecialArmorItem(ArmorMaterials.TITANIC, ArmorType.LEGGINGS, props));
+            props -> new SpecialArmorItem(ArmorMaterials.TITANIC, ArmorType.LEGGINGS, props, 1));
 
     public static final SpecialArmorItem TITANIC_BOOTS = registerItem("titanic_boots",
             new Item.Properties().rarity(Rarity.RARE),
-            props -> new SpecialArmorItem(ArmorMaterials.TITANIC, ArmorType.BOOTS, props));
+            props -> new SpecialArmorItem(ArmorMaterials.TITANIC, ArmorType.BOOTS, props, 1));
 
     public static final CustomArmorItem LOVE_BOWTIE = registerItem("love_bowtie",
             new Item.Properties(),
@@ -113,6 +114,12 @@ public class Items {
     public static final CustomArmorItem LOVE_SHOES = registerItem("love_shoes",
             new Item.Properties(),
             props -> new CustomArmorItem(ArmorMaterials.FABRIC, ArmorType.BOOTS, props));
+
+    public static final CustomArmorItem GENTLE_COWBOY_HAT = registerItem("gentle_cowboy_hat",
+            new Item.Properties(),
+            props -> new CustomArmorItem(ArmorMaterials.FINE_LEATHER, ArmorType.HELMET, props));
+
+    public static final Item FINE_LEATHER = registerItem("fine_leather", new Item.Properties(), Item::new);
 
     public static final ModelCacheLoggerItem MODEL_CACHE_LOGGER = registerItem("model_cache_logger",
             new Item.Properties().rarity(Rarity.EPIC), ModelCacheLoggerItem::new);
@@ -138,7 +145,7 @@ public class Items {
                     Quadruple.of(false, false, true, true),
                     List.of(Pair.of(Attributes.MOVEMENT_SPEED.value(), AttributeBaker.FormulaType.ROOT)),
                     10000,
-                    true));
+                    List.of(Tags.Items.TITANIC_ARMOR)));
 
     public static void register() {
     }

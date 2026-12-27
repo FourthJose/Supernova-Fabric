@@ -1,0 +1,12 @@
+{
+  "parent": "minecraft:block/cube",
+  "textures": {
+    "down": "supernova:block/master_attacher_bottom",
+    "east": "supernova:block/master_attacher_side",
+    "north": "supernova:block/master_attacher_front",
+    "particle": "supernova:block/master_attacher_front",
+    "south": "supernova:block/master_attacher_front",
+    "up": "supernova:block/master_attacher_top",
+    "west": "supernova:block/master_attacher_side"
+  }
+}

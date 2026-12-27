@@ -45,7 +45,7 @@ public enum ArmorMaterials implements net.minecraft.world.item.equipment.ArmorMa
             ArmorType.CHESTPLATE, 3,
             ArmorType.HELMET, 1,
             ArmorType.BODY, 3),
-            15, SoundEvents.ARMOR_EQUIP_WOLF, 0.0F, 0.0F,
+            15, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F,
             Tags.Items.REPAIRS_FABRIC_ARMOR, createId("fabric")),
     FINE_LEATHER("fine_leather", 12, Map.of(
             ArmorType.BOOTS, 1,
@@ -53,7 +53,7 @@ public enum ArmorMaterials implements net.minecraft.world.item.equipment.ArmorMa
             ArmorType.CHESTPLATE, 3,
             ArmorType.HELMET, 1,
             ArmorType.BODY, 3),
-            15, SoundEvents.ARMOR_EQUIP_WOLF, 0.0F, 0.0F,
+            15, SoundEvents.ARMOR_EQUIP_LEATHER, 0.0F, 0.0F,
             Tags.Items.REPAIRS_FINE_LEATHER_ARMOR, createId("fine_leather"));
 
     private final String name;

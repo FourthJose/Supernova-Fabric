@@ -210,6 +210,17 @@ public class RecipesProvider extends FabricRecipeProvider {
                         .group("titanium_katana")
                         .save(this.output);
 
+                ShapedRecipeBuilder
+                        .shaped(registryLookup.lookupOrThrow(Registries.ITEM), RecipeCategory.MISC,
+                                Items.GENTLE_COWBOY_HAT)
+                        .pattern(" # ")
+                        .pattern("LLL")
+                        .pattern("###")
+                        .define('#', Items.FINE_LEATHER)
+                        .define('L', net.minecraft.world.item.Items.LEAD)
+                        .unlockedBy("get_fine_leather", has(Items.FINE_LEATHER))
+                        .save(this.output);
+
                 oreSmelting(TITANIUM_PRODUCT, RecipeCategory.MISC, CookingBookCategory.MISC, Items.TITANIUM, 1.3F, 200, "titanium");
                 oreBlasting(TITANIUM_PRODUCT, RecipeCategory.MISC, CookingBookCategory.MISC, Items.TITANIUM, 1.3F, 100, "titanium");
             }
